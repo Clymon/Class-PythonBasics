@@ -1,0 +1,194 @@
+Python第三讲｜教师参考答案与讲评
+2026-10-22。答案不进入学生HTML/TXT；所有数据均为虚构教学数据。
+
+S03-01 高温预警
+
+t = int(input())
+print("当前温度：", t, "℃")
+if t >= 35:
+    print("高温预警")
+
+讲评：条件用 >= 35；不满足条件时只输出温度行。
+
+S03-02 余额不足
+
+balance = float(input())
+price = float(input())
+count = int(input())
+total = price * count
+print("总价：", total, "元")
+if total > balance:
+    print("余额不足，还差", total - balance, "元")
+
+讲评：先算总价再比较；余额够时不输出提示。
+
+S03-03 评优资格
+
+score = int(input())
+attendance = int(input())
+print("成绩：", score, "出勤：", attendance)
+if score >= 60 and attendance >= 80:
+    print("可以参加评优")
+
+讲评：用 and 组合两个条件；两个条件都满足才输出。
+
+S03-04 成人票与儿童票
+
+age = int(input())
+if age >= 18:
+    print("成人票：60 元")
+else:
+    print("儿童票：30 元")
+
+讲评：用 if-else 二选一；两个分支只执行一个。
+
+S03-05 奇偶判断
+
+n = int(input())
+if n % 2 == 0:
+    print("偶数")
+else:
+    print("奇数")
+
+讲评：用 n % 2 == 0 判断偶数；else 处理其余情况。
+
+S03-06 及格与不及格
+
+score = float(input())
+if score >= 60:
+    print("及格")
+else:
+    print("不及格")
+
+讲评：60 分含及格用 >=；两个分支都输出一行。
+
+S03-15 闰年判定
+
+year = int(input())
+if (year % 4 == 0 and year % 100 != 0) or year % 400 == 0:
+    print(year, "年是闰年")
+else:
+    print(year, "年是平年")
+
+讲评：能被 4 整除且不能被 100 整除；或能被 400 整除。
+
+S03-07 成绩等级
+
+score = int(input())
+if score >= 90:
+    print("优秀")
+elif score >= 80:
+    print("良好")
+elif score >= 60:
+    print("及格")
+else:
+    print("不及格")
+
+讲评：按题目四个分数区间判断，只输出一个等级；59/60、79/80、89/90均能正确判断。
+
+S03-08 会员折扣
+
+total = float(input())
+if total >= 200:
+    rate = 0.8
+elif total >= 100:
+    rate = 0.9
+else:
+    rate = 1.0
+print("折后金额：", total * rate, "元")
+
+讲评：按金额从高到低分档；每档给折扣系数，最后统一计算。
+
+S03-09 三数最大值
+
+a = int(input())
+b = int(input())
+c = int(input())
+if a >= b and a >= c:
+    print("最大值：", a)
+elif b >= a and b >= c:
+    print("最大值：", b)
+else:
+    print("最大值：", c)
+
+讲评：先判 a 是否同时不小于 b、c；再判 b，最后 else 给 c。
+
+S03-10 会员满减
+
+total = float(input())
+member = input()
+if total >= 100:
+    if member == "y":
+        print("满减 20 元，实付", total - 20, "元")
+    else:
+        print("满减 5 元，实付", total - 5, "元")
+else:
+    print("未满 100 元，实付", total, "元")
+
+讲评：外层判断是否满 100；内层按是否为会员分两种满减。
+
+S03-11 车票安检
+
+age = int(input())
+has_id = input()
+if age >= 18:
+    if has_id == "y":
+        print("成人票，可进站")
+    else:
+        print("成人票，请先出示证件")
+else:
+    print("儿童票，可进站")
+
+讲评：成年分支内再判证件；未成年直接进站。
+
+S03-12 修好缩进错误
+
+score = int(input())
+if score >= 60:
+    print("及格")
+else:
+    print("不及格")
+
+讲评：原代码报 IndentationError；if 下 print 缩进 4 空格。
+
+S03-13 成绩单综合评价
+
+name = input()
+score = int(input())
+if score >= 90:
+    level = "优秀"
+elif score >= 80:
+    level = "良好"
+elif score >= 60:
+    level = "及格"
+else:
+    level = "不及格"
+print(name, "：", level)
+if score >= 60:
+    print("无需补考")
+else:
+    print("需补考")
+
+讲评：四档等级用 if-elif-else；再补一个 if 判断是否补考。
+
+S03-14 阶梯电价
+
+kwh = int(input())
+if kwh <= 100:
+    fee = kwh * 0.5
+elif kwh <= 300:
+    fee = 100 * 0.5 + (kwh - 100) * 0.6
+else:
+    fee = 100 * 0.5 + 200 * 0.6 + (kwh - 300) * 0.8
+print("电费：", fee, "元")
+
+讲评：第一档 100 度内按 0.5；超出部分逐档累加。
+
+S03-16 选做：三元表达式改写
+
+age = int(input())
+ticket = "成人票" if age >= 18 else "儿童票"
+print(ticket)
+
+讲评：用三元表达式一行写完二选一；结果与 if-else 相同。
+

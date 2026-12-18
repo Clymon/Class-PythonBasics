@@ -1,0 +1,13 @@
+body{margin:0;font:18px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;color:#111315;background:#f6f4ef}
+main{width:min(1100px,90%);margin:54px auto 100px}
+header{border-top:4px solid #15181e;padding:14px 0;font-size:16px;letter-spacing:.06em}
+header span{float:right;color:#ad3612}
+h1{margin:36px 0 0;line-height:1.2;font-size:clamp(34px,6vw,72px);letter-spacing:-.035em}
+p{color:#54504a;margin:10px 0}p:last-of-type{margin-bottom:38px}
+a{color:inherit;display:grid;grid-template-columns:64px 255px 1fr 84px;gap:18px;align-items:center;text-decoration:none;border-top:1px solid #11131535;padding:21px 6px}
+a:hover,a:focus-visible{background:#efe6da}
+a b{color:#a5310e;font-weight:600}
+a strong{font-size:23px}
+a span,small{color:#514e49}
+small{text-align:right}
+@media(max-width:920px){a{grid-template-columns:42px 1fr 70px}a span{grid-row:2;grid-column:2/4}header{font-size:13px}}

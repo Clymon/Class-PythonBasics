@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-04",
+  "generator": "内置 image_gen",
+  "prompt": "Use case: precise-object-edit. Image 1 is the EDIT TARGET: a transparent chibi Doubao girl full-body game illustration. Image 2 is the verified Doubao red scarf avatar identity reference from the app's TestFlight icon. Modify image 1 with exactly TWO changes: (1) add the distinctive thick vivid RED KNITTED SCARF wrapped around her neck like image 2, with overlapping broad folds covering the white collar, and two short red ends draping onto the upper chest. The red scarf must be a prominent identity feature, not a tiny bow, not a thin neck ribbon. Preserve dark brown asymmetric bob, brown eyes, face, expression, dark outfit, blue waist pouch, shoes, body proportions, lighting and cel-shaded style. (2) REMOVE the bell completely from the raised hand on the viewer's right, including its hanging blue ribbon, bow, handle, wifi motif and all bell fragments. Change that hand to a relaxed friendly EMPTY open hand, palm slightly upward, fingers naturally extended. Keep the other waving hand unchanged. Both hands must be completely empty. Do not add weapons or substitute props. Keep one full-body character, same composition and genuine transparent alpha background. No floor, no shadow, no blue circle, no labels, no text, no logos, no watermark. Do not change hairstyle, do not turn her into purple-haired Seed girl.",
+  "source_page": "https://testflight.apple.com/join/YthnpWFf",
+  "source_image": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a2/a9/27/a2a92734-d3b0-106f-737a-b61c37e1e563/AppIcon-0-0-1x_U007epad-0-8-0-sRGB-85-220.png/1920x1080bb-80.png",
+  "reference_local": "sources/codecombat-character-references/doubao-red-scarf-testflight.png",
+  "changes": [
+    "加回醒目的红色针织围脖",
+    "删除铃铛及挂绳，双手空手"
+  ],
+  "output": "11-豆包娘_红围脖_空手_v2.png",
+  "previous": "11-豆包娘_短发版.png"
+}

@@ -1,0 +1,713 @@
+[
+  {
+    "id": "S06-01",
+    "section": 1,
+    "title": "电脑出拳：随机 0、1、2",
+    "prompt": "猜拳游戏里，电脑要自己随机出手。请让电脑随机出 0、1、2 中的一个，按“电脑出： x”输出。0 是剪刀，1 是石头，2 是布。\n输入：无。\n输出：一行“电脑出： x”，x 是 0/1/2 中的一个。",
+    "filename": "s06_01.py",
+    "answer": "import random\ncomputer = random.randint(0, 2)\nprint(\"电脑出：\", computer)",
+    "checks": [
+      "能随机出 0/1/2",
+      "每次运行结果可能不同"
+    ],
+    "hint": "拓展：把 0/1/2 换成“剪刀/石头/布”输出（用 if/elif）。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "电脑出： 1\n",
+        "explanation": "randint(0,2) 每次随机给 0、1、2 中的一个，所以显示哪个都可能。",
+        "check": {
+          "type": "allowed",
+          "values": [
+            "电脑出： 0",
+            "电脑出： 1",
+            "电脑出： 2"
+          ]
+        }
+      }
+    ],
+    "focus": [
+      "随机",
+      "0/1/2"
+    ],
+    "fill": "________   # 导入随机模块\n________   # 随机取 0、1、2\nprint(\"电脑出：\", computer)",
+    "tier": "基础",
+    "first_step": "第一步：在文件第一行写 import random。",
+    "extend": "拓展：把 0/1/2 换成“剪刀/石头/布”输出（用 if/elif）。"
+  },
+  {
+    "id": "S06-02",
+    "section": 1,
+    "title": "连续出拳五次",
+    "prompt": "让电脑连续出拳 5 次，每次一行“电脑出： x”。\n输入：无。\n输出：5 行，每行一个随机结果。",
+    "filename": "s06_02.py",
+    "answer": "import random\nfor i in range(5):\n    print(\"电脑出：\", random.randint(0, 2))",
+    "checks": [
+      "恰好 5 行",
+      "每行都是合法随机结果"
+    ],
+    "hint": "拓展：统计 0/1/2 各出现了几次（加三个计数器）。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "电脑出： 1\n电脑出： 2\n电脑出： 1\n电脑出： 2\n电脑出： 0\n",
+        "explanation": "循环 5 次，每次取一个新的随机数，所以 5 行不一定相同。",
+        "check": {
+          "type": "pattern",
+          "regex": "^(电脑出： [012]\\n){5}$"
+        }
+      }
+    ],
+    "focus": [
+      "循环5次",
+      "随机"
+    ],
+    "fill": "________   # 导入随机模块\nfor i in range(5):\n    ________   # 取随机数并输出",
+    "tier": "基础",
+    "first_step": "第一步：先写 import random，再写 for i in range(5):。",
+    "extend": "拓展：统计 0/1/2 各出现了几次（加三个计数器）。"
+  },
+  {
+    "id": "S06-03",
+    "section": 1,
+    "title": "数字翻成文字：剪刀/石头/布",
+    "prompt": "电脑随机出一个 0/1/2，把它翻成文字输出：0→剪刀，1→石头，2→布。\n输入：无。\n输出：一行文字（剪刀、石头或布）。",
+    "filename": "s06_03.py",
+    "answer": "import random\nn = random.randint(0, 2)\nif n == 0:\n    print(\"剪刀\")\nelif n == 1:\n    print(\"石头\")\nelse:\n    print(\"布\")",
+    "checks": [
+      "三种情况都能出现",
+      "分支对应正确"
+    ],
+    "hint": "拓展：输出“电脑出： 石头（1）”这种带编号的格式。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "剪刀\n",
+        "explanation": "n 随机取 0/1/2，三个分支分别对应剪刀、石头、布。",
+        "check": {
+          "type": "allowed",
+          "values": [
+            "剪刀",
+            "石头",
+            "布"
+          ]
+        }
+      }
+    ],
+    "focus": [
+      "if/elif",
+      "对应关系"
+    ],
+    "fill": "import random\nn = random.randint(0, 2)\n________   # 0 对应剪刀\n    print(\"剪刀\")\n________   # 1 对应石头\n    print(\"石头\")\n________   # 其余是布\n    print(\"布\")",
+    "tier": "进阶",
+    "first_step": "第一步：先写 import random，取到 n。",
+    "extend": "拓展：输出“电脑出： 石头（1）”这种带编号的格式。"
+  },
+  {
+    "id": "S06-04",
+    "section": 2,
+    "title": "玩家出拳：读入并转换",
+    "prompt": "玩家输入 0、1、2 中的一个，程序把它转成整数并按“玩家出： x”输出。\n输入：一行，0/1/2。\n输出：一行“玩家出： x”。",
+    "filename": "s06_04.py",
+    "answer": "player = int(input())\nprint(\"玩家出：\", player)",
+    "checks": [
+      "用了 int 转换",
+      "输出与输入一致"
+    ],
+    "hint": "拓展：输入不是 0/1/2 时提示“只能输入 0/1/2”（先想清楚再写）。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "1"
+        ],
+        "output": "玩家出： 1\n",
+        "explanation": "input 读进来是文字“1”，int 转成整数 1 再输出。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "2"
+        ],
+        "output": "玩家出： 2\n",
+        "explanation": "输入 2，转换后输出 2。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [
+      "int",
+      "input"
+    ],
+    "fill": "player = ________   # 读入并转成整数\n________   # 输出玩家出拳",
+    "tier": "基础",
+    "first_step": "第一步：先写 player = input()，再想想要不要转换。",
+    "extend": "拓展：输入不是 0/1/2 时提示“只能输入 0/1/2”（先想清楚再写）。"
+  },
+  {
+    "id": "S06-05",
+    "section": 2,
+    "title": "判平局",
+    "prompt": "依次输入玩家和电脑的出拳（都是 0/1/2），判断是否平局：相同输出“平局”，不同输出“不是平局”。\n输入：两行整数。\n输出：一行结论。",
+    "filename": "s06_05.py",
+    "answer": "p = int(input())\nc = int(input())\nif p == c:\n    print(\"平局\")\nelse:\n    print(\"不是平局\")",
+    "checks": [
+      "相同判平局",
+      "不同判不是平局"
+    ],
+    "hint": "拓展：不平局时再说出谁赢。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "1",
+          "1"
+        ],
+        "output": "平局\n",
+        "explanation": "双方都是 1，相同，所以平局。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "0",
+          "2"
+        ],
+        "output": "不是平局\n",
+        "explanation": "0 和 2 不同，不是平局。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [
+      "比较",
+      "if/else"
+    ],
+    "fill": "p = int(input())\nc = int(input())\n________   # 判断两人是否相同\n    print(\"平局\")\n________\n    print(\"不是平局\")",
+    "tier": "基础",
+    "first_step": "第一步：先把 p 和 c 读进来。",
+    "extend": "拓展：不平局时再说出谁赢。"
+  },
+  {
+    "id": "S06-06",
+    "section": 2,
+    "title": "一局胜负：谁赢",
+    "prompt": "依次输入玩家和电脑的出拳（0 剪刀、1 石头、2 布），判出这一局：玩家赢、平局或电脑赢。规则：剪刀胜布、石头胜剪刀、布胜石头。\n输入：两行整数。\n输出：一行“玩家赢 / 平局 / 电脑赢”。",
+    "filename": "s06_06.py",
+    "answer": "p = int(input())\nc = int(input())\nif (p == 0 and c == 2) or (p == 1 and c == 0) or (p == 2 and c == 1):\n    print(\"玩家赢\")\nelif p == c:\n    print(\"平局\")\nelse:\n    print(\"电脑赢\")",
+    "checks": [
+      "三种结果都判对",
+      "条件覆盖三种赢法"
+    ],
+    "hint": "拓展：把“玩家赢”的条件反过来写成“电脑赢”的条件，验证结果一致。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "1",
+          "0"
+        ],
+        "output": "玩家赢\n",
+        "explanation": "石头(1) 胜 剪刀(0)，玩家赢。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "0",
+          "0"
+        ],
+        "output": "平局\n",
+        "explanation": "双方都是剪刀(0)，平局。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "0",
+          "1"
+        ],
+        "output": "电脑赢\n",
+        "explanation": "剪刀(0) 输给 石头(1)，电脑赢。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [
+      "多条件",
+      "and/or"
+    ],
+    "fill": "p = int(input())\nc = int(input())\n________   # 玩家赢的三种情况\n    print(\"玩家赢\")\n________   # 双方相同\n    print(\"平局\")\nelse:\n    print(\"电脑赢\")",
+    "tier": "进阶",
+    "first_step": "第一步：先判平局（if p == c），再补另外两种。",
+    "extend": "拓展：把“玩家赢”的条件反过来写成“电脑赢”的条件，验证结果一致。"
+  },
+  {
+    "id": "S06-07",
+    "section": 3,
+    "title": "多局循环：输入结束就停",
+    "prompt": "连续录入出拳记录，输入“结束”时停止。每读一行，输出“记录： x”。\n输入：若干行，最后一行是“结束”。\n输出：每行一条记录，不输出“结束”。",
+    "filename": "s06_07.py",
+    "answer": "while True:\n    s = input()\n    if s == \"结束\":\n        break\n    print(\"记录：\", s)",
+    "checks": [
+      "读到结束就停",
+      "不输出结束那行"
+    ],
+    "hint": "拓展：加一个计数器，最后输出一共录了几条。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "1",
+          "2",
+          "结束"
+        ],
+        "output": "记录： 1\n记录： 2\n",
+        "explanation": "读到 1、2 各记一条，读到“结束”跳出循环。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "0",
+          "7",
+          "结束"
+        ],
+        "output": "记录： 0\n记录： 7\n",
+        "explanation": "非 0/1/2 也照记，这里只练循环，还没做校验。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [
+      "while",
+      "break"
+    ],
+    "fill": "________   # 一直循环\n    s = input()\n    ________   # 读到“结束”就退出\n        break\n    print(\"记录：\", s)",
+    "tier": "进阶",
+    "first_step": "第一步：写 while True:，再读一行。",
+    "extend": "拓展：加一个计数器，最后输出一共录了几条。"
+  },
+  {
+    "id": "S06-08",
+    "section": 3,
+    "title": "计分：胜、平、负",
+    "prompt": "连续录入对局：每局先输入玩家出拳，再输入电脑出拳（各一行），输入“结束”停止。统计玩家赢、平局、电脑赢各几局，最后输出三行。\n输入：按“玩家、电脑”交替的多行，最后一行“结束”。\n输出：三行“玩家胜： x / 平局： y / 电脑胜： z”。",
+    "filename": "s06_08.py",
+    "answer": "win = 0\ntie = 0\nlose = 0\nwhile True:\n    s = input()\n    if s == \"结束\":\n        break\n    p = int(s)\n    c = int(input())\n    if (p == 0 and c == 2) or (p == 1 and c == 0) or (p == 2 and c == 1):\n        win += 1\n    elif p == c:\n        tie += 1\n    else:\n        lose += 1\nprint(\"玩家胜：\", win)\nprint(\"平局：\", tie)\nprint(\"电脑胜：\", lose)",
+    "checks": [
+      "三种结果分别计数",
+      "结束才停"
+    ],
+    "hint": "拓展：输出胜率（保留两位小数）。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "1",
+          "0",
+          "0",
+          "0",
+          "结束"
+        ],
+        "output": "玩家胜： 1\n平局： 1\n电脑胜： 0\n",
+        "explanation": "石头胜剪刀、双方剪刀平、共 1 胜 1 平。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "2",
+          "2",
+          "0",
+          "1",
+          "结束"
+        ],
+        "output": "玩家胜： 0\n平局： 1\n电脑胜： 1\n",
+        "explanation": "布对布平、剪刀输石头，共 1 平 1 负。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [
+      "计数",
+      "循环里判断"
+    ],
+    "fill": "win = 0\ntie = 0\nlose = 0\nwhile True:\n    s = input()\n    if s == \"结束\":\n        break\n    p = int(s)\n    c = int(input())\n    ________   # 玩家赢就加 1\n        win += 1\n    ________\n        tie += 1\n    else:\n        lose += 1\nprint(\"玩家胜：\", win)\nprint(\"平局：\", tie)\nprint(\"电脑胜：\", lose)",
+    "tier": "进阶",
+    "first_step": "第一步：先把三个计数器设为 0。",
+    "extend": "拓展：输出胜率（保留两位小数）。"
+  },
+  {
+    "id": "S06-09",
+    "section": 4,
+    "title": "完整一局：电脑随机 + 判胜负",
+    "prompt": "把随机和判断接起来：电脑随机出拳，玩家输入出拳，输出“玩家出： p，电脑出： c，结果”。\n输入：一行，玩家 0/1/2。\n输出：一行，包含双方出拳和结果。",
+    "filename": "s06_09.py",
+    "answer": "import random\np = int(input())\nc = random.randint(0, 2)\nif (p == 0 and c == 2) or (p == 1 and c == 0) or (p == 2 and c == 1):\n    r = \"玩家赢\"\nelif p == c:\n    r = \"平局\"\nelse:\n    r = \"电脑赢\"\nprint(\"玩家出：\", p, \"，电脑出：\", c, \"，\", r)",
+    "checks": [
+      "随机和判断接上了",
+      "一行包含三部分"
+    ],
+    "hint": "拓展：把结果换成“恭喜你赢了”“再接再厉”等口语化说法。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "1"
+        ],
+        "output": "玩家出： 1 ，电脑出： 0 ， 玩家赢\n",
+        "explanation": "电脑随机出拳，结果随电脑出拳而变，这一行三部分固定。",
+        "check": {
+          "type": "pattern",
+          "regex": "^玩家出： [012] ，电脑出： [012] ， (玩家赢|平局|电脑赢)\n$"
+        }
+      }
+    ],
+    "focus": [
+      "random",
+      "if/elif"
+    ],
+    "fill": "import random\np = int(input())\nc = random.randint(0, 2)\n________   # 判玩家赢\n    r = \"玩家赢\"\nelif p == c:\n    r = \"平局\"\nelse:\n    r = \"电脑赢\"\n________   # 输出双方出拳和结果",
+    "tier": "进阶",
+    "first_step": "第一步：先取到玩家的 p 和电脑的 c。",
+    "extend": "拓展：把结果换成“恭喜你赢了”“再接再厉”等口语化说法。"
+  },
+  {
+    "id": "S06-10",
+    "section": 4,
+    "title": "完整游戏：多局对战与战绩",
+    "prompt": "组装完整游戏：先输出“欢迎来玩猜拳！”，然后一局一局来（玩家输入 0/1/2，电脑随机），每局输出“第 n 局：玩家 p，电脑 c，结果”，输入“结束”停止，最后输出战绩。\n输入：玩家出拳若干行，最后一行“结束”。\n输出：每局一行，加一行“战绩：玩家胜 x 局，电脑胜 y 局，平局 z 局”。",
+    "filename": "s06_10.py",
+    "answer": "import random\nprint(\"欢迎来玩猜拳！\")\nwin = 0\nlose = 0\ntie = 0\nn = 0\nwhile True:\n    s = input()\n    if s == \"结束\":\n        break\n    p = int(s)\n    c = random.randint(0, 2)\n    n += 1\n    if (p == 0 and c == 2) or (p == 1 and c == 0) or (p == 2 and c == 1):\n        r = \"玩家赢\"\n        win += 1\n    elif p == c:\n        r = \"平局\"\n        tie += 1\n    else:\n        r = \"电脑赢\"\n        lose += 1\n    print(\"第\", n, \"局：玩家\", p, \"，电脑\", c, \"，\", r)\nprint(\"战绩：玩家胜\", win, \"局，电脑胜\", lose, \"局，平局\", tie, \"局\")",
+    "checks": [
+      "欢迎语、每局、战绩都在",
+      "随机接进循环"
+    ],
+    "hint": "拓展：三局两胜就停；或把“结束”换成输入 q。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "1",
+          "0",
+          "结束"
+        ],
+        "output": "欢迎来玩猜拳！\n第 1 局：玩家 1 ，电脑 1 ， 平局\n第 2 局：玩家 0 ，电脑 1 ， 电脑赢\n战绩：玩家胜 0 局，电脑胜 1 局，平局 1 局\n",
+        "explanation": "打 2 局后结束，战绩按实际胜负累加；电脑出拳随机，结果会变。",
+        "check": {
+          "type": "pattern",
+          "regex": "^欢迎来玩猜拳！\n(第 \\d+ 局：玩家 [012] ，电脑 [012] ， (玩家赢|平局|电脑赢)\n)+战绩：玩家胜 \\d+ 局，电脑胜 \\d+ 局，平局 \\d+ 局\n$"
+        }
+      }
+    ],
+    "focus": [
+      "组装",
+      "循环+随机"
+    ],
+    "fill": "import random\nprint(\"欢迎来玩猜拳！\")\nwin = 0\nlose = 0\ntie = 0\nn = 0\nwhile True:\n    s = input()\n    if s == \"结束\":\n        break\n    p = int(s)\n    ________   # 电脑随机出拳\n    n += 1\n    ________   # 判玩家赢\n        r = \"玩家赢\"\n        win += 1\n    elif p == c:\n        r = \"平局\"\n        tie += 1\n    else:\n        r = \"电脑赢\"\n        lose += 1\n    print(\"第\", n, \"局：玩家\", p, \"，电脑\", c, \"，\", r)\n________   # 输出战绩",
+    "tier": "挑战",
+    "first_step": "第一步：先把“欢迎来玩猜拳！”打印出来。",
+    "extend": "拓展：三局两胜就停；或把“结束”换成输入 q。"
+  },
+  {
+    "id": "S06-11",
+    "section": 4,
+    "title": "非法输入：只认 0/1/2",
+    "prompt": "在录入玩家出拳时，只接受 0/1/2。输入其他内容时输出“只能输入 0/1/2”，然后继续等下一行；输入“结束”才停止。\n输入：若干行，最后一行“结束”。\n输出：合法输入各一行“收到： x”，非法输入各一行提示。",
+    "filename": "s06_11.py",
+    "answer": "while True:\n    s = input()\n    if s == \"结束\":\n        break\n    if s not in [\"0\", \"1\", \"2\"]:\n        print(\"只能输入 0/1/2\")\n        continue\n    print(\"收到：\", s)",
+    "checks": [
+      "非法输入给提示",
+      "合法输入照常收"
+    ],
+    "hint": "拓展：用 try/except 包住 int() 转换，非法时也不崩。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "1",
+          "9",
+          "0",
+          "结束"
+        ],
+        "output": "收到： 1\n只能输入 0/1/2\n收到： 0\n",
+        "explanation": "1、0 合法，9 非法给提示；最后的“结束”不输出。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "9",
+          "结束"
+        ],
+        "output": "只能输入 0/1/2\n",
+        "explanation": "9 非法，提示后继续；读到“结束”才停。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [
+      "in",
+      "continue"
+    ],
+    "fill": "while True:\n    s = input()\n    if s == \"结束\":\n        break\n    ________   # 只接受 0/1/2\n        print(\"只能输入 0/1/2\")\n        ________   # 跳过本次，继续下一行\n    print(\"收到：\", s)",
+    "tier": "挑战",
+    "first_step": "第一步：先照 S06-07 写出循环和结束判断。",
+    "extend": "拓展：用 try/except 包住 int() 转换，非法时也不崩。"
+  },
+  {
+    "id": "S06-12",
+    "section": 4,
+    "title": "选做：三局两胜",
+    "prompt": "选做。每局依次输入玩家和电脑的出拳（各一行），先赢 2 局的一方获胜，随即输出“三局两胜：玩家获胜”或“三局两胜：电脑获胜”并结束。\n输入：按“玩家、电脑”交替的多行。\n输出：一行最终结论。",
+    "filename": "s06_12.py",
+    "answer": "win = 0\nlose = 0\nwhile win < 2 and lose < 2:\n    p = int(input())\n    c = int(input())\n    if (p == 0 and c == 2) or (p == 1 and c == 0) or (p == 2 and c == 1):\n        win += 1\n    elif p != c:\n        lose += 1\nif win == 2:\n    print(\"三局两胜：玩家获胜\")\nelse:\n    print(\"三局两胜：电脑获胜\")",
+    "checks": [
+      "先到 2 就停",
+      "平局不计"
+    ],
+    "hint": "拓展：把“先到 2”改成“先到 3”，或加平局不计。",
+    "statement_style": "problem",
+    "mode": "选做",
+    "cases": [
+      {
+        "input": [
+          "1",
+          "0",
+          "0",
+          "2"
+        ],
+        "output": "三局两胜：玩家获胜\n",
+        "explanation": "玩家连赢两局（石头胜剪刀、剪刀胜布），到 2 就停。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "0",
+          "1",
+          "1",
+          "2",
+          "2",
+          "0"
+        ],
+        "output": "三局两胜：电脑获胜\n",
+        "explanation": "玩家先输两局，电脑获胜。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [
+      "条件循环",
+      "计数"
+    ],
+    "fill": "win = 0\nlose = 0\n________   # 一方先到 2 局就停\n    p = int(input())\n    c = int(input())\n    ________   # 玩家赢\n        win += 1\n    elif p != c:\n        lose += 1\nif win == 2:\n    print(\"三局两胜：玩家获胜\")\nelse:\n    print(\"电脑获胜\")",
+    "tier": "挑战",
+    "first_step": "第一步：先想清楚“什么时候停”（win 到 2 或 lose 到 2）。",
+    "extend": "拓展：把“先到 2”改成“先到 3”，或加平局不计。"
+  },
+  {
+    "id": "S06-13",
+    "section": 1,
+    "title": "统计出现次数",
+    "prompt": "连续输入 10 个 0/1/2（每行一个），统计 0、1、2 各出现几次，分三行输出。\n输入：10 行，每行 0/1/2。\n输出：三行“0： x / 1： y / 2： z”。",
+    "filename": "s06_13.py",
+    "answer": "a = 0\nb = 0\nc = 0\nfor i in range(10):\n    n = int(input())\n    if n == 0:\n        a += 1\n    elif n == 1:\n        b += 1\n    else:\n        c += 1\nprint(\"0：\", a)\nprint(\"1：\", b)\nprint(\"2：\", c)",
+    "checks": [
+      "三个计数分别累加",
+      "共 10 个"
+    ],
+    "hint": "拓展：改成边输入边输出当前进度（每输一个报一次）。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "0",
+          "1",
+          "2",
+          "0",
+          "1",
+          "2",
+          "0",
+          "0",
+          "1",
+          "2"
+        ],
+        "output": "0： 4\n1： 3\n2： 3\n",
+        "explanation": "数一遍：0 有 4 个、1 有 3 个、2 有 3 个。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2"
+        ],
+        "output": "0： 0\n1： 0\n2： 10\n",
+        "explanation": "十个全是 2，所以 0 和 1 都是 0。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [
+      "计数",
+      "for 循环"
+    ],
+    "fill": "a = 0\nb = 0\nc = 0\nfor i in range(10):\n    n = int(input())\n    ________   # n 是 0\n        a += 1\n    ________   # n 是 1\n        b += 1\n    else:\n        ________   # 其余是 2\nprint(\"0：\", a)\nprint(\"1：\", b)\nprint(\"2：\", c)",
+    "tier": "进阶",
+    "first_step": "第一步：先把三个计数器设为 0，再写 for i in range(10):。",
+    "extend": "拓展：改成边输入边输出当前进度（每输一个报一次）。"
+  },
+  {
+    "id": "S06-14",
+    "section": 3,
+    "title": "战绩与胜率",
+    "prompt": "多局录入（每局先玩家、再电脑，输“结束”停），统计后输出战绩和胜率。胜率 = 玩家胜局 ÷ 总局数 × 100%，保留一位小数。\n输入：按“玩家、电脑”交替的多行，最后一行“结束”。\n输出：四行：玩家胜、平局、电脑胜、胜率。",
+    "filename": "s06_14.py",
+    "answer": "win = 0\ntie = 0\nlose = 0\nwhile True:\n    s = input()\n    if s == \"结束\":\n        break\n    p = int(s)\n    c = int(input())\n    if (p == 0 and c == 2) or (p == 1 and c == 0) or (p == 2 and c == 1):\n        win += 1\n    elif p == c:\n        tie += 1\n    else:\n        lose += 1\ntotal = win + tie + lose\nprint(\"玩家胜：\", win)\nprint(\"平局：\", tie)\nprint(\"电脑胜：\", lose)\nprint(\"胜率：\", round(win / total * 100, 1), \"%\")",
+    "checks": [
+      "总局数算对",
+      "保留一位小数"
+    ],
+    "hint": "拓展：胜率保留两位小数，或输出“胜/平/负”百分比。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "1",
+          "0",
+          "0",
+          "0",
+          "2",
+          "2",
+          "结束"
+        ],
+        "output": "玩家胜： 1\n平局： 2\n电脑胜： 0\n胜率： 33.3 %\n",
+        "explanation": "三局：1 胜、1 平、1 负，胜率 1÷3≈33.3%。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "1",
+          "0",
+          "0",
+          "1",
+          "结束"
+        ],
+        "output": "玩家胜： 1\n平局： 0\n电脑胜： 1\n胜率： 50.0 %\n",
+        "explanation": "两局：1 胜 1 负，胜率 50.0%。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [
+      "round",
+      "胜率"
+    ],
+    "fill": "win = 0\ntie = 0\nlose = 0\nwhile True:\n    s = input()\n    if s == \"结束\":\n        break\n    p = int(s)\n    c = int(input())\n    ________   # 玩家赢\n        win += 1\n    elif p == c:\n        tie += 1\n    else:\n        lose += 1\ntotal = win + tie + lose\n________   # 输出胜率，保留一位小数",
+    "tier": "进阶",
+    "first_step": "第一步：先照 S06-08 把三行战绩写出来，再加胜率。",
+    "extend": "拓展：胜率保留两位小数，或输出“胜/平/负”百分比。"
+  },
+  {
+    "id": "S06-15",
+    "section": 3,
+    "title": "限局数：打满 n 局",
+    "prompt": "先输入局数 n，然后打 n 局：每局输入玩家和电脑的出拳（各一行），最后输出战绩。\n输入：第一行 n，随后 n 组“玩家、电脑”。\n输出：三行战绩。",
+    "filename": "s06_15.py",
+    "answer": "n = int(input())\nwin = 0\ntie = 0\nlose = 0\nfor i in range(n):\n    p = int(input())\n    c = int(input())\n    if (p == 0 and c == 2) or (p == 1 and c == 0) or (p == 2 and c == 1):\n        win += 1\n    elif p == c:\n        tie += 1\n    else:\n        lose += 1\nprint(\"玩家胜：\", win)\nprint(\"平局：\", tie)\nprint(\"电脑胜：\", lose)",
+    "checks": [
+      "局数由 n 决定",
+      "战绩正确"
+    ],
+    "hint": "拓展：改成 while 打到一方先赢 2 局（三局两胜）。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "3",
+          "1",
+          "0",
+          "0",
+          "0",
+          "2",
+          "2"
+        ],
+        "output": "玩家胜： 1\n平局： 2\n电脑胜： 0\n",
+        "explanation": "打 3 局：1 胜、1 平、1 负。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "2",
+          "0",
+          "1",
+          "1",
+          "2"
+        ],
+        "output": "玩家胜： 0\n平局： 0\n电脑胜： 2\n",
+        "explanation": "打 2 局：都输，电脑胜 2。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [
+      "for 循环",
+      "计数"
+    ],
+    "fill": "n = int(input())\nwin = 0\ntie = 0\nlose = 0\n________   # 打满 n 局\n    p = int(input())\n    c = int(input())\n    ________   # 玩家赢\n        win += 1\n    elif p == c:\n        tie += 1\n    else:\n        lose += 1\nprint(\"玩家胜：\", win)\nprint(\"平局：\", tie)\nprint(\"电脑胜：\", lose)",
+    "tier": "挑战",
+    "first_step": "第一步：先读局数 n，再写 for i in range(n):。",
+    "extend": "拓展：改成 while 打到一方先赢 2 局（三局两胜）。"
+  }
+]

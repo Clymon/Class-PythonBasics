@@ -1,0 +1,41 @@
+{
+  "robots": [
+    {
+      "x": 1,
+      "y": 1,
+      "_prev_x": 1,
+      "_prev_y": 1,
+      "_prev_orientation": 0,
+      "objects": {},
+      "_orientation": 0,
+      "_is_leaky": true,
+      "_trace_history": [],
+      "_trace_style": "default",
+      "_trace_color": "seagreen",
+      "__id": 2,
+      "model": "classic"
+    }
+  ],
+  "walls": {},
+  "description": [
+    "拾取全部物品并停在最右格。每个物品格只有一个token。程序不得按物品位置写死。"
+  ],
+  "small_tiles": false,
+  "rows": 1,
+  "cols": 5,
+  "objects": {
+    "2,1": {
+      "token": 1
+    },
+    "5,1": {
+      "token": 1
+    }
+  },
+  "goal": {
+    "position": {
+      "x": 5,
+      "y": 1
+    },
+    "objects": {}
+  }
+}

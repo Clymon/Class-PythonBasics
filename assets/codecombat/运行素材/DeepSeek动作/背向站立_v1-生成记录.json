@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-05",
+  "tool": "image_gen",
+  "file": "背向站立_v1.png",
+  "reference": "../../DeepSeek素材/03-钢盆头盔与饭勺.png",
+  "prompt": "Use case: identity-preserve. Game sprite for the same DeepSeek whale-girl in reference image. Create ONE complete full-body BACK VIEW idle pose of her facing away and walking north into a game dungeon, viewed from the same fixed elevated 49-degree game camera. Preserve exact blue-gradient long hair, whale fins and whale tail, navy and white maid dress, upside-down EMPTY stainless steel washbasin helmet, wooden rice paddle held in her right hand. Her face is not visible from the back; helmet rear and rear dress bow must be drawn properly, not a rotated or mirrored front image. 2.5-head chibi proportions, clean cel shaded game art, full feet and tail visible, neutral standing feet together, no ground, no cast shadow, no glow, no text, no platform, no background. Real transparent background, single centered character, square canvas.",
+  "status": "已生成，尚未完成游戏锚点与回放验收"
+}

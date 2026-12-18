@@ -1,0 +1,152 @@
+{
+  "application": "PyCharm",
+  "version": "2026.2.3",
+  "platform": "macOS",
+  "python": "3.12.13",
+  "records": [
+    {
+      "path": "assets/courseware/s04-pycharm-live/s04-break.png",
+      "width": 4718592,
+      "height": 4292935744,
+      "sha256": "c21aafe98744291fa6d65ee479b9bb5f05a49f31506438cec8c552469e518b73",
+      "text_record": "assets/courseware/s04-pycharm-live/s04-break.txt",
+      "source": "本机PyCharm实际运行截图",
+      "date": "2026-10-28"
+    },
+    {
+      "path": "assets/courseware/s04-pycharm-live/s04-continue.png",
+      "width": 4718592,
+      "height": 4292935744,
+      "sha256": "b216cb82aaee4ef82d959620e9ee0dd655f3f5a3883ee6432fc1ae93480d1390",
+      "text_record": "assets/courseware/s04-pycharm-live/s04-continue.txt",
+      "source": "本机PyCharm实际运行截图",
+      "date": "2026-10-28"
+    },
+    {
+      "path": "assets/courseware/s04-pycharm-live/s04-countdown.png",
+      "width": 4718592,
+      "height": 4292935744,
+      "sha256": "7abca368c9fc355439c779682893b6b27f1244bca884db67ab64eebbf00e3304",
+      "text_record": "assets/courseware/s04-pycharm-live/s04-countdown.txt",
+      "source": "本机PyCharm实际运行截图",
+      "date": "2026-10-28"
+    },
+    {
+      "path": "assets/courseware/s04-pycharm-live/s04-filter.png",
+      "width": 4718592,
+      "height": 4292935744,
+      "sha256": "ae485b53737eea3c0ee014fd490d77f63815c6acf386834a7f7145f7c83208af",
+      "text_record": "assets/courseware/s04-pycharm-live/s04-filter.txt",
+      "source": "本机PyCharm实际运行截图",
+      "date": "2026-10-28"
+    },
+    {
+      "path": "assets/courseware/s04-pycharm-live/s04-loop-else.png",
+      "width": 4718592,
+      "height": 4292935744,
+      "sha256": "03bf5113657cc2a6f740d5b2b75eff39c09d5f801bd327242121345050e898f5",
+      "text_record": "assets/courseware/s04-pycharm-live/s04-loop-else.txt",
+      "source": "本机PyCharm实际运行截图",
+      "date": "2026-10-28"
+    },
+    {
+      "path": "assets/courseware/s04-pycharm-live/s04-number.png",
+      "width": 4718592,
+      "height": 4292935744,
+      "sha256": "7d643d70c0058b7609e6a1c4da28b56dc4b3823a238c5b0cb7a2a99e0161add3",
+      "text_record": "assets/courseware/s04-pycharm-live/s04-number.txt",
+      "source": "本机PyCharm实际运行截图",
+      "date": "2026-10-28"
+    },
+    {
+      "path": "assets/courseware/s04-pycharm-live/s04-read.png",
+      "width": 4718592,
+      "height": 4292935744,
+      "sha256": "e69fdf9b2151737b0303b80f0f4779f0687106dd408e29190ed4f6ea2c8fdadd",
+      "text_record": "assets/courseware/s04-pycharm-live/s04-read.txt",
+      "source": "本机PyCharm实际运行截图",
+      "date": "2026-10-28"
+    },
+    {
+      "path": "assets/courseware/s04-pycharm-live/s04-repeat.png",
+      "width": 4718592,
+      "height": 4292935744,
+      "sha256": "397ff548553e74ef7a0d8aad62716b462dab6bc8cf88299b87a516d4e3d59cab",
+      "text_record": "assets/courseware/s04-pycharm-live/s04-repeat.txt",
+      "source": "本机PyCharm实际运行截图",
+      "date": "2026-10-28"
+    },
+    {
+      "path": "assets/courseware/s04-pycharm-live/s04-step.png",
+      "width": 4718592,
+      "height": 4292935744,
+      "sha256": "91fec0ef2cf73eeceafa7fe560abb27b096b28b39d3b0727d11a32b59d07a7b3",
+      "text_record": "assets/courseware/s04-pycharm-live/s04-step.txt",
+      "source": "本机PyCharm实际运行截图",
+      "date": "2026-10-28"
+    },
+    {
+      "path": "assets/courseware/s04-pycharm-live/s04-stop.png",
+      "width": 4718592,
+      "height": 4292935744,
+      "sha256": "8f99314cb6cfa63bc11ce33a43a4ab09253cee48289f1edb68b4d8bb3e7280b2",
+      "text_record": "assets/courseware/s04-pycharm-live/s04-stop.txt",
+      "source": "本机PyCharm实际运行截图",
+      "date": "2026-10-28"
+    },
+    {
+      "path": "assets/courseware/s04-pycharm-live/s04-stopped.png",
+      "width": 4718592,
+      "height": 4292935744,
+      "sha256": "6d6b14d3dc4050acbffe6196e3cbe7d0810fb0490591cb2ab3e699733973aa45",
+      "text_record": "assets/courseware/s04-pycharm-live/s04-stopped.txt",
+      "source": "本机PyCharm实际运行截图",
+      "date": "2026-10-28"
+    },
+    {
+      "path": "assets/courseware/s04-pycharm-live/s04-total.png",
+      "width": 4718592,
+      "height": 4292935744,
+      "sha256": "edffedb4312b24d818bee87b463b4a5bd44ebd3336316791bc263794ebd45b42",
+      "text_record": "assets/courseware/s04-pycharm-live/s04-total.txt",
+      "source": "本机PyCharm实际运行截图",
+      "date": "2026-10-28"
+    },
+    {
+      "path": "assets/courseware/s04-pycharm-live/s04-while.png",
+      "width": 4718592,
+      "height": 4292935744,
+      "sha256": "dbe23306a8c2d93c8fa0ac6f43727c85f0009cff8641eb7999aee5ed6c48cc7e",
+      "text_record": "assets/courseware/s04-pycharm-live/s04-while.txt",
+      "source": "本机PyCharm实际运行截图",
+      "date": "2026-10-28"
+    },
+    {
+      "path": "assets/courseware/s04-pycharm-live/s04-word.png",
+      "width": 4718592,
+      "height": 4292935744,
+      "sha256": "b00a22d89458d221ee682624844e3ac2f59dc15d66b856aa37ea306643c753b7",
+      "text_record": "assets/courseware/s04-pycharm-live/s04-word.txt",
+      "source": "本机PyCharm实际运行截图",
+      "date": "2026-10-28"
+    },
+    {
+      "path": "assets/courseware/s04-pycharm-live/s04-zero.png",
+      "width": 4718592,
+      "height": 4292935744,
+      "sha256": "dafe3fa7d7af025687fd2d3d7a55d6059669abb7b5386d964e7af61765cdef1d",
+      "text_record": "assets/courseware/s04-pycharm-live/s04-zero.txt",
+      "source": "本机PyCharm实际运行截图",
+      "date": "2026-10-28"
+    },
+    {
+      "path": "assets/courseware/s04-pycharm-live/s04-iterate.png",
+      "width": 4718592,
+      "height": 4292935744,
+      "sha256": "7f8b53d3b83b21afac52d9ab1592436eac399f14af551dd0b3611a0796f5e380",
+      "text_record": "assets/courseware/s04-pycharm-live/s04-iterate.txt",
+      "source": "本机PyCharm实际运行截图",
+      "date": "2026-10-29"
+    }
+  ]
+}

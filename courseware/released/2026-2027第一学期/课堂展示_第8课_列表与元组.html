@@ -1,0 +1,434 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>列表与元组 · Python 编程基础</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#111315;--paper:#f6f4ef;--accent:#e84c1e;--rust:#ac3614;--hair:rgba(17,19,21,.16);--mono:Menlo,Consolas,"PingFang SC",monospace}
+body{margin:0;background:#111318;color:var(--ink);font:24px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+.deck{width:1280px;height:720px;position:absolute;left:50%;top:calc(50% - 28px);margin:-360px -640px;transform-origin:center}
+.slide{display:none;flex-direction:column;width:1280px;height:720px;padding:28px 64px 70px;background:var(--paper);overflow:hidden}
+.slide.active{display:flex}
+header,.bar,nav,.tablist,.row{display:flex;align-items:center}
+header{justify-content:space-between;color:#51545a;font-size:17px;letter-spacing:.035em;border-bottom:1px solid var(--hair);padding-bottom:12px;font-variant-numeric:tabular-nums}
+header span:first-child:before{display:inline-block;content:"";height:13px;width:4px;background:var(--accent);margin-right:12px}
+h1,h2,h3,p,pre,figure,ol{margin:0}
+h1{font-size:44px;line-height:1.26;letter-spacing:-.025em;margin:22px 0 25px;text-wrap:balance}
+.stage{display:flex;flex:1 1 auto;min-height:0;flex-direction:column;justify-content:flex-start}
+.split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:42px;align-items:start}
+.split>div{min-width:0}
+.split>div+div{border-left:1px solid var(--hair);padding-left:32px}
+.equal{grid-template-columns:1fr 1fr;gap:56px}
+.photo{grid-template-columns: .76fr 1fr}
+.photo>div+div{padding:0;border:none}
+p+p,.row+p,p+.row,p+pre,pre+p,.tabs+p{margin-top:14px}
+p{overflow-wrap:anywhere}
+.lead{margin:-10px 0 20px;color:#45494d;font-size:26px}
+.row{gap:22px;border-top:1px solid var(--hair);padding:14px 0;align-items:baseline}
+.row b,small,.bar b,.why,.delivery,.link{color:var(--rust)}
+.row b{font:19px var(--mono)}
+small{display:block;font-size:18px;font-weight:650;margin-bottom:8px}
+p+small{margin-top:38px}
+.ask{line-height:1.4;font-size:32px;font-weight:650;margin-bottom:28px}
+.bar{gap:16px;margin-bottom:12px;font-size:18px;min-height:36px}
+.bar span{color:#4f5153}
+.bar button{margin-left:auto}
+.bar b{font:600 20px var(--mono)}
+button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;padding:6px 13px;border-radius:4px;line-height:1.35;font-size:18px}
+button:hover,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+nav{position:fixed;bottom:0;left:0;width:100%;height:56px;gap:18px;justify-content:center;color:#f6f4ef;background:#111318;font-size:16px;font-variant-numeric:tabular-nums}
+#toc{margin-left:32px}
+#notes,#toc{color:#ffad91}
+.link{border:1px solid currentColor;margin:8px 8px 8px 0}
+.bar .link{margin-top:0;margin-bottom:0}
+.accent{background:#b63810;color:white}
+.tablist{gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tablist button{border:1px solid var(--hair);min-width:35px;padding:4px 8px;font-size:17px}
+.tablist [aria-pressed=true]{background:#181b20;color:#fff}
+pre{font:24px/1.34 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+pre.py{background:#15181e;color:#f1f1f0;padding:16px 0;border-radius:6px;font-size:22px;line-height:1.38;white-space:normal}
+code{font-family:var(--mono)}
+.line{display:block;white-space:pre-wrap;padding:0 16px 0 55px;position:relative;min-height:1.38em}
+.line:before{content:attr(data-n);position:absolute;left:0;width:37px;font:16px/1.9 var(--mono);color:#abb2bd;text-align:right}
+.line:hover,.line.pinned{background:rgba(232,76,30,.16);box-shadow:inset 3px 0 var(--accent)}
+.tok-k,.tok-b{color:#ff9365}.tok-s{color:#b6da99}.tok-n,.tok-f{color:#98ceff}.tok-c{color:#b0b8c0}
+mark{color:#ffc381;background:transparent}
+.in{font-size:23px;color:#43464c;margin-bottom:15px}
+.out{font-size:27px;font-weight:600;line-height:1.36}
+.in,.out{white-space:break-spaces}
+.why,.explain{font-size:22px;margin-top:19px;padding-top:16px;border-top:1px solid var(--hair);color:#393c3e}
+.trace{font-size:36px;padding:32px 0;line-height:1.7;letter-spacing:.04em}
+.lab{background:#f3ece1}
+.question{font-size:23px;line-height:1.48}
+.question p+p{margin-top:10px}
+.question p:first-child{font-weight:600}
+.delivery{border-top:1px solid var(--hair);padding-top:12px;margin-top:auto;font-size:18px;color:#4a4642}
+table{border-collapse:collapse;width:100%;font-size:24px;text-align:left}
+td{border-bottom:1px solid var(--hair);padding:13px 12px}
+tr:first-child{color:#994021;font-weight:650}
+img{max-width:100%;max-height:310px;object-fit:contain;display:block;cursor:zoom-in}
+.crop{position:relative;overflow:hidden;margin:0 auto}
+.crop img{max-width:none;max-height:none;position:absolute}
+figcaption{margin:12px 0;font-size:20px}
+.cover{color:#faf7f2;background:radial-gradient(ellipse at 2% 107%,rgba(232,76,30,.23),transparent 63%),#111318}
+.cover header{color:#c5c1bb;border-color:#ffffff32}
+.cover h1{font-size:56px;margin-top:56px}
+.route{display:grid;grid-template-columns:1.18fr 1fr;gap:80px;margin-top:26px}
+.route p{font-size:35px;line-height:1.5;text-wrap:balance}
+.route small,.here b{color:#ff956d}
+.route small{margin:8px 0 20px}
+ol{list-style:none;padding:0}
+li{border-top:1px solid #ffffff33;padding:13px 0;color:#bbbcbf;font-size:23px}
+li b{font:18px var(--mono);margin-right:26px}
+.here{color:white;font-weight:650}
+.review .stage{padding-top:36px}
+dialog{margin:0 0 0 auto;max-width:none;max-height:none;width:min(820px,94vw);height:100vh;padding:38px;border:0;background:var(--paper);color:var(--ink);font-size:21px}
+dialog::backdrop{background:#111318ba}
+dialog form{float:right;background:#15181e;color:white}
+dialog h2{padding-right:86px;font-size:30px;margin-bottom:25px}
+dialog h3{margin:24px 0 12px}
+dialog .jump{display:block;width:100%;border-top:1px solid var(--hair);text-align:left;padding:12px;font-size:21px}
+.jump b{display:inline-block;min-width:50px;color:var(--rust)}
+dialog.zoom{width:100vw;padding:12px}
+.zoom img{max-width:100%;max-height:calc(100vh - 90px);margin:auto;cursor:zoom-out}
+@media(max-width:680px){nav{gap:2px}nav button{font-size:14px;padding:6px}#toc{margin:0}}
+@page{size:1280px 720px;margin:0}
+@media print{
+ body{overflow:visible;print-color-adjust:exact}
+ .deck{position:static;margin:0;transform:none!important;height:auto}
+ .slide{display:flex;break-after:page}
+ nav,dialog,button,.tablist,[data-fill]{display:none!important}
+ [data-task][hidden],.tabs>[data-pane]:nth-child(2){display:block!important}
+ .tabs>[data-pane]:not(:nth-child(2)){display:none!important}
+}
+.in i{color:#a63814;font:16px var(--mono);padding:0 7px}
+.in{font-size:22px;line-height:1.28;margin-bottom:11px}
+.lab .out{font-size:23px;line-height:1.3}
+.why{font-size:20px;margin-top:12px;padding-top:10px;line-height:1.42}
+.lab h1{margin:16px 0 20px}
+.question{line-height:1.41}
+.question p+p{margin-top:8px}
+.out{font-size:25px}
+.lab .bar{margin-bottom:9px}
+.stage small+.tabs .tablist{margin-bottom:8px}
+
+.bar [data-replay]{color:#fff;background:#aa3412;margin-left:auto}
+.bar [data-replay]+.link{margin-left:0}
+.player{padding:0 20px}
+.controls{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.controls input{flex:1;accent-color:#b63810}
+.controls span{font-size:21px;margin-left:auto}
+.playbody{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px}
+.playbody .py{position:relative;max-height:calc(100vh - 160px);overflow-y:auto}
+.current{box-shadow:inset 4px 0 #e84c1e;background:#702c17}
+.watch pre{font-size:22px;max-height:32vh;overflow:auto;margin-bottom:16px}
+.watch pre:last-child{color:var(--rust)}
+#s02-18 .out+small{display:none}
+
+</style></head><body>
+<main class="deck"><section class="slide cover" id="s08-unit-1" data-unit="1">
+<header><span>08　/　列表与元组　　 01 · 路线</span><span>01 / 29</span></header>
+<h1>列表与元组</h1><div class="stage"><div class="route"><div><small>第 01 站　/　课堂问题</small><p>成绩有三项，取第一项和取前一项有什么区别？</p></div><ol><li class="here"><b>01</b>用一个名字保存一排数据</li><li class=""><b>02</b>在名单里插队和追加</li><li class=""><b>03</b>逐个核对再统计</li><li class=""><b>04</b>用元组记录固定的一组值</li></ol></div></div>
+<template class="notes"><p>索引取出一个元素，切片得到一个新列表。只取一项的切片也有方括号。</p><p>把第一项改为 0，分别打印索引和切片的结果。</p></template></section><section class="slide " id="s08-02" data-unit="1">
+<header><span>08　/　列表与元组　　 01 · 示范</span><span>02 / 29</span></header>
+<h1>索引和切片</h1><div class="stage"><p class="lead">两行都有 88，哪一行保留了列表结构？</p><div class="split "><div><div class="bar"><b>s08_demo.py</b><span>整段运行</span><button data-replay>逐步执行</button></div><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(scores[<span class="tok-n">0</span>])</span><span class="line" data-n="3"><span class="tok-b">print</span>(scores[:<span class="tok-n">1</span>])</span><span class="line" data-n="4"><span class="tok-b">print</span>(scores[-<span class="tok-n">1</span>])</span><span class="line" data-n="5"><span class="tok-b">print</span>(<span class="tok-b">len</span>(scores))</span></code></pre><script class="runs" type="application/json">[{"inputs": [], "frames": [[1, "<module>", "", ""], [2, "<module>", "scores = [88, 92, 75]", ""], [3, "<module>", "scores = [88, 92, 75]", "88\n"], [4, "<module>", "scores = [88, 92, 75]", "88\n[88]\n"], [5, "<module>", "scores = [88, 92, 75]", "88\n[88]\n75\n"], [0, "<module>", "scores = [88, 92, 75]", "88\n[88]\n75\n3\n"]]}]</script></div><div><div class="io"><small>本次输出</small><pre class="out">88
+[88]
+75
+3</pre></div><p class="explain">只读一个位置得到整数。切片即使只取一项，也会得到一个列表。</p></div></div></div>
+<template class="notes"><p>只读一个位置得到整数。切片即使只取一项，也会得到一个列表。</p><h3>s08_demo.py · 完整代码</h3><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(scores[<span class="tok-n">0</span>])</span><span class="line" data-n="3"><span class="tok-b">print</span>(scores[:<span class="tok-n">1</span>])</span><span class="line" data-n="4"><span class="tok-b">print</span>(scores[-<span class="tok-n">1</span>])</span><span class="line" data-n="5"><span class="tok-b">print</span>(<span class="tok-b">len</span>(scores))</span></code></pre></template></section><section class="slide lab" id="s08-01" data-unit="1">
+<header><span>08　/　列表与元组　　 01 · S08-01　/　核心</span><span>03 / 29</span></header>
+<h1>取第一个元素</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s08_01.py</b><span>接在给定数据后</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>给定列表 nums，输出第一个元素。</p><p>输入：不需要输入。</p><p>输出：第一个元素。</p><pre class="py"><code><span class="line" data-n="1">nums = [<span class="tok-n">10</span>, <span class="tok-n">20</span>, <span class="tok-n">30</span>]</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">nums = [<span class="tok-n">10</span>, <span class="tok-n">20</span>, <span class="tok-n">30</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">10</pre></div><p class="why">第一个元素是 10。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>和字符串一样，第一个的位置是 0。</div></div><div class="row"><b>02</b><div>拓展：再输出最后一个元素。</div></div><div class="row"><b>03</b><div>按示例核对</div></div><h3>完整题面</h3><p>给定列表 nums，输出第一个元素。</p><p>输入：不需要输入。</p><p>输出：第一个元素。</p><pre class="py"><code><span class="line" data-n="1">nums = [<span class="tok-n">10</span>, <span class="tok-n">20</span>, <span class="tok-n">30</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide lab" id="s08-02" data-unit="1">
+<header><span>08　/　列表与元组　　 01 · S08-02　/　核心</span><span>04 / 29</span></header>
+<h1>取最后一个元素</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s08_02.py</b><span>接在给定数据后</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>给定列表 nums，输出最后一个元素。</p><p>输入：不需要输入。</p><p>输出：最后一个元素。</p><pre class="py"><code><span class="line" data-n="1">nums = [<span class="tok-n">10</span>, <span class="tok-n">20</span>, <span class="tok-n">30</span>]</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">nums = [<span class="tok-n">10</span>, <span class="tok-n">20</span>, <span class="tok-n">30</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">30</pre></div><p class="why">最后一个元素是 30。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>用负索引 -1。</div></div><div class="row"><b>02</b><div>拓展：输出倒数第二个。</div></div><div class="row"><b>03</b><div>按示例核对</div></div><h3>完整题面</h3><p>给定列表 nums，输出最后一个元素。</p><p>输入：不需要输入。</p><p>输出：最后一个元素。</p><pre class="py"><code><span class="line" data-n="1">nums = [<span class="tok-n">10</span>, <span class="tok-n">20</span>, <span class="tok-n">30</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide lab" id="s08-03" data-unit="1">
+<header><span>08　/　列表与元组　　 01 · S08-03　/　核心</span><span>05 / 29</span></header>
+<h1>取前两个</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s08_03.py</b><span>接在给定数据后</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>给定列表 nums，输出前两个元素。</p><p>输入：不需要输入。</p><p>输出：前两个元素。</p><pre class="py"><code><span class="line" data-n="1">nums = [<span class="tok-n">10</span>, <span class="tok-n">20</span>, <span class="tok-n">30</span>]</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">nums = [<span class="tok-n">10</span>, <span class="tok-n">20</span>, <span class="tok-n">30</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">[10, 20]</pre></div><p class="why">切片得 [10, 20]。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>切片写法同字符串：nums[:2]。</div></div><div class="row"><b>02</b><div>拓展：输出中间两个。</div></div><div class="row"><b>03</b><div>按示例核对</div></div><h3>完整题面</h3><p>给定列表 nums，输出前两个元素。</p><p>输入：不需要输入。</p><p>输出：前两个元素。</p><pre class="py"><code><span class="line" data-n="1">nums = [<span class="tok-n">10</span>, <span class="tok-n">20</span>, <span class="tok-n">30</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide lab" id="s08-04" data-unit="1">
+<header><span>08　/　列表与元组　　 01 · S08-04　/　拓展</span><span>06 / 29</span></header>
+<h1>列表长度</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s08_04.py</b><span>接在给定数据后</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>给定列表 nums，输出它有几个元素。</p><p>输入：不需要输入。</p><p>输出：一个整数。</p><pre class="py"><code><span class="line" data-n="1">nums = [<span class="tok-n">10</span>, <span class="tok-n">20</span>, <span class="tok-n">30</span>]</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">nums = [<span class="tok-n">10</span>, <span class="tok-n">20</span>, <span class="tok-n">30</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">3</pre></div><p class="why">3 个元素。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>用 len() 数长度。</div></div><div class="row"><b>02</b><div>拓展：把列表换成 5 个名字再看结果。</div></div><div class="row"><b>03</b><div>按示例核对</div></div><h3>完整题面</h3><p>给定列表 nums，输出它有几个元素。</p><p>输入：不需要输入。</p><p>输出：一个整数。</p><pre class="py"><code><span class="line" data-n="1">nums = [<span class="tok-n">10</span>, <span class="tok-n">20</span>, <span class="tok-n">30</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide review" id="s08-07" data-unit="1">
+<header><span>08　/　列表与元组　　 01 · 验收</span><span>07 / 29</span></header>
+<h1>用一个名字保存一排数据</h1><div class="stage"><div class="split equal"><div><small>回到开头的问题</small><p class="ask">成绩有三项，取第一项和取前一项有什么区别？</p><p>索引取出一个元素，切片得到一个新列表。只取一项的切片也有方括号。</p></div><div><small>换一组数据</small><p>把第一项改为 0，分别打印索引和切片的结果。</p><small>课堂练习系统</small><p>提交 S08-01、S08-02、S08-03 的源码和运行记录。拓展题另交。</p></div></div></div>
+<template class="notes"><p>未通过时，先记下异常类型和出错行，说明改动后再运行。没有报错时，对照第一处不同的输出检查变量。</p></template></section><section class="slide cover" id="s08-unit-2" data-unit="2">
+<header><span>08　/　列表与元组　　 02 · 路线</span><span>08 / 29</span></header>
+<h1>在名单里插队和追加</h1><div class="stage"><div class="route"><div><small>第 02 站　/　课堂问题</small><p>临时补报的同学要排第二，为什么不能直接追加？</p></div><ol><li class=""><b>01</b>用一个名字保存一排数据</li><li class="here"><b>02</b>在名单里插队和追加</li><li class=""><b>03</b>逐个核对再统计</li><li class=""><b>04</b>用元组记录固定的一组值</li></ol></div></div>
+<template class="notes"><p>append 放到末尾。insert 在指定位置插入，后面的成员顺次后移。</p><p>在第二位插入，再删除刚加入的人，核对名单能否恢复。</p></template></section><section class="slide " id="s08-09" data-unit="2">
+<header><span>08　/　列表与元组　　 02 · 示范</span><span>09 / 29</span></header>
+<h1>修改同一份名单</h1><div class="stage"><p class="lead">为什么从另一个名字也能看到插入的人？</p><div class="split "><div><div class="bar"><b>s08_demo.py</b><span>整段运行</span><button data-replay>逐步执行</button></div><pre class="py"><code><span class="line" data-n="1">names = [<span class="tok-s">&quot;小林&quot;</span>, <span class="tok-s">&quot;小陈&quot;</span>]</span><span class="line" data-n="2">alias = names</span><span class="line" data-n="3">names.insert(<span class="tok-n">1</span>, <span class="tok-s">&quot;小吴&quot;</span>)</span><span class="line" data-n="4">names.append(<span class="tok-s">&quot;小周&quot;</span>)</span><span class="line" data-n="5"><span class="tok-b">print</span>(alias)</span><span class="line" data-n="6">names.remove(<span class="tok-s">&quot;小吴&quot;</span>)</span><span class="line" data-n="7"><span class="tok-b">print</span>(names.pop())</span><span class="line" data-n="8"><span class="tok-b">print</span>(names)</span></code></pre><script class="runs" type="application/json">[{"inputs": [], "frames": [[1, "<module>", "", ""], [2, "<module>", "names = ['小林', '小陈']", ""], [3, "<module>", "names = ['小林', '小陈']\nalias = ['小林', '小陈']", ""], [4, "<module>", "names = ['小林', '小吴', '小陈']\nalias = ['小林', '小吴', '小陈']", ""], [5, "<module>", "names = ['小林', '小吴', '小陈', '小周']\nalias = ['小林', '小吴', '小陈', '小周']", ""], [6, "<module>", "names = ['小林', '小吴', '小陈', '小周']\nalias = ['小林', '小吴', '小陈', '小周']", "['小林', '小吴', '小陈', '小周']\n"], [7, "<module>", "names = ['小林', '小陈', '小周']\nalias = ['小林', '小陈', '小周']", "['小林', '小吴', '小陈', '小周']\n"], [8, "<module>", "names = ['小林', '小陈']\nalias = ['小林', '小陈']", "['小林', '小吴', '小陈', '小周']\n小周\n"], [0, "<module>", "names = ['小林', '小陈']\nalias = ['小林', '小陈']", "['小林', '小吴', '小陈', '小周']\n小周\n['小林', '小陈']\n"]]}]</script></div><div><div class="io"><small>本次输出</small><pre class="out">[&#x27;小林&#x27;, &#x27;小吴&#x27;, &#x27;小陈&#x27;, &#x27;小周&#x27;]
+小周
+[&#x27;小林&#x27;, &#x27;小陈&#x27;]</pre></div><p class="explain">alias 和 names 指向同一份列表。remove 按值删除，pop 默认取出并删除末项。对照两次名单。</p></div></div></div>
+<template class="notes"><p>alias 和 names 指向同一份列表。remove 按值删除，pop 默认取出并删除末项。对照两次名单。</p><h3>s08_demo.py · 完整代码</h3><pre class="py"><code><span class="line" data-n="1">names = [<span class="tok-s">&quot;小林&quot;</span>, <span class="tok-s">&quot;小陈&quot;</span>]</span><span class="line" data-n="2">alias = names</span><span class="line" data-n="3">names.insert(<span class="tok-n">1</span>, <span class="tok-s">&quot;小吴&quot;</span>)</span><span class="line" data-n="4">names.append(<span class="tok-s">&quot;小周&quot;</span>)</span><span class="line" data-n="5"><span class="tok-b">print</span>(alias)</span><span class="line" data-n="6">names.remove(<span class="tok-s">&quot;小吴&quot;</span>)</span><span class="line" data-n="7"><span class="tok-b">print</span>(names.pop())</span><span class="line" data-n="8"><span class="tok-b">print</span>(names)</span></code></pre></template></section><section class="slide lab" id="s08-05" data-unit="2">
+<header><span>08　/　列表与元组　　 02 · S08-05　/　核心</span><span>10 / 29</span></header>
+<h1>往名单末尾加一个</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s08_05.py</b><span>接在给定数据后</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>给定名单 names，把 &quot;王五&quot; 加到最后再输出整个名单。</p><p>输入：不需要输入。</p><p>输出：加完后的列表。</p><pre class="py"><code><span class="line" data-n="1">names = [<span class="tok-s">&quot;张三&quot;</span>, <span class="tok-s">&quot;李四&quot;</span>]</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">names = [<span class="tok-s">&quot;张三&quot;</span>, <span class="tok-s">&quot;李四&quot;</span>]</span><span class="line" data-n="2"><mark>______</mark></span><span class="line" data-n="3"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">[&#x27;张三&#x27;, &#x27;李四&#x27;, &#x27;王五&#x27;]</pre></div><p class="why">append 把王五加到末尾。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>用 append 追加到末尾。</div></div><div class="row"><b>02</b><div>拓展：一次加两个人（调用两次 append）。</div></div><div class="row"><b>03</b><div>按示例核对</div></div><h3>完整题面</h3><p>给定名单 names，把 &quot;王五&quot; 加到最后再输出整个名单。</p><p>输入：不需要输入。</p><p>输出：加完后的列表。</p><pre class="py"><code><span class="line" data-n="1">names = [<span class="tok-s">&quot;张三&quot;</span>, <span class="tok-s">&quot;李四&quot;</span>]</span><span class="line" data-n="2"><mark>______</mark></span><span class="line" data-n="3"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide " id="s08-11" data-unit="2">
+<header><span>08　/　列表与元组　　 02 · 示范</span><span>11 / 29</span></header>
+<h1>修改名单中的一个人</h1><div class="stage"><p class="lead">改名时，名单长度会变吗？</p><div class="split "><div><div class="bar"><b>s08_demo.py</b><span>整段运行</span><button data-replay>逐步执行</button></div><pre class="py"><code><span class="line" data-n="1">names = [<span class="tok-s">&quot;小林&quot;</span>, <span class="tok-s">&quot;小陈&quot;</span>, <span class="tok-s">&quot;小周&quot;</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(names)</span><span class="line" data-n="3">names[<span class="tok-n">1</span>] = <span class="tok-s">&quot;小吴&quot;</span></span><span class="line" data-n="4"><span class="tok-b">print</span>(names)</span><span class="line" data-n="5"><span class="tok-b">print</span>(<span class="tok-b">len</span>(names))</span></code></pre><script class="runs" type="application/json">[{"inputs": [], "frames": [[1, "<module>", "", ""], [2, "<module>", "names = ['小林', '小陈', '小周']", ""], [3, "<module>", "names = ['小林', '小陈', '小周']", "['小林', '小陈', '小周']\n"], [4, "<module>", "names = ['小林', '小吴', '小周']", "['小林', '小陈', '小周']\n"], [5, "<module>", "names = ['小林', '小吴', '小周']", "['小林', '小陈', '小周']\n['小林', '小吴', '小周']\n"], [0, "<module>", "names = ['小林', '小吴', '小周']", "['小林', '小陈', '小周']\n['小林', '小吴', '小周']\n3\n"]]}]</script></div><div><div class="io"><small>本次输出</small><pre class="out">[&#x27;小林&#x27;, &#x27;小陈&#x27;, &#x27;小周&#x27;]
+[&#x27;小林&#x27;, &#x27;小吴&#x27;, &#x27;小周&#x27;]
+3</pre></div><p class="explain">给第二项重新赋值会换掉原姓名。下一题要保留原姓名，并让后面的人往后移一位，应该选赋值还是 insert？</p></div></div></div>
+<template class="notes"><p>给第二项重新赋值会换掉原姓名。下一题要保留原姓名，并让后面的人往后移一位，应该选赋值还是 insert？</p><h3>s08_demo.py · 完整代码</h3><pre class="py"><code><span class="line" data-n="1">names = [<span class="tok-s">&quot;小林&quot;</span>, <span class="tok-s">&quot;小陈&quot;</span>, <span class="tok-s">&quot;小周&quot;</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(names)</span><span class="line" data-n="3">names[<span class="tok-n">1</span>] = <span class="tok-s">&quot;小吴&quot;</span></span><span class="line" data-n="4"><span class="tok-b">print</span>(names)</span><span class="line" data-n="5"><span class="tok-b">print</span>(<span class="tok-b">len</span>(names))</span></code></pre></template></section><section class="slide lab" id="s08-06" data-unit="2">
+<header><span>08　/　列表与元组　　 02 · S08-06　/　核心</span><span>12 / 29</span></header>
+<h1>插到第 2 位</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s08_06.py</b><span>接在给定数据后</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>给定名单 names，把 &quot;王五&quot; 插到第 2 个位置（索引 1）再输出。</p><p>输入：不需要输入。</p><p>输出：插好后的列表。</p><pre class="py"><code><span class="line" data-n="1">names = [<span class="tok-s">&quot;张三&quot;</span>, <span class="tok-s">&quot;李四&quot;</span>]</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">names = [<span class="tok-s">&quot;张三&quot;</span>, <span class="tok-s">&quot;李四&quot;</span>]</span><span class="line" data-n="2"><mark>______</mark></span><span class="line" data-n="3"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">[&#x27;张三&#x27;, &#x27;王五&#x27;, &#x27;李四&#x27;]</pre></div><p class="why">insert(1, ...) 把王五插到索引 1。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>insert(位置, 元素) 插到指定位置。</div></div><div class="row"><b>02</b><div>拓展：插到最前面（索引 0）。</div></div><div class="row"><b>03</b><div>按示例核对</div></div><h3>完整题面</h3><p>给定名单 names，把 &quot;王五&quot; 插到第 2 个位置（索引 1）再输出。</p><p>输入：不需要输入。</p><p>输出：插好后的列表。</p><pre class="py"><code><span class="line" data-n="1">names = [<span class="tok-s">&quot;张三&quot;</span>, <span class="tok-s">&quot;李四&quot;</span>]</span><span class="line" data-n="2"><mark>______</mark></span><span class="line" data-n="3"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide lab" id="s08-07" data-unit="2">
+<header><span>08　/　列表与元组　　 02 · S08-07　/　拓展</span><span>13 / 29</span></header>
+<h1>删掉一个名字</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s08_07.py</b><span>接在给定数据后</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>给定名单 names，删掉 &quot;李四&quot; 再输出。</p><p>输入：不需要输入。</p><p>输出：删完后的列表。</p><pre class="py"><code><span class="line" data-n="1">names = [<span class="tok-s">&quot;张三&quot;</span>, <span class="tok-s">&quot;李四&quot;</span>, <span class="tok-s">&quot;王五&quot;</span>]</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">names = [<span class="tok-s">&quot;张三&quot;</span>, <span class="tok-s">&quot;李四&quot;</span>, <span class="tok-s">&quot;王五&quot;</span>]</span><span class="line" data-n="2"><mark>______</mark></span><span class="line" data-n="3"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">[&#x27;张三&#x27;, &#x27;王五&#x27;]</pre></div><p class="why">remove 按内容删。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>remove(元素) 按内容删。</div></div><div class="row"><b>02</b><div>拓展：如果名单里没有这个名字，remove 会怎样？先试再记。</div></div><div class="row"><b>03</b><div>按示例核对</div></div><h3>完整题面</h3><p>给定名单 names，删掉 &quot;李四&quot; 再输出。</p><p>输入：不需要输入。</p><p>输出：删完后的列表。</p><pre class="py"><code><span class="line" data-n="1">names = [<span class="tok-s">&quot;张三&quot;</span>, <span class="tok-s">&quot;李四&quot;</span>, <span class="tok-s">&quot;王五&quot;</span>]</span><span class="line" data-n="2"><mark>______</mark></span><span class="line" data-n="3"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide lab" id="s08-08" data-unit="2">
+<header><span>08　/　列表与元组　　 02 · S08-08　/　拓展</span><span>14 / 29</span></header>
+<h1>删最后一个并输出它</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s08_08.py</b><span>接在给定数据后</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>给定名单 names，删掉最后一个元素，并把删掉的这个元素输出。</p><p>输入：不需要输入。</p><p>输出：删掉的那个名字。</p><pre class="py"><code><span class="line" data-n="1">names = [<span class="tok-s">&quot;张三&quot;</span>, <span class="tok-s">&quot;李四&quot;</span>, <span class="tok-s">&quot;王五&quot;</span>]</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">names = [<span class="tok-s">&quot;张三&quot;</span>, <span class="tok-s">&quot;李四&quot;</span>, <span class="tok-s">&quot;王五&quot;</span>]</span><span class="line" data-n="2"><mark>______</mark></span><span class="line" data-n="3"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">王五</pre></div><p class="why">pop() 删最后一个，并返回它。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>pop() 删最后一个，同时把删掉的返回给你。</div></div><div class="row"><b>02</b><div>拓展：用 pop(0) 删第一个试试。</div></div><div class="row"><b>03</b><div>按示例核对</div></div><h3>完整题面</h3><p>给定名单 names，删掉最后一个元素，并把删掉的这个元素输出。</p><p>输入：不需要输入。</p><p>输出：删掉的那个名字。</p><pre class="py"><code><span class="line" data-n="1">names = [<span class="tok-s">&quot;张三&quot;</span>, <span class="tok-s">&quot;李四&quot;</span>, <span class="tok-s">&quot;王五&quot;</span>]</span><span class="line" data-n="2"><mark>______</mark></span><span class="line" data-n="3"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide review" id="s08-15" data-unit="2">
+<header><span>08　/　列表与元组　　 02 · 验收</span><span>15 / 29</span></header>
+<h1>在名单里插队和追加</h1><div class="stage"><div class="split equal"><div><small>回到开头的问题</small><p class="ask">临时补报的同学要排第二，为什么不能直接追加？</p><p>append 放到末尾。insert 在指定位置插入，后面的成员顺次后移。</p></div><div><small>换一组数据</small><p>在第二位插入，再删除刚加入的人，核对名单能否恢复。</p><small>课堂练习系统</small><p>提交 S08-05、S08-06 的源码和运行记录。拓展题另交。</p></div></div></div>
+<template class="notes"><p>未通过时，先记下异常类型和出错行，说明改动后再运行。没有报错时，对照第一处不同的输出检查变量。</p></template></section><section class="slide cover" id="s08-unit-3" data-unit="3">
+<header><span>08　/　列表与元组　　 03 · 路线</span><span>16 / 29</span></header>
+<h1>逐个核对再统计</h1><div class="stage"><div class="route"><div><small>第 03 站　/　课堂问题</small><p>三位同学的最高分和最后一位的分数一样吗？</p></div><ol><li class=""><b>01</b>用一个名字保存一排数据</li><li class=""><b>02</b>在名单里插队和追加</li><li class="here"><b>03</b>逐个核对再统计</li><li class=""><b>04</b>用元组记录固定的一组值</li></ol></div></div>
+<template class="notes"><p>for 逐个读出分数。sum 返回总分，max 返回最高分，平均分还需要人数。</p><p>交换最高分和最后一项的位置，检查总分和最高分是否改变。</p></template></section><section class="slide " id="s08-17" data-unit="3">
+<header><span>08　/　列表与元组　　 03 · 示范</span><span>17 / 29</span></header>
+<h1>遍历成绩</h1><div class="stage"><p class="lead">想找到最高分，能只读最后一项吗？</p><div class="split "><div><div class="bar"><b>s08_demo.py</b><span>整段运行</span><button data-replay>逐步执行</button></div><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">80</span>, <span class="tok-n">95</span>, <span class="tok-n">92</span>]</span><span class="line" data-n="2"><span class="tok-k">for</span> score <span class="tok-k">in</span> scores:</span><span class="line" data-n="3">    <span class="tok-b">print</span>(score)</span><span class="line" data-n="4"><span class="tok-b">print</span>(<span class="tok-b">sum</span>(scores), max(scores), min(scores))</span><span class="line" data-n="5"><span class="tok-b">print</span>(<span class="tok-b">sum</span>(scores) / <span class="tok-b">len</span>(scores))</span></code></pre><script class="runs" type="application/json">[{"inputs": [], "frames": [[1, "<module>", "", ""], [2, "<module>", "scores = [80, 95, 92]", ""], [3, "<module>", "scores = [80, 95, 92]\nscore = 80", ""], [2, "<module>", "scores = [80, 95, 92]\nscore = 80", "80\n"], [3, "<module>", "scores = [80, 95, 92]\nscore = 95", "80\n"], [2, "<module>", "scores = [80, 95, 92]\nscore = 95", "80\n95\n"], [3, "<module>", "scores = [80, 95, 92]\nscore = 92", "80\n95\n"], [2, "<module>", "scores = [80, 95, 92]\nscore = 92", "80\n95\n92\n"], [4, "<module>", "scores = [80, 95, 92]\nscore = 92", "80\n95\n92\n"], [5, "<module>", "scores = [80, 95, 92]\nscore = 92", "80\n95\n92\n267 95 80\n"], [0, "<module>", "scores = [80, 95, 92]\nscore = 92", "80\n95\n92\n267 95 80\n89.0\n"]]}]</script></div><div><div class="io"><small>本次输出</small><pre class="out">80
+95
+92
+267 95 80
+89.0</pre></div><p class="explain">逐项输出先确认数据。统计平均时，分母取自列表长度，增加一条记录也能重新计算。</p></div></div></div>
+<template class="notes"><p>逐项输出先确认数据。统计平均时，分母取自列表长度，增加一条记录也能重新计算。</p><h3>s08_demo.py · 完整代码</h3><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">80</span>, <span class="tok-n">95</span>, <span class="tok-n">92</span>]</span><span class="line" data-n="2"><span class="tok-k">for</span> score <span class="tok-k">in</span> scores:</span><span class="line" data-n="3">    <span class="tok-b">print</span>(score)</span><span class="line" data-n="4"><span class="tok-b">print</span>(<span class="tok-b">sum</span>(scores), max(scores), min(scores))</span><span class="line" data-n="5"><span class="tok-b">print</span>(<span class="tok-b">sum</span>(scores) / <span class="tok-b">len</span>(scores))</span></code></pre></template></section><section class="slide lab" id="s08-09" data-unit="3">
+<header><span>08　/　列表与元组　　 03 · S08-09　/　核心</span><span>18 / 29</span></header>
+<h1>逐个输出</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s08_09.py</b><span>接在给定数据后</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>给定分数列表 scores，用 for 循环把每个分数单独输出一行。</p><p>输入：不需要输入。</p><p>输出：每行一个分数。</p><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span><span class="line" data-n="2"><span class="tok-k">for</span> s <span class="tok-k">in</span> scores:</span><span class="line" data-n="3">    <span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">88
+92
+75</pre></div><p class="why">三个分数各占一行。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>for s in scores: 就能逐个拿到。</div></div><div class="row"><b>02</b><div>拓展：只输出及格（&gt;=60）的分数。</div></div><div class="row"><b>03</b><div>按示例核对</div></div><h3>完整题面</h3><p>给定分数列表 scores，用 for 循环把每个分数单独输出一行。</p><p>输入：不需要输入。</p><p>输出：每行一个分数。</p><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span><span class="line" data-n="2"><span class="tok-k">for</span> s <span class="tok-k">in</span> scores:</span><span class="line" data-n="3">    <span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide lab" id="s08-10" data-unit="3">
+<header><span>08　/　列表与元组　　 03 · S08-10　/　核心</span><span>19 / 29</span></header>
+<h1>求总分</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s08_10.py</b><span>接在给定数据后</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>给定分数列表 scores，输出总分。</p><p>输入：不需要输入。</p><p>输出：一个整数。</p><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">255</pre></div><p class="why">88+92+75 = 255。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>sum() 直接求和。</div></div><div class="row"><b>02</b><div>拓展：不用 sum，用 for 累加试试。</div></div><div class="row"><b>03</b><div>按示例核对</div></div><h3>完整题面</h3><p>给定分数列表 scores，输出总分。</p><p>输入：不需要输入。</p><p>输出：一个整数。</p><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide lab" id="s08-11" data-unit="3">
+<header><span>08　/　列表与元组　　 03 · S08-11　/　核心</span><span>20 / 29</span></header>
+<h1>最高分</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s08_11.py</b><span>接在给定数据后</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>给定分数列表 scores，输出最高分。</p><p>输入：不需要输入。</p><p>输出：一个整数。</p><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">92</pre></div><p class="why">最高分是 92。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>max() 找最大值。</div></div><div class="row"><b>02</b><div>拓展：再输出最低分。</div></div><div class="row"><b>03</b><div>按示例核对</div></div><h3>完整题面</h3><p>给定分数列表 scores，输出最高分。</p><p>输入：不需要输入。</p><p>输出：一个整数。</p><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide lab" id="s08-12" data-unit="3">
+<header><span>08　/　列表与元组　　 03 · S08-12　/　拓展</span><span>21 / 29</span></header>
+<h1>平均分</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s08_12.py</b><span>接在给定数据后</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>计算给定列表 scores 的平均分，用 round 舍入到小数点后两位，直接显示结果，无需补零。</p><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">85.0</pre></div><p class="why">255/3 = 85.0。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>总分除以个数；round(数, 2) 保留两位。</div></div><div class="row"><b>02</b><div>拓展：输出“平均分：85.0”这种格式。</div></div><div class="row"><b>03</b><div>按示例核对</div></div><h3>完整题面</h3><p>计算给定列表 scores 的平均分，用 round 舍入到小数点后两位，直接显示结果，无需补零。</p><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide review" id="s08-22" data-unit="3">
+<header><span>08　/　列表与元组　　 03 · 验收</span><span>22 / 29</span></header>
+<h1>逐个核对再统计</h1><div class="stage"><div class="split equal"><div><small>回到开头的问题</small><p class="ask">三位同学的最高分和最后一位的分数一样吗？</p><p>for 逐个读出分数。sum 返回总分，max 返回最高分，平均分还需要人数。</p></div><div><small>换一组数据</small><p>交换最高分和最后一项的位置，检查总分和最高分是否改变。</p><small>课堂练习系统</small><p>提交 S08-09、S08-10、S08-11 的源码和运行记录。拓展题另交。</p></div></div></div>
+<template class="notes"><p>未通过时，先记下异常类型和出错行，说明改动后再运行。没有报错时，对照第一处不同的输出检查变量。</p></template></section><section class="slide cover" id="s08-unit-4" data-unit="4">
+<header><span>08　/　列表与元组　　 04 · 路线</span><span>23 / 29</span></header>
+<h1>用元组记录固定的一组值</h1><div class="stage"><div class="route"><div><small>第 04 站　/　课堂问题</small><p>日期能像名单一样，直接改掉第一项吗？</p></div><ol><li class=""><b>01</b>用一个名字保存一排数据</li><li class=""><b>02</b>在名单里插队和追加</li><li class=""><b>03</b>逐个核对再统计</li><li class="here"><b>04</b>用元组记录固定的一组值</li></ol></div></div>
+<template class="notes"><p>元组的位置可以读取，不能给某个位置重新赋值。要改年份，可以让变量指向一个新元组。</p><p>把年份改成 2027，核对月、日是否保持原值。</p></template></section><section class="slide " id="s08-24" data-unit="4">
+<header><span>08　/　列表与元组　　 04 · 示范</span><span>24 / 29</span></header>
+<h1>元组与重新赋值</h1><div class="stage"><p class="lead">改了年份，原来的日期会被一起改掉吗？</p><div class="split "><div><div class="bar"><b>s08_demo.py</b><span>整段运行</span><button data-replay>逐步执行</button></div><pre class="py"><code><span class="line" data-n="1">date = (<span class="tok-n">2026</span>, <span class="tok-n">11</span>, <span class="tok-n">8</span>)</span><span class="line" data-n="2">old = date</span><span class="line" data-n="3">date = (<span class="tok-n">2027</span>, <span class="tok-n">11</span>, <span class="tok-n">8</span>)</span><span class="line" data-n="4"><span class="tok-b">print</span>(old)</span><span class="line" data-n="5"><span class="tok-b">print</span>(date)</span><span class="line" data-n="6"><span class="tok-b">print</span>(date[<span class="tok-n">1</span>:])</span></code></pre><script class="runs" type="application/json">[{"inputs": [], "frames": [[1, "<module>", "", ""], [2, "<module>", "date = (2026, 11, 8)", ""], [3, "<module>", "date = (2026, 11, 8)\nold = (2026, 11, 8)", ""], [4, "<module>", "date = (2027, 11, 8)\nold = (2026, 11, 8)", ""], [5, "<module>", "date = (2027, 11, 8)\nold = (2026, 11, 8)", "(2026, 11, 8)\n"], [6, "<module>", "date = (2027, 11, 8)\nold = (2026, 11, 8)", "(2026, 11, 8)\n(2027, 11, 8)\n"], [0, "<module>", "date = (2027, 11, 8)\nold = (2026, 11, 8)", "(2026, 11, 8)\n(2027, 11, 8)\n(11, 8)\n"]]}]</script></div><div><div class="io"><small>本次输出</small><pre class="out">(2026, 11, 8)
+(2027, 11, 8)
+(11, 8)</pre></div><p class="explain">给 date 赋一个新元组。old 仍指向旧元组。直接给 old[0] 赋值会触发 TypeError。</p></div></div></div>
+<template class="notes"><p>给 date 赋一个新元组。old 仍指向旧元组。直接给 old[0] 赋值会触发 TypeError。</p><h3>s08_demo.py · 完整代码</h3><pre class="py"><code><span class="line" data-n="1">date = (<span class="tok-n">2026</span>, <span class="tok-n">11</span>, <span class="tok-n">8</span>)</span><span class="line" data-n="2">old = date</span><span class="line" data-n="3">date = (<span class="tok-n">2027</span>, <span class="tok-n">11</span>, <span class="tok-n">8</span>)</span><span class="line" data-n="4"><span class="tok-b">print</span>(old)</span><span class="line" data-n="5"><span class="tok-b">print</span>(date)</span><span class="line" data-n="6"><span class="tok-b">print</span>(date[<span class="tok-n">1</span>:])</span></code></pre></template></section><section class="slide lab" id="s08-13" data-unit="4">
+<header><span>08　/　列表与元组　　 04 · S08-13　/　核心</span><span>25 / 29</span></header>
+<h1>取元组的元素</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s08_13.py</b><span>接在给定数据后</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>给定元组 date，输出年份（第一个元素）。</p><p>输入：不需要输入。</p><p>输出：年份。</p><pre class="py"><code><span class="line" data-n="1">date = (<span class="tok-n">2026</span>, <span class="tok-n">11</span>, <span class="tok-n">8</span>)</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">date = (<span class="tok-n">2026</span>, <span class="tok-n">11</span>, <span class="tok-n">8</span>)</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">2026</pre></div><p class="why">第一个元素是 2026。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>元组和列表一样能索引。</div></div><div class="row"><b>02</b><div>拓展：输出月和日。</div></div><div class="row"><b>03</b><div>按示例核对</div></div><h3>完整题面</h3><p>给定元组 date，输出年份（第一个元素）。</p><p>输入：不需要输入。</p><p>输出：年份。</p><pre class="py"><code><span class="line" data-n="1">date = (<span class="tok-n">2026</span>, <span class="tok-n">11</span>, <span class="tok-n">8</span>)</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide lab" id="s08-14" data-unit="4">
+<header><span>08　/　列表与元组　　 04 · S08-14　/　拓展</span><span>26 / 29</span></header>
+<h1>排错：元组不能改</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s08_14.py</b><span>修复原代码</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>下面的代码想把年份改成 2027，却报 TypeError。先原样运行看清报错，再改成正确写法（重新用 2027 建一个元组）。</p><p>输入：不需要输入。</p><p>输出：新的日期。</p><pre class="py"><code><span class="line" data-n="1">date = (<span class="tok-n">2026</span>, <span class="tok-n">11</span>, <span class="tok-n">8</span>)</span><span class="line" data-n="2">date[<span class="tok-n">0</span>] = <span class="tok-n">2027</span></span><span class="line" data-n="3"><span class="tok-b">print</span>(date)</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">date = (<span class="tok-n">2027</span>, <span class="tok-n">11</span>, <span class="tok-n">8</span>)</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">(2027, 11, 8)</pre></div><p class="why">元组不能改元素，只能重建。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>元组创建后不能改元素；要改就重新创建一个。</div></div><div class="row"><b>02</b><div>拓展：对比列表，同样操作会成功。</div></div><div class="row"><b>03</b><div>按示例核对</div></div><h3>完整题面</h3><p>下面的代码想把年份改成 2027，却报 TypeError。先原样运行看清报错，再改成正确写法（重新用 2027 建一个元组）。</p><p>输入：不需要输入。</p><p>输出：新的日期。</p><pre class="py"><code><span class="line" data-n="1">date = (<span class="tok-n">2027</span>, <span class="tok-n">11</span>, <span class="tok-n">8</span>)</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide lab" id="s08-15" data-unit="4">
+<header><span>08　/　列表与元组　　 04 · S08-15　/　拓展</span><span>27 / 29</span></header>
+<h1>元组切片</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s08_15.py</b><span>接在给定数据后</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>给定元组 date，输出后两个元素（月和日）。</p><p>输入：不需要输入。</p><p>输出：一个元组。</p><pre class="py"><code><span class="line" data-n="1">date = (<span class="tok-n">2026</span>, <span class="tok-n">11</span>, <span class="tok-n">8</span>)</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">date = (<span class="tok-n">2026</span>, <span class="tok-n">11</span>, <span class="tok-n">8</span>)</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">(11, 8)</pre></div><p class="why">切片得 (11, 8)。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>元组也能切片，写法同列表。</div></div><div class="row"><b>02</b><div>拓展：把元组倒序。</div></div><div class="row"><b>03</b><div>按示例核对</div></div><h3>完整题面</h3><p>给定元组 date，输出后两个元素（月和日）。</p><p>输入：不需要输入。</p><p>输出：一个元组。</p><pre class="py"><code><span class="line" data-n="1">date = (<span class="tok-n">2026</span>, <span class="tok-n">11</span>, <span class="tok-n">8</span>)</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide lab" id="s08-16" data-unit="4">
+<header><span>08　/　列表与元组　　 04 · S08-16　/　拓展</span><span>28 / 29</span></header>
+<h1>成绩单小结</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s08_16.py</b><span>接在给定数据后</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>给定分数列表 scores，输出总分、最高分、平均分三行。</p><p>输入：不需要输入。</p><p>输出：三行，分别标注。</p><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span><span class="line" data-n="2">total = <span class="tok-b">sum</span>(scores)</span><span class="line" data-n="3"><span class="tok-b">print</span>(<mark>______</mark>)</span><span class="line" data-n="4"><span class="tok-b">print</span>(<mark>______</mark>)</span><span class="line" data-n="5"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">总分： 255
+最高： 92
+平均： 85.0</pre></div><p class="why">三行分别是总分、最高、平均。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>先算总分，再用它算平均。</div></div><div class="row"><b>02</b><div>拓展：再用 for 找出及格人数。</div></div><div class="row"><b>03</b><div>按示例核对</div></div><h3>完整题面</h3><p>给定分数列表 scores，输出总分、最高分、平均分三行。</p><p>输入：不需要输入。</p><p>输出：三行，分别标注。</p><pre class="py"><code><span class="line" data-n="1">scores = [<span class="tok-n">88</span>, <span class="tok-n">92</span>, <span class="tok-n">75</span>]</span><span class="line" data-n="2">total = <span class="tok-b">sum</span>(scores)</span><span class="line" data-n="3"><span class="tok-b">print</span>(<mark>______</mark>)</span><span class="line" data-n="4"><span class="tok-b">print</span>(<mark>______</mark>)</span><span class="line" data-n="5"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide review" id="s08-29" data-unit="4">
+<header><span>08　/　列表与元组　　 04 · 验收</span><span>29 / 29</span></header>
+<h1>用元组记录固定的一组值</h1><div class="stage"><div class="split equal"><div><small>回到开头的问题</small><p class="ask">日期能像名单一样，直接改掉第一项吗？</p><p>元组的位置可以读取，不能给某个位置重新赋值。要改年份，可以让变量指向一个新元组。</p></div><div><small>换一组数据</small><p>把年份改成 2027，核对月、日是否保持原值。</p><small>课堂练习系统</small><p>提交 S08-13 的源码和运行记录。拓展题另交。</p></div></div></div>
+<template class="notes"><p>未通过时，先记下异常类型和出错行，说明改动后再运行。没有报错时，对照第一处不同的输出检查变量。</p></template></section></main>
+<nav><button id="prev">← 上一页</button><span id="counter"></span><button id="next">下一页 →</button>
+<button id="toc">目录</button><button id="notes">详解</button></nav>
+<dialog id="reader"><form method="dialog"><button>关闭</button></form><h2></h2><article></article></dialog>
+<script>const pictures = [];
+'use strict';
+const slides = [...document.querySelectorAll('.slide')];
+const deck = document.querySelector('.deck');
+const counter = document.querySelector('#counter');
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+function show(index) {
+  current = Math.max(0, Math.min(slides.length - 1, index));
+  slides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === current);
+    slide.setAttribute('aria-hidden', String(i !== current));
+  });
+  counter.textContent = `${current + 1} / ${slides.length}`;
+  prev.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  const url = new URL(location.href);
+  url.searchParams.set('slide', String(current + 1));
+  history.replaceState(null, '', url);
+}
+function resize() {
+  const scale = Math.min(innerWidth / 1280, Math.max(1, innerHeight - 56) / 720);
+  deck.style.transform = `scale(${scale})`;
+}
+prev.addEventListener('click', () => show(current - 1));
+next.addEventListener('click', () => show(current + 1));
+document.addEventListener('keydown', event => {
+  if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (event.target.closest('button') && [' ', 'Enter'].includes(event.key)) return;
+  if (['ArrowRight', 'PageDown', ' ', 'ArrowLeft', 'PageUp', 'Home', 'End'].includes(event.key)) {
+    event.preventDefault();
+    if (['ArrowRight', 'PageDown', ' '].includes(event.key)) show(current + 1);
+    if (['ArrowLeft', 'PageUp'].includes(event.key)) show(current - 1);
+    if (event.key === 'Home') show(0);
+    if (event.key === 'End') show(slides.length - 1);
+  }
+});
+window.addEventListener('resize', resize);
+const requested = Number(new URL(location.href).searchParams.get('slide'));
+show(Number.isInteger(requested) && requested > 0 ? requested - 1 : 0);
+resize();
+// 步进仅展示源稿中声明的执行快照；切页后保留本页演示进度。
+document.querySelectorAll('.stepper').forEach(stepper => {
+  const frames = [...stepper.querySelectorAll('.step-frame')];
+  const previous = stepper.querySelector('[data-step-prev]');
+  const following = stepper.querySelector('[data-step-next]');
+  function step(delta) {
+    const index = Math.max(0, Math.min(frames.length - 1, Number(stepper.dataset.stepIndex) + delta));
+    stepper.dataset.stepIndex = String(index);
+    frames.forEach((frame, i) => { frame.hidden = i !== index; });
+    stepper.querySelector('.step-count').textContent = `${index + 1} / ${frames.length}`;
+    previous.disabled = index === 0;
+    following.disabled = index === frames.length - 1;
+  }
+  previous.addEventListener('click', () => step(-1));
+  following.addEventListener('click', () => step(1));
+  step(0);
+});
+document.querySelectorAll('.programming').forEach(panel => {
+  function highlight(line) {
+    panel.querySelectorAll('[data-code-line]').forEach(row => row.classList.toggle('linked', row.dataset.codeLine === line));
+    panel.querySelectorAll('[data-output-line]').forEach(row => row.classList.toggle('linked', row.dataset.outputLine === line));
+  }
+  panel.addEventListener('pointerover', event => {
+    const row = event.target.closest('[data-code-line], [data-output-line]');
+    if (row) highlight(row.dataset.codeLine || row.dataset.outputLine);
+  });
+  panel.addEventListener('pointerleave', () => highlight(''));
+  panel.addEventListener('focusin', event => {
+    const row = event.target.closest('[data-code-line]');
+    if (row) highlight(row.dataset.codeLine);
+  });
+  panel.addEventListener('focusout', () => highlight(''));
+});
+// 操作图按步骤切换；显示的是标明来源的官方截图，不模拟软件操作。
+document.querySelectorAll('.operation-gallery').forEach(gallery => {
+  const buttons=[...gallery.querySelectorAll('[data-shot-select]')];
+  const frames=[...gallery.querySelectorAll('[data-shot-frame]')];
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    const index=button.dataset.shotSelect;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    frames.forEach(frame=>{frame.hidden=frame.dataset.shotFrame!==index;});
+  }));
+});
+
+const reader=document.querySelector('#reader');
+const article=reader.querySelector('article');
+function display(title,content,zoom=false){
+  reader.classList.toggle('zoom',zoom);
+  reader.querySelector('h2').textContent=title;
+  article.replaceChildren(content);
+  hydrate(article);
+  if(!reader.open) reader.showModal();
+  reader.scrollTop=0;
+}
+function hydrate(root){
+  for(const image of root.querySelectorAll('[data-picture]')){
+    image.src=pictures[image.dataset.picture];
+  }
+}
+hydrate(deck);
+reader.onkeydown=event=>event.stopPropagation();
+document.querySelector('#toc').onclick=()=>{
+  const items=document.createDocumentFragment();
+  slides.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.className='jump';
+    const num=document.createElement('b');
+    num.textContent=String(i+1).padStart(2,'0');
+    b.append(num,s.querySelector('h1').textContent);
+    if(i===current)b.setAttribute('aria-current','page');
+    b.onclick=()=>{reader.close();show(i)};
+    items.append(b);
+  });
+  display('本讲目录',items);
+  article.querySelector('[aria-current]').scrollIntoView({block:'center'});
+};
+document.querySelector('#notes').onclick=()=>{
+  const s=slides[current];
+  display(s.querySelector('h1').textContent,s.querySelector('.notes').content.cloneNode(true));
+};
+document.addEventListener('click',event=>{
+  const target=event.target, b=target.closest('button');
+  if(target.matches('img')){
+    if(reader.classList.contains('zoom'))reader.close();
+    else display('原图',target.cloneNode(),true);
+  }
+  if(target.closest('.line'))target.closest('.line').classList.toggle('pinned');
+  if(!b)return;
+  if(b.hasAttribute('data-open'))display(b.textContent,b.nextElementSibling.content.cloneNode(true));
+  if(b.hasAttribute('data-tab')){
+    const group=b.closest('.tabs');
+    for(const pane of group.querySelectorAll(':scope > [data-pane]'))pane.hidden=pane.dataset.pane!==b.dataset.tab;
+    for(const btn of b.parentNode.children)btn.setAttribute('aria-pressed',String(btn===b));
+  }
+  if(b.hasAttribute('data-fill-toggle')&&b.closest('.stage')){
+    const s=b.closest('.slide'),fill=s.querySelector('[data-fill]');
+    fill.hidden=!fill.hidden;
+    s.querySelector('[data-task]').hidden=!fill.hidden;
+    b.textContent=fill.hidden?'关键行填空':'返回题目';
+    b.setAttribute('aria-expanded',String(!fill.hidden));
+  }
+});
+
+// Snapshots are captured by Python at build time. No browser-side Python runtime.
+function replay(button){
+  const slide=button.closest('.slide');
+  const data=JSON.parse(slide.querySelector('.runs').textContent);
+  const selected=slide.querySelector('.split>div+div [data-tab][aria-pressed=true]');
+  const {frames,inputs}=data[Number(selected?.dataset.tab||0)];
+  const surface=document.createElement('div');
+  surface.className='player';
+  surface.innerHTML='<div class="controls"><button data-back>← 上一步</button><button class="accent" data-step>下一步 →</button><button data-start>重新开始</button><input type="range" min="0" value="0" aria-label="执行进度"><span></span></div>'+
+    '<div class="playbody"><pre class="py"></pre><div class="watch"><small></small><pre></pre><small>已经输出</small><pre></pre></div></div>';
+  const code=surface.querySelector('.py');
+  for(const line of slide.querySelectorAll('.split>div:first-child .line')){
+    const row=line.cloneNode(true);
+    row.classList.remove('pinned');
+    code.append(row);
+  }
+  const lines=[...code.children];
+  const [locals,output]=surface.querySelectorAll('.watch pre');
+  const [back,step,reset]=surface.querySelectorAll('button');
+  const slider=surface.querySelector('input');
+  slider.max=frames.length-1;
+  slider.oninput=()=>move(Number(slider.value));
+  let pos=0;
+  function move(index){
+    pos=Math.max(0,Math.min(index,frames.length-1));
+    slider.value=pos;
+    const [number,scope,vars,stdout]=frames[pos];
+    for(const row of lines)row.classList.toggle('current',Number(row.dataset.n)===number);
+    const nextLine=lines[number-1];
+    if(nextLine)code.scrollTop=nextLine.offsetTop-code.clientHeight/2;
+    surface.querySelector('.controls span').textContent=(pos+1)+' / '+frames.length+(number?'　将执行第 '+number+' 行':'　执行完毕');
+    surface.querySelector('.watch small').textContent=scope==='<module>'?'当前变量':'当前变量 · '+scope;
+    locals.textContent=vars||'（暂无）';
+    output.textContent=stdout||'（还没有输出）';
+    output.scrollTop=output.scrollHeight;
+    back.disabled=pos===0;
+    step.disabled=pos===frames.length-1;
+  }
+  back.onclick=()=>move(pos-1);
+  step.onclick=()=>move(pos+1);
+  reset.onclick=()=>move(0);
+  display('运行回放'+(inputs.length?'　输入 '+inputs.join(' ↵ '):''),surface,true);
+  reader.onkeydown=event=>{
+    event.stopPropagation();
+    if(event.target===slider)return;
+    if(event.key==='ArrowRight')move(pos+1);
+    if(event.key==='ArrowLeft')move(pos-1);
+  };
+  reader.addEventListener('close',()=>{reader.onkeydown=event=>event.stopPropagation()},{once:true});
+  move(0);
+}
+for(const button of document.querySelectorAll('[data-replay]'))button.onclick=()=>replay(button);
+
+</script></body></html>

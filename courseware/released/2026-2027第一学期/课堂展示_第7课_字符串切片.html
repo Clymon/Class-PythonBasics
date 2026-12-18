@@ -1,0 +1,492 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>字符串与格式化 · Python 编程基础</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#111315;--paper:#f6f4ef;--accent:#e84c1e;--rust:#ac3614;--hair:rgba(17,19,21,.16);--mono:Menlo,Consolas,"PingFang SC",monospace}
+body{margin:0;background:#111318;color:var(--ink);font:24px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+.deck{width:1280px;height:720px;position:absolute;left:50%;top:calc(50% - 28px);margin:-360px -640px;transform-origin:center}
+.slide{display:none;flex-direction:column;width:1280px;height:720px;padding:28px 64px 70px;background:var(--paper);overflow:hidden}
+.slide.active{display:flex}
+header,.bar,nav,.tablist,.row{display:flex;align-items:center}
+header{justify-content:space-between;color:#51545a;font-size:17px;letter-spacing:.035em;border-bottom:1px solid var(--hair);padding-bottom:12px;font-variant-numeric:tabular-nums}
+header span:first-child:before{display:inline-block;content:"";height:13px;width:4px;background:var(--accent);margin-right:12px}
+h1,h2,h3,p,pre,figure,ol{margin:0}
+h1{font-size:44px;line-height:1.26;letter-spacing:-.025em;margin:22px 0 25px;text-wrap:balance}
+.stage{display:flex;flex:1 1 auto;min-height:0;flex-direction:column;justify-content:flex-start}
+.split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:42px;align-items:start}
+.split>div{min-width:0}
+.split>div+div{border-left:1px solid var(--hair);padding-left:32px}
+.equal{grid-template-columns:1fr 1fr;gap:56px}
+.photo{grid-template-columns: .76fr 1fr}
+.photo>div+div{padding:0;border:none}
+p+p,.row+p,p+.row,p+pre,pre+p,.tabs+p{margin-top:14px}
+p{overflow-wrap:anywhere}
+.lead{margin:-10px 0 20px;color:#45494d;font-size:26px}
+.row{gap:22px;border-top:1px solid var(--hair);padding:14px 0;align-items:baseline}
+.row b,small,.bar b,.why,.delivery,.link{color:var(--rust)}
+.row b{font:19px var(--mono)}
+small{display:block;font-size:18px;font-weight:650;margin-bottom:8px}
+p+small{margin-top:38px}
+.ask{line-height:1.4;font-size:32px;font-weight:650;margin-bottom:28px}
+.bar{gap:16px;margin-bottom:12px;font-size:18px;min-height:36px}
+.bar span{color:#4f5153}
+.bar button{margin-left:auto}
+.bar b{font:600 20px var(--mono)}
+button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;padding:6px 13px;border-radius:4px;line-height:1.35;font-size:18px}
+button:hover,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+nav{position:fixed;bottom:0;left:0;width:100%;height:56px;gap:18px;justify-content:center;color:#f6f4ef;background:#111318;font-size:16px;font-variant-numeric:tabular-nums}
+#toc{margin-left:32px}
+#notes,#toc{color:#ffad91}
+.link{border:1px solid currentColor;margin:8px 8px 8px 0}
+.bar .link{margin-top:0;margin-bottom:0}
+.accent{background:#b63810;color:white}
+.tablist{gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tablist button{border:1px solid var(--hair);min-width:35px;padding:4px 8px;font-size:17px}
+.tablist [aria-pressed=true]{background:#181b20;color:#fff}
+pre{font:24px/1.34 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+pre.py{background:#15181e;color:#f1f1f0;padding:16px 0;border-radius:6px;font-size:22px;line-height:1.38;white-space:normal}
+code{font-family:var(--mono)}
+.line{display:block;white-space:pre-wrap;padding:0 16px 0 55px;position:relative;min-height:1.38em}
+.line:before{content:attr(data-n);position:absolute;left:0;width:37px;font:16px/1.9 var(--mono);color:#abb2bd;text-align:right}
+.line:hover,.line.pinned{background:rgba(232,76,30,.16);box-shadow:inset 3px 0 var(--accent)}
+.tok-k,.tok-b{color:#ff9365}.tok-s{color:#b6da99}.tok-n,.tok-f{color:#98ceff}.tok-c{color:#b0b8c0}
+mark{color:#ffc381;background:transparent}
+.in{font-size:23px;color:#43464c;margin-bottom:15px}
+.out{font-size:27px;font-weight:600;line-height:1.36}
+.in,.out{white-space:break-spaces}
+.why,.explain{font-size:22px;margin-top:19px;padding-top:16px;border-top:1px solid var(--hair);color:#393c3e}
+.trace{font-size:36px;padding:32px 0;line-height:1.7;letter-spacing:.04em}
+.lab{background:#f3ece1}
+.question{font-size:23px;line-height:1.48}
+.question p+p{margin-top:10px}
+.question p:first-child{font-weight:600}
+.delivery{border-top:1px solid var(--hair);padding-top:12px;margin-top:auto;font-size:18px;color:#4a4642}
+table{border-collapse:collapse;width:100%;font-size:24px;text-align:left}
+td{border-bottom:1px solid var(--hair);padding:13px 12px}
+tr:first-child{color:#994021;font-weight:650}
+img{max-width:100%;max-height:310px;object-fit:contain;display:block;cursor:zoom-in}
+.crop{position:relative;overflow:hidden;margin:0 auto}
+.crop img{max-width:none;max-height:none;position:absolute}
+figcaption{margin:12px 0;font-size:20px}
+.cover{color:#faf7f2;background:radial-gradient(ellipse at 2% 107%,rgba(232,76,30,.23),transparent 63%),#111318}
+.cover header{color:#c5c1bb;border-color:#ffffff32}
+.cover h1{font-size:56px;margin-top:56px}
+.route{display:grid;grid-template-columns:1.18fr 1fr;gap:80px;margin-top:26px}
+.route p{font-size:35px;line-height:1.5;text-wrap:balance}
+.route small,.here b{color:#ff956d}
+.route small{margin:8px 0 20px}
+ol{list-style:none;padding:0}
+li{border-top:1px solid #ffffff33;padding:13px 0;color:#bbbcbf;font-size:23px}
+li b{font:18px var(--mono);margin-right:26px}
+.here{color:white;font-weight:650}
+.review .stage{padding-top:36px}
+dialog{margin:0 0 0 auto;max-width:none;max-height:none;width:min(820px,94vw);height:100vh;padding:38px;border:0;background:var(--paper);color:var(--ink);font-size:21px}
+dialog::backdrop{background:#111318ba}
+dialog form{float:right;background:#15181e;color:white}
+dialog h2{padding-right:86px;font-size:30px;margin-bottom:25px}
+dialog h3{margin:24px 0 12px}
+dialog .jump{display:block;width:100%;border-top:1px solid var(--hair);text-align:left;padding:12px;font-size:21px}
+.jump b{display:inline-block;min-width:50px;color:var(--rust)}
+dialog.zoom{width:100vw;padding:12px}
+.zoom img{max-width:100%;max-height:calc(100vh - 90px);margin:auto;cursor:zoom-out}
+@media(max-width:680px){nav{gap:2px}nav button{font-size:14px;padding:6px}#toc{margin:0}}
+@page{size:1280px 720px;margin:0}
+@media print{
+ body{overflow:visible;print-color-adjust:exact}
+ .deck{position:static;margin:0;transform:none!important;height:auto}
+ .slide{display:flex;break-after:page}
+ nav,dialog,button,.tablist,[data-fill]{display:none!important}
+ [data-task][hidden],.tabs>[data-pane]:nth-child(2){display:block!important}
+ .tabs>[data-pane]:not(:nth-child(2)){display:none!important}
+}
+.in i{color:#a63814;font:16px var(--mono);padding:0 7px}
+.in{font-size:22px;line-height:1.28;margin-bottom:11px}
+.lab .out{font-size:23px;line-height:1.3}
+.why{font-size:20px;margin-top:12px;padding-top:10px;line-height:1.42}
+.lab h1{margin:16px 0 20px}
+.question{line-height:1.41}
+.question p+p{margin-top:8px}
+.out{font-size:25px}
+.lab .bar{margin-bottom:9px}
+.stage small+.tabs .tablist{margin-bottom:8px}
+
+.bar [data-replay]{color:#fff;background:#aa3412;margin-left:auto}
+.bar [data-replay]+.link{margin-left:0}
+.player{padding:0 20px}
+.controls{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.controls input{flex:1;accent-color:#b63810}
+.controls span{font-size:21px;margin-left:auto}
+.playbody{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px}
+.playbody .py{position:relative;max-height:calc(100vh - 160px);overflow-y:auto}
+.current{box-shadow:inset 4px 0 #e84c1e;background:#702c17}
+.watch pre{font-size:22px;max-height:32vh;overflow:auto;margin-bottom:16px}
+.watch pre:last-child{color:var(--rust)}
+#s02-18 .out+small{display:none}
+
+</style></head><body>
+<main class="deck"><section class="slide cover" id="s07-unit-1" data-unit="1">
+<header><span>07　/　字符串与格式化　　 01 · 路线</span><span>01 / 47</span></header>
+<h1>字符串与格式化</h1><div class="stage"><div class="route"><div><small>第 01 站　/　课堂问题</small><p>学号长短不一，怎样总能读到最后一位？</p></div><ol><li class="here"><b>01</b>取一个字符</li><li class=""><b>02</b>取连续的一段</li><li class=""><b>03</b>拼接、重复和查找成员</li><li class=""><b>04</b>查到的是位置还是次数</li><li class=""><b>05</b>清理表单里的空格</li><li class=""><b>06</b>把变量嵌进一句话</li></ol></div></div>
+<template class="notes"><p>第一个字符的下标是 0，最后一个是 -1。空串没有任何可取的字符。</p><p>分别输入 A 和 AB，检查首尾字符何时相同。</p></template></section><section class="slide " id="s07-02" data-unit="1">
+<header><span>07　/　字符串与格式化　　 01 · 示范</span><span>02 / 47</span></header>
+<h1>索引从 0 开始</h1><div class="stage"><p class="lead">第三位应该写 2 还是 3？</p><div class="split "><div><div class="bar"><b>s07_demo.py</b><span>整段运行</span><button data-replay>逐步执行</button></div><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-s">&quot;PY2026&quot;</span></span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<span class="tok-n">0</span>])</span><span class="line" data-n="3"><span class="tok-b">print</span>(s[<span class="tok-n">2</span>])</span><span class="line" data-n="4"><span class="tok-b">print</span>(s[-<span class="tok-n">1</span>])</span></code></pre><script class="runs" type="application/json">[{"inputs": [], "frames": [[1, "<module>", "", ""], [2, "<module>", "s = 'PY2026'", ""], [3, "<module>", "s = 'PY2026'", "P\n"], [4, "<module>", "s = 'PY2026'", "P\n2\n"], [0, "<module>", "s = 'PY2026'", "P\n2\n6\n"]]}]</script></div><div><div class="io"><small>本次输出</small><pre class="out">P
+2
+6</pre></div><p class="explain">把 PY2026 从左到右编号为 0 至 5。从右边数，末位是 -1。</p></div></div></div>
+<template class="notes"><p>把 PY2026 从左到右编号为 0 至 5。从右边数，末位是 -1。</p><h3>s07_demo.py · 完整代码</h3><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-s">&quot;PY2026&quot;</span></span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<span class="tok-n">0</span>])</span><span class="line" data-n="3"><span class="tok-b">print</span>(s[<span class="tok-n">2</span>])</span><span class="line" data-n="4"><span class="tok-b">print</span>(s[-<span class="tok-n">1</span>])</span></code></pre></template></section><section class="slide lab" id="s07-01" data-unit="1">
+<header><span>07　/　字符串与格式化　　 01 · S07-01　/　核心</span><span>03 / 47</span></header>
+<h1>取第一个字符</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_01.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一个名字，输出它的第一个字符。</p><p>输入：一行文字。</p><p>输出：第一个字符。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<mark>________</mark>])</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">张三</pre><small>目标输出</small><pre class="out">张</pre></div><p class="why">第一个字符是“张”。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">Li</pre><small>目标输出</small><pre class="out">L</pre></div><p class="why">第一个字符是 L。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>先想清楚“第一个”的位置编号是几。</div></div><div class="row"><b>02</b><div>拓展：把名字倒过来输出。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入一个名字，输出它的第一个字符。</p><p>输入：一行文字。</p><p>输出：第一个字符。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<mark>________</mark>])</span></code></pre></template></section><section class="slide lab" id="s07-02" data-unit="1">
+<header><span>07　/　字符串与格式化　　 01 · S07-02　/　核心</span><span>04 / 47</span></header>
+<h1>取最后一位</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_02.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入题目给出的模拟编号，输出最后一位。按字符串读取，保留末尾的字母。请勿输入真实证件号码。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<mark>________</mark>])</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">440301200001011234</pre><small>目标输出</small><pre class="out">4</pre></div><p class="why">负索引 -1 取最后一个字符，是 4。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">abc</pre><small>目标输出</small><pre class="out">c</pre></div><p class="why">最后一个字符是 c。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>用负索引，别去数长度。</div></div><div class="row"><b>02</b><div>拓展：再输出倒数第二位。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入题目给出的模拟编号，输出最后一位。按字符串读取，保留末尾的字母。请勿输入真实证件号码。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<mark>________</mark>])</span></code></pre></template></section><section class="slide lab" id="s07-03" data-unit="1">
+<header><span>07　/　字符串与格式化　　 01 · S07-03　/　核心</span><span>05 / 47</span></header>
+<h1>取第 3 个字符</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_03.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入至少含三个字符的一行文字，输出第三个字符。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<mark>________</mark>])</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">abcdef</pre><small>目标输出</small><pre class="out">c</pre></div><p class="why">索引从 0 开始，第 3 个是索引 2，得 c。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">中国人</pre><small>目标输出</small><pre class="out">人</pre></div><p class="why">第 3 个字符是“国”。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>第 3 个字符是索引 2，不是 3。</div></div><div class="row"><b>02</b><div>拓展：把“第 3 个”改成变量 n，输出第 n 个。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入至少含三个字符的一行文字，输出第三个字符。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<mark>________</mark>])</span></code></pre></template></section><section class="slide lab" id="s07-04" data-unit="1">
+<header><span>07　/　字符串与格式化　　 01 · S07-04　/　拓展</span><span>06 / 47</span></header>
+<h1>排错：下标越界</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_04.py</b><span>修复原代码</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>下面的代码想取最后一个字符，却写成了固定下标 100，输入不足 101 个字符时会报 IndexError。先原样运行看清报错，再改成用负索引取最后一个字符。</p><p>输入：一个字符串。</p><p>输出：最后一个字符。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<span class="tok-n">100</span>])</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<mark>________</mark>])</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">hello</pre><small>目标输出</small><pre class="out">o</pre></div><p class="why">最后一位是 o。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">中华人民共和国</pre><small>目标输出</small><pre class="out">国</pre></div><p class="why">最后一位是“国”。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>先原样运行，把红色报错里的 IndexError 看清楚。</div></div><div class="row"><b>02</b><div>拓展：用 len(s) 说明为什么下标 100 越界。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>下面的代码想取最后一个字符，却写成了固定下标 100，输入不足 101 个字符时会报 IndexError。先原样运行看清报错，再改成用负索引取最后一个字符。</p><p>输入：一个字符串。</p><p>输出：最后一个字符。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<mark>________</mark>])</span></code></pre></template></section><section class="slide review" id="s07-07" data-unit="1">
+<header><span>07　/　字符串与格式化　　 01 · 验收</span><span>07 / 47</span></header>
+<h1>取一个字符</h1><div class="stage"><div class="split equal"><div><small>回到开头的问题</small><p class="ask">学号长短不一，怎样总能读到最后一位？</p><p>第一个字符的下标是 0，最后一个是 -1。空串没有任何可取的字符。</p></div><div><small>换一组数据</small><p>分别输入 A 和 AB，检查首尾字符何时相同。</p><small>课堂练习系统</small><p>提交 S07-01、S07-02、S07-03 的源码和运行记录。拓展题另交。</p></div></div></div>
+<template class="notes"><p>未通过时，先记下异常类型和出错行，说明改动后再运行。没有报错时，对照第一处不同的输出检查变量。</p></template></section><section class="slide cover" id="s07-unit-2" data-unit="2">
+<header><span>07　/　字符串与格式化　　 02 · 路线</span><span>08 / 47</span></header>
+<h1>取连续的一段</h1><div class="stage"><div class="route"><div><small>第 02 站　/　课堂问题</small><p>编号 PY2026 中的年份从哪里开始，到哪里结束？</p></div><ol><li class=""><b>01</b>取一个字符</li><li class="here"><b>02</b>取连续的一段</li><li class=""><b>03</b>拼接、重复和查找成员</li><li class=""><b>04</b>查到的是位置还是次数</li><li class=""><b>05</b>清理表单里的空格</li><li class=""><b>06</b>把变量嵌进一句话</li></ol></div></div>
+<template class="notes"><p>切片包含起点，停在终点之前。下标 2 到 5 的四个字符用 [2:6] 取出。</p><p>把终点改成 5，看看丢掉的是哪一位。</p></template></section><section class="slide " id="s07-09" data-unit="2">
+<header><span>07　/　字符串与格式化　　 02 · 示范</span><span>09 / 47</span></header>
+<h1>切片的终点</h1><div class="stage"><p class="lead">下标 2 开始取四位，为什么终点写 6？</p><div class="split "><div><div class="bar"><b>s07_demo.py</b><span>整段运行</span><button data-replay>逐步执行</button></div><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-s">&quot;PY2026&quot;</span></span><span class="line" data-n="2"><span class="tok-b">print</span>(s[:<span class="tok-n">2</span>])</span><span class="line" data-n="3"><span class="tok-b">print</span>(s[<span class="tok-n">2</span>:<span class="tok-n">6</span>])</span><span class="line" data-n="4"><span class="tok-b">print</span>(s[<span class="tok-n">2</span>:])</span><span class="line" data-n="5"><span class="tok-b">print</span>(s[::-<span class="tok-n">1</span>])</span></code></pre><script class="runs" type="application/json">[{"inputs": [], "frames": [[1, "<module>", "", ""], [2, "<module>", "s = 'PY2026'", ""], [3, "<module>", "s = 'PY2026'", "PY\n"], [4, "<module>", "s = 'PY2026'", "PY\n2026\n"], [5, "<module>", "s = 'PY2026'", "PY\n2026\n2026\n"], [0, "<module>", "s = 'PY2026'", "PY\n2026\n2026\n6202YP\n"]]}]</script></div><div><div class="io"><small>本次输出</small><pre class="out">PY
+2026
+2026
+6202YP</pre></div><p class="explain">取到的是 2、3、4、5。省略右端能一直取到末尾，步长 -1 可以反过来读。</p></div></div></div>
+<template class="notes"><p>取到的是 2、3、4、5。省略右端能一直取到末尾，步长 -1 可以反过来读。</p><h3>s07_demo.py · 完整代码</h3><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-s">&quot;PY2026&quot;</span></span><span class="line" data-n="2"><span class="tok-b">print</span>(s[:<span class="tok-n">2</span>])</span><span class="line" data-n="3"><span class="tok-b">print</span>(s[<span class="tok-n">2</span>:<span class="tok-n">6</span>])</span><span class="line" data-n="4"><span class="tok-b">print</span>(s[<span class="tok-n">2</span>:])</span><span class="line" data-n="5"><span class="tok-b">print</span>(s[::-<span class="tok-n">1</span>])</span></code></pre></template></section><section class="slide lab" id="s07-05" data-unit="2">
+<header><span>07　/　字符串与格式化　　 02 · S07-05　/　核心</span><span>10 / 47</span></header>
+<h1>取前 3 个</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_05.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一行文字，输出前 3 个字符。</p><p>输入：一行文字。</p><p>输出：前 3 个字符（不足 3 个就全部输出）。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<mark>________</mark>:<span class="tok-n">3</span>])</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">abcdef</pre><small>目标输出</small><pre class="out">abc</pre></div><p class="why">[:3] 取索引 0、1、2，得 abc。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">中国人</pre><small>目标输出</small><pre class="out">中国人</pre></div><p class="why">正好 3 个，全部输出。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>切片写 [起点:终点]，起点省略就是从 0 开始。</div></div><div class="row"><b>02</b><div>拓展：取前 n 个，n 从键盘输入。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入一行文字，输出前 3 个字符。</p><p>输入：一行文字。</p><p>输出：前 3 个字符（不足 3 个就全部输出）。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<mark>________</mark>:<span class="tok-n">3</span>])</span></code></pre></template></section><section class="slide lab" id="s07-06" data-unit="2">
+<header><span>07　/　字符串与格式化　　 02 · S07-06　/　核心</span><span>11 / 47</span></header>
+<h1>取中间一段</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_06.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一行文字，输出索引 2 到 4 的字符（包含索引 4）。</p><p>输入：一行文字（至少 5 个字符）。</p><p>输出：中间这 3 个字符。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<span class="tok-n">2</span>:<mark>________</mark>])</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">abcdef</pre><small>目标输出</small><pre class="out">cde</pre></div><p class="why">[2:5] 取索引 2、3、4，得 cde。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">0123456789</pre><small>目标输出</small><pre class="out">234</pre></div><p class="why">取索引 2、3、4，得 234。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>左闭右开，终点要写成“最后一个的下一个”。</div></div><div class="row"><b>02</b><div>拓展：把这段改成从第 a 个到第 b 个。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入一行文字，输出索引 2 到 4 的字符（包含索引 4）。</p><p>输入：一行文字（至少 5 个字符）。</p><p>输出：中间这 3 个字符。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<span class="tok-n">2</span>:<mark>________</mark>])</span></code></pre></template></section><section class="slide lab" id="s07-07" data-unit="2">
+<header><span>07　/　字符串与格式化　　 02 · S07-07　/　拓展</span><span>12 / 47</span></header>
+<h1>省略起点和终点</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_07.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入至少三个字符的一行文字。</p><p>第一行输出下标 2（第三个字符）到末尾的部分。第二行输出最后三个字符。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<mark>________</mark>:])</span><span class="line" data-n="3"><span class="tok-b">print</span>(s[<mark>________</mark>:])</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">abcdef</pre><small>目标输出</small><pre class="out">cdef
+def</pre></div><p class="why">从索引 2 到末尾得 cdef；最后 3 个得 def。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">中华人民共和国</pre><small>目标输出</small><pre class="out">人民共和国
+共和国</pre></div><p class="why">从索引 2 到末尾；最后 3 个得“共和国”。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>省略终点就是“到末尾”；负数起点是从后往前数。</div></div><div class="row"><b>02</b><div>拓展：输出去掉首尾各一个字符后的部分。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入至少三个字符的一行文字。</p><p>第一行输出下标 2（第三个字符）到末尾的部分。第二行输出最后三个字符。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<mark>________</mark>:])</span><span class="line" data-n="3"><span class="tok-b">print</span>(s[<mark>________</mark>:])</span></code></pre></template></section><section class="slide lab" id="s07-08" data-unit="2">
+<header><span>07　/　字符串与格式化　　 02 · S07-08　/　拓展</span><span>13 / 47</span></header>
+<h1>倒序输出</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_08.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一行文字，把它倒过来输出。</p><p>输入：一行文字。</p><p>输出：倒序后的文字。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<mark>________</mark>])</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">abc</pre><small>目标输出</small><pre class="out">cba</pre></div><p class="why">步长 -1 表示从后往前，得 cba。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">中国人</pre><small>目标输出</small><pre class="out">人国中</pre></div><p class="why">倒序后是“人国中”。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>切片第三个位置是步长，倒序用 -1。</div></div><div class="row"><b>02</b><div>拓展：输出隔一个取一个的倒序（步长 -2）。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入一行文字，把它倒过来输出。</p><p>输入：一行文字。</p><p>输出：倒序后的文字。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<mark>________</mark>])</span></code></pre></template></section><section class="slide lab" id="s07-24" data-unit="2">
+<header><span>07　/　字符串与格式化　　 02 · S07-24　/　拓展</span><span>14 / 47</span></header>
+<h1>隔一个取一个</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_24.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一行文字，隔一个取一个输出（取第 1、3、5…个字符）。</p><p>输入：一行文字。</p><p>输出：取出的字符连成的串。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<mark>________</mark>])</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">abcdef</pre><small>目标输出</small><pre class="out">ace</pre></div><p class="why">步长 2 取 a、c、e，得 ace。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">中国人</pre><small>目标输出</small><pre class="out">中人</pre></div><p class="why">取第 1、3 个，得“中人”。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>步长写两个冒号后：s[::2]。</div></div><div class="row"><b>02</b><div>拓展：再输出倒序 s[::-1]。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入一行文字，隔一个取一个输出（取第 1、3、5…个字符）。</p><p>输入：一行文字。</p><p>输出：取出的字符连成的串。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<mark>________</mark>])</span></code></pre></template></section><section class="slide review" id="s07-15" data-unit="2">
+<header><span>07　/　字符串与格式化　　 02 · 验收</span><span>15 / 47</span></header>
+<h1>取连续的一段</h1><div class="stage"><div class="split equal"><div><small>回到开头的问题</small><p class="ask">编号 PY2026 中的年份从哪里开始，到哪里结束？</p><p>切片包含起点，停在终点之前。下标 2 到 5 的四个字符用 [2:6] 取出。</p></div><div><small>换一组数据</small><p>把终点改成 5，看看丢掉的是哪一位。</p><small>课堂练习系统</small><p>提交 S07-05、S07-06 的源码和运行记录。拓展题另交。</p></div></div></div>
+<template class="notes"><p>未通过时，先记下异常类型和出错行，说明改动后再运行。没有报错时，对照第一处不同的输出检查变量。</p></template></section><section class="slide cover" id="s07-unit-3" data-unit="3">
+<header><span>07　/　字符串与格式化　　 03 · 路线</span><span>16 / 47</span></header>
+<h1>拼接、重复和查找成员</h1><div class="stage"><div class="route"><div><small>第 03 站　/　课堂问题</small><p>想把姓名放进问候语，什么时候能直接用加号？</p></div><ol><li class=""><b>01</b>取一个字符</li><li class=""><b>02</b>取连续的一段</li><li class="here"><b>03</b>拼接、重复和查找成员</li><li class=""><b>04</b>查到的是位置还是次数</li><li class=""><b>05</b>清理表单里的空格</li><li class=""><b>06</b>把变量嵌进一句话</li></ol></div></div>
+<template class="notes"><p>两段文字可以拼接，文字乘整数可以重复。in 返回是否包含，不能告诉你它在何处。</p><p>把年龄换成整数，先观察相加时的异常，再改用逗号输出。</p></template></section><section class="slide " id="s07-17" data-unit="3">
+<header><span>07　/　字符串与格式化　　 03 · 示范</span><span>17 / 47</span></header>
+<h1>连接和重复</h1><div class="stage"><p class="lead">要给不同学生打印同样长的分隔线，哪一行可以复用？</p><div class="split "><div><div class="bar"><b>s07_demo.py</b><span>整段运行</span><button data-replay>逐步执行</button></div><pre class="py"><code><span class="line" data-n="1">name = <span class="tok-s">&quot;张&quot;</span> + <span class="tok-s">&quot;小雨&quot;</span></span><span class="line" data-n="2"><span class="tok-b">print</span>(<span class="tok-s">&quot;你好，&quot;</span> + name)</span><span class="line" data-n="3"><span class="tok-b">print</span>(<span class="tok-s">&quot;-&quot;</span> * <span class="tok-n">6</span>)</span><span class="line" data-n="4"><span class="tok-b">print</span>(<span class="tok-s">&quot;张&quot;</span> <span class="tok-k">in</span> name)</span></code></pre><script class="runs" type="application/json">[{"inputs": [], "frames": [[1, "<module>", "", ""], [2, "<module>", "name = '张小雨'", ""], [3, "<module>", "name = '张小雨'", "你好，张小雨\n"], [4, "<module>", "name = '张小雨'", "你好，张小雨\n------\n"], [0, "<module>", "name = '张小雨'", "你好，张小雨\n------\nTrue\n"]]}]</script></div><div><div class="io"><small>本次输出</small><pre class="out">你好，张小雨
+------
+True</pre></div><p class="explain">加号连接文字，乘号按次数重复，in 检查子串。把姓改成李再看最后一行。</p></div></div></div>
+<template class="notes"><p>加号连接文字，乘号按次数重复，in 检查子串。把姓改成李再看最后一行。</p><h3>s07_demo.py · 完整代码</h3><pre class="py"><code><span class="line" data-n="1">name = <span class="tok-s">&quot;张&quot;</span> + <span class="tok-s">&quot;小雨&quot;</span></span><span class="line" data-n="2"><span class="tok-b">print</span>(<span class="tok-s">&quot;你好，&quot;</span> + name)</span><span class="line" data-n="3"><span class="tok-b">print</span>(<span class="tok-s">&quot;-&quot;</span> * <span class="tok-n">6</span>)</span><span class="line" data-n="4"><span class="tok-b">print</span>(<span class="tok-s">&quot;张&quot;</span> <span class="tok-k">in</span> name)</span></code></pre></template></section><section class="slide lab" id="s07-09" data-unit="3">
+<header><span>07　/　字符串与格式化　　 03 · S07-09　/　核心</span><span>18 / 47</span></header>
+<h1>拼接问候语</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_09.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入姓和名（各一行），用 + 拼成“你好，姓名”输出。</p><p>输入：两行文字。</p><p>输出：一行问候语。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">xing = <span class="tok-b">input</span>()</span><span class="line" data-n="2">ming = <span class="tok-b">input</span>()</span><span class="line" data-n="3"><span class="tok-b">print</span>(<mark>________</mark>)</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">张<i>↵</i>三</pre><small>目标输出</small><pre class="out">你好，张三</pre></div><p class="why">拼成“你好，张三”。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">李<i>↵</i>四</pre><small>目标输出</small><pre class="out">你好，李四</pre></div><p class="why">拼成“你好，李四”。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>用 + 把三段文字接起来。</div></div><div class="row"><b>02</b><div>拓展：改成“姓名，你好！”的顺序。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入姓和名（各一行），用 + 拼成“你好，姓名”输出。</p><p>输入：两行文字。</p><p>输出：一行问候语。</p><pre class="py"><code><span class="line" data-n="1">xing = <span class="tok-b">input</span>()</span><span class="line" data-n="2">ming = <span class="tok-b">input</span>()</span><span class="line" data-n="3"><span class="tok-b">print</span>(<mark>________</mark>)</span></code></pre></template></section><section class="slide lab" id="s07-10" data-unit="3">
+<header><span>07　/　字符串与格式化　　 03 · S07-10　/　核心</span><span>19 / 47</span></header>
+<h1>重复输出横线</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_10.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一个整数 n，输出 n 个连续的减号。</p><p>输入：一个正整数。</p><p>输出：一行横线。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">n = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>________</mark>)</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">5</pre><small>目标输出</small><pre class="out">-----</pre></div><p class="why">5 个减号。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">1</pre><small>目标输出</small><pre class="out">-</pre></div><p class="why">1 个减号。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>字符串乘以数字就是重复。</div></div><div class="row"><b>02</b><div>拓展：输出 n 个“=-”交替的横线。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入一个整数 n，输出 n 个连续的减号。</p><p>输入：一个正整数。</p><p>输出：一行横线。</p><pre class="py"><code><span class="line" data-n="1">n = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>________</mark>)</span></code></pre></template></section><section class="slide lab" id="s07-11" data-unit="3">
+<header><span>07　/　字符串与格式化　　 03 · S07-11　/　核心</span><span>20 / 47</span></header>
+<h1>判断包含</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_11.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一个名字，判断里面有没有“张”，输出 True 或 False。</p><p>输入：一行文字。</p><p>输出：True 或 False。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>________</mark> <span class="tok-k">in</span> s)</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">张三</pre><small>目标输出</small><pre class="out">True</pre></div><p class="why">名字里有“张”，输出 True。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">李四</pre><small>目标输出</small><pre class="out">False</pre></div><p class="why">没有“张”，输出 False。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>用 in 判断“在不在里面”。</div></div><div class="row"><b>02</b><div>拓展：同时判断“张”或“王”，任一在就输出 True。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入一个名字，判断里面有没有“张”，输出 True 或 False。</p><p>输入：一行文字。</p><p>输出：True 或 False。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>________</mark> <span class="tok-k">in</span> s)</span></code></pre></template></section><section class="slide lab" id="s07-12" data-unit="3">
+<header><span>07　/　字符串与格式化　　 03 · S07-12　/　拓展</span><span>21 / 47</span></header>
+<h1>排错：类型错误</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_12.py</b><span>修复原代码</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>下面的代码想把年龄接在文字后面，却报 TypeError。先原样运行看清报错，再用逗号打印的方式修好。</p><p>输入：一个整数。</p><p>输出：“年龄： 18”这样的结果。</p><pre class="py"><code><span class="line" data-n="1">age = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="line" data-n="2"><span class="tok-b">print</span>(<span class="tok-s">&quot;年龄：&quot;</span> + age)</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">age = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>________</mark>)</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">18</pre><small>目标输出</small><pre class="out">年龄： 18</pre></div><p class="why">用逗号打印，输出“年龄： 18”。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">7</pre><small>目标输出</small><pre class="out">年龄： 7</pre></div><p class="why">输出“年龄： 7”。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>数字不能直接和文字用 + 拼；print 可以用逗号隔开多段。</div></div><div class="row"><b>02</b><div>拓展：用 str(age) 把数字转成文字后再用 + 拼。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>下面的代码想把年龄接在文字后面，却报 TypeError。先原样运行看清报错，再用逗号打印的方式修好。</p><p>输入：一个整数。</p><p>输出：“年龄： 18”这样的结果。</p><pre class="py"><code><span class="line" data-n="1">age = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>________</mark>)</span></code></pre></template></section><section class="slide review" id="s07-22" data-unit="3">
+<header><span>07　/　字符串与格式化　　 03 · 验收</span><span>22 / 47</span></header>
+<h1>拼接、重复和查找成员</h1><div class="stage"><div class="split equal"><div><small>回到开头的问题</small><p class="ask">想把姓名放进问候语，什么时候能直接用加号？</p><p>两段文字可以拼接，文字乘整数可以重复。in 返回是否包含，不能告诉你它在何处。</p></div><div><small>换一组数据</small><p>把年龄换成整数，先观察相加时的异常，再改用逗号输出。</p><small>课堂练习系统</small><p>提交 S07-09、S07-10、S07-11 的源码和运行记录。拓展题另交。</p></div></div></div>
+<template class="notes"><p>未通过时，先记下异常类型和出错行，说明改动后再运行。没有报错时，对照第一处不同的输出检查变量。</p></template></section><section class="slide cover" id="s07-unit-4" data-unit="4">
+<header><span>07　/　字符串与格式化　　 04 · 路线</span><span>23 / 47</span></header>
+<h1>查到的是位置还是次数</h1><div class="stage"><div class="route"><div><small>第 04 站　/　课堂问题</small><p>find 返回 0 和 -1，哪个才表示没找到？</p></div><ol><li class=""><b>01</b>取一个字符</li><li class=""><b>02</b>取连续的一段</li><li class=""><b>03</b>拼接、重复和查找成员</li><li class="here"><b>04</b>查到的是位置还是次数</li><li class=""><b>05</b>清理表单里的空格</li><li class=""><b>06</b>把变量嵌进一句话</li></ol></div></div>
+<template class="notes"><p>位置从 0 开始。find 找不到返回 -1，count 找不到返回 0，len 统计整段长度。</p><p>在 banana 中分别找 b、a、x，比较位置和次数。</p></template></section><section class="slide " id="s07-24" data-unit="4">
+<header><span>07　/　字符串与格式化　　 04 · 示范</span><span>24 / 47</span></header>
+<h1>位置和次数</h1><div class="stage"><p class="lead">同一个 a，为什么会得到 1 和 3？</p><div class="split "><div><div class="bar"><b>s07_demo.py</b><span>整段运行</span><button data-replay>逐步执行</button></div><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-s">&quot;banana&quot;</span></span><span class="line" data-n="2"><span class="tok-b">print</span>(<span class="tok-b">len</span>(s))</span><span class="line" data-n="3"><span class="tok-b">print</span>(s.find(<span class="tok-s">&quot;a&quot;</span>))</span><span class="line" data-n="4"><span class="tok-b">print</span>(s.count(<span class="tok-s">&quot;a&quot;</span>))</span><span class="line" data-n="5"><span class="tok-b">print</span>(s.find(<span class="tok-s">&quot;x&quot;</span>))</span><span class="line" data-n="6"><span class="tok-b">print</span>(s.count(<span class="tok-s">&quot;x&quot;</span>))</span></code></pre><script class="runs" type="application/json">[{"inputs": [], "frames": [[1, "<module>", "", ""], [2, "<module>", "s = 'banana'", ""], [3, "<module>", "s = 'banana'", "6\n"], [4, "<module>", "s = 'banana'", "6\n1\n"], [5, "<module>", "s = 'banana'", "6\n1\n3\n"], [6, "<module>", "s = 'banana'", "6\n1\n3\n-1\n"], [0, "<module>", "s = 'banana'", "6\n1\n3\n-1\n0\n"]]}]</script></div><div><div class="io"><small>本次输出</small><pre class="out">6
+1
+3
+-1
+0</pre></div><p class="explain">find 只给第一次出现的下标，count 给出现次数。把 a 换成 x，对照查无结果时的两个返回值。</p></div></div></div>
+<template class="notes"><p>find 只给第一次出现的下标，count 给出现次数。把 a 换成 x，对照查无结果时的两个返回值。</p><h3>s07_demo.py · 完整代码</h3><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-s">&quot;banana&quot;</span></span><span class="line" data-n="2"><span class="tok-b">print</span>(<span class="tok-b">len</span>(s))</span><span class="line" data-n="3"><span class="tok-b">print</span>(s.find(<span class="tok-s">&quot;a&quot;</span>))</span><span class="line" data-n="4"><span class="tok-b">print</span>(s.count(<span class="tok-s">&quot;a&quot;</span>))</span><span class="line" data-n="5"><span class="tok-b">print</span>(s.find(<span class="tok-s">&quot;x&quot;</span>))</span><span class="line" data-n="6"><span class="tok-b">print</span>(s.count(<span class="tok-s">&quot;x&quot;</span>))</span></code></pre></template></section><section class="slide lab" id="s07-13" data-unit="4">
+<header><span>07　/　字符串与格式化　　 04 · S07-13　/　核心</span><span>25 / 47</span></header>
+<h1>字符串长度</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_13.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一行文字，输出它有多少个字符。</p><p>输入：一行文字。</p><p>输出：一个整数。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>________</mark>)</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">abc</pre><small>目标输出</small><pre class="out">3</pre></div><p class="why">3 个字符。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">中国人</pre><small>目标输出</small><pre class="out">3</pre></div><p class="why">3 个字符。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>用 len() 数长度。</div></div><div class="row"><b>02</b><div>拓展：输出“长度： 3”这种格式。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入一行文字，输出它有多少个字符。</p><p>输入：一行文字。</p><p>输出：一个整数。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>________</mark>)</span></code></pre></template></section><section class="slide lab" id="s07-14" data-unit="4">
+<header><span>07　/　字符串与格式化　　 04 · S07-14　/　核心</span><span>26 / 47</span></header>
+<h1>查找位置 find</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_14.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一段文字和一个词（各一行），输出这个词第一次出现的下标；没有就输出 -1。</p><p>输入：两行文字。</p><p>输出：一个整数。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2">w = <span class="tok-b">input</span>()</span><span class="line" data-n="3"><span class="tok-b">print</span>(s.<mark>________</mark>(w))</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">hello world<i>↵</i>world</pre><small>目标输出</small><pre class="out">6</pre></div><p class="why">world 从下标 6 开始，输出 6。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">hello<i>↵</i>xyz</pre><small>目标输出</small><pre class="out">-1</pre></div><p class="why">找不到，输出 -1。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>find 返回下标，找不到返回 -1。</div></div><div class="row"><b>02</b><div>拓展：用 index 试同样的输入，观察找不到时的报错。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入一段文字和一个词（各一行），输出这个词第一次出现的下标；没有就输出 -1。</p><p>输入：两行文字。</p><p>输出：一个整数。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2">w = <span class="tok-b">input</span>()</span><span class="line" data-n="3"><span class="tok-b">print</span>(s.<mark>________</mark>(w))</span></code></pre></template></section><section class="slide lab" id="s07-15" data-unit="4">
+<header><span>07　/　字符串与格式化　　 04 · S07-15　/　核心</span><span>27 / 47</span></header>
+<h1>出现次数 count</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_15.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一段文字和一个词（各一行），输出这个词出现的次数。</p><p>输入：两行文字。</p><p>输出：一个整数。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2">w = <span class="tok-b">input</span>()</span><span class="line" data-n="3"><span class="tok-b">print</span>(s.<mark>________</mark>(w))</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">hello world itheima and itheimaApp<i>↵</i>itheima</pre><small>目标输出</small><pre class="out">2</pre></div><p class="why">itheima 出现 2 次。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">abc<i>↵</i>x</pre><small>目标输出</small><pre class="out">0</pre></div><p class="why">没有出现，输出 0。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>count 数出现次数。</div></div><div class="row"><b>02</b><div>拓展：数某个字符（比如逗号）出现几次。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入一段文字和一个词（各一行），输出这个词出现的次数。</p><p>输入：两行文字。</p><p>输出：一个整数。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2">w = <span class="tok-b">input</span>()</span><span class="line" data-n="3"><span class="tok-b">print</span>(s.<mark>________</mark>(w))</span></code></pre></template></section><section class="slide lab" id="s07-16" data-unit="4">
+<header><span>07　/　字符串与格式化　　 04 · S07-16　/　拓展</span><span>28 / 47</span></header>
+<h1>身份证取出生日期</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_16.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>用题目给出的 18 位模拟编号练习切片。取第 7 到第 14 位的出生日期，输出 YYYY-MM-DD。请勿使用真实证件号码。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<span class="tok-n">6</span>:<span class="tok-n">10</span>] + <span class="tok-s">&quot;-&quot;</span> + s[<mark>________</mark>] + <span class="tok-s">&quot;-&quot;</span> + s[<span class="tok-n">12</span>:<span class="tok-n">14</span>])</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">440301200001011234</pre><small>目标输出</small><pre class="out">2000-01-01</pre></div><p class="why">第 7—14 位是 20000101，拼成 2000-01-01。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">110105199912310012</pre><small>目标输出</small><pre class="out">1999-12-31</pre></div><p class="why">第 7—14 位是 19991231，拼成 1999-12-31。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>生日是第 7 到第 14 位，对应索引 6 到 13。</div></div><div class="row"><b>02</b><div>拓展：再输出性别（第 17 位奇数为男、偶数为女）。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>用题目给出的 18 位模拟编号练习切片。取第 7 到第 14 位的出生日期，输出 YYYY-MM-DD。请勿使用真实证件号码。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s[<span class="tok-n">6</span>:<span class="tok-n">10</span>] + <span class="tok-s">&quot;-&quot;</span> + s[<mark>________</mark>] + <span class="tok-s">&quot;-&quot;</span> + s[<span class="tok-n">12</span>:<span class="tok-n">14</span>])</span></code></pre></template></section><section class="slide " id="s07-29" data-unit="4">
+<header><span>07　/　字符串与格式化　　 04 · 示范</span><span>29 / 47</span></header>
+<h1>查找与首尾判断</h1><div class="stage"><p class="lead">为什么有时用 find，有时用 index？</p><div class="split "><div><div class="bar"><b>s07_demo.py</b><span>整段运行</span><button data-replay>逐步执行</button></div><pre class="py"><code><span class="line" data-n="1">name = <span class="tok-s">&quot;py_notes.txt&quot;</span></span><span class="line" data-n="2"><span class="tok-b">print</span>(name.find(<span class="tok-s">&quot;notes&quot;</span>))</span><span class="line" data-n="3"><span class="tok-b">print</span>(name.index(<span class="tok-s">&quot;notes&quot;</span>))</span><span class="line" data-n="4"><span class="tok-b">print</span>(name.find(<span class="tok-s">&quot;csv&quot;</span>))</span><span class="line" data-n="5"><span class="tok-b">print</span>(name.startswith(<span class="tok-s">&quot;py_&quot;</span>))</span><span class="line" data-n="6"><span class="tok-b">print</span>(name.endswith(<span class="tok-s">&quot;.txt&quot;</span>))</span></code></pre><script class="runs" type="application/json">[{"inputs": [], "frames": [[1, "<module>", "", ""], [2, "<module>", "name = 'py_notes.txt'", ""], [3, "<module>", "name = 'py_notes.txt'", "3\n"], [4, "<module>", "name = 'py_notes.txt'", "3\n3\n"], [5, "<module>", "name = 'py_notes.txt'", "3\n3\n-1\n"], [6, "<module>", "name = 'py_notes.txt'", "3\n3\n-1\nTrue\n"], [0, "<module>", "name = 'py_notes.txt'", "3\n3\n-1\nTrue\nTrue\n"]]}]</script></div><div><div class="io"><small>本次输出</small><pre class="out">3
+3
+-1
+True
+True</pre></div><p class="explain">找到时两者都返回位置。找不到时，find 给 -1，index 会抛出 ValueError。只要判断前缀或后缀，用 startswith 和 endswith。</p></div></div></div>
+<template class="notes"><p>找到时两者都返回位置。找不到时，find 给 -1，index 会抛出 ValueError。只要判断前缀或后缀，用 startswith 和 endswith。</p><h3>s07_demo.py · 完整代码</h3><pre class="py"><code><span class="line" data-n="1">name = <span class="tok-s">&quot;py_notes.txt&quot;</span></span><span class="line" data-n="2"><span class="tok-b">print</span>(name.find(<span class="tok-s">&quot;notes&quot;</span>))</span><span class="line" data-n="3"><span class="tok-b">print</span>(name.index(<span class="tok-s">&quot;notes&quot;</span>))</span><span class="line" data-n="4"><span class="tok-b">print</span>(name.find(<span class="tok-s">&quot;csv&quot;</span>))</span><span class="line" data-n="5"><span class="tok-b">print</span>(name.startswith(<span class="tok-s">&quot;py_&quot;</span>))</span><span class="line" data-n="6"><span class="tok-b">print</span>(name.endswith(<span class="tok-s">&quot;.txt&quot;</span>))</span></code></pre></template></section><section class="slide lab" id="s07-17" data-unit="4">
+<header><span>07　/　字符串与格式化　　 04 · S07-17　/　拓展</span><span>30 / 47</span></header>
+<h1>选做：提取邮箱域名</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_17.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>选做。输入一个邮箱地址，输出 @ 后面的域名。</p><p>输入：一行邮箱。</p><p>输出：一行域名。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2">i = s.<mark>________</mark>(<span class="tok-s">&quot;@&quot;</span>)</span><span class="line" data-n="3"><span class="tok-b">print</span>(s[i+<span class="tok-n">1</span>:])</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">abc@example.com</pre><small>目标输出</small><pre class="out">example.com</pre></div><p class="why">@ 在下标 3，从 4 开始切到末尾得 example.com。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">x@qq.com</pre><small>目标输出</small><pre class="out">qq.com</pre></div><p class="why">得 qq.com。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>先找到 @ 的下标，再从它后面切。</div></div><div class="row"><b>02</b><div>拓展：同时输出用户名部分。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>选做。输入一个邮箱地址，输出 @ 后面的域名。</p><p>输入：一行邮箱。</p><p>输出：一行域名。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2">i = s.<mark>________</mark>(<span class="tok-s">&quot;@&quot;</span>)</span><span class="line" data-n="3"><span class="tok-b">print</span>(s[i+<span class="tok-n">1</span>:])</span></code></pre></template></section><section class="slide review" id="s07-31" data-unit="4">
+<header><span>07　/　字符串与格式化　　 04 · 验收</span><span>31 / 47</span></header>
+<h1>查到的是位置还是次数</h1><div class="stage"><div class="split equal"><div><small>回到开头的问题</small><p class="ask">find 返回 0 和 -1，哪个才表示没找到？</p><p>位置从 0 开始。find 找不到返回 -1，count 找不到返回 0，len 统计整段长度。</p></div><div><small>换一组数据</small><p>在 banana 中分别找 b、a、x，比较位置和次数。</p><small>课堂练习系统</small><p>提交 S07-13、S07-14、S07-15 的源码和运行记录。拓展题另交。</p></div></div></div>
+<template class="notes"><p>未通过时，先记下异常类型和出错行，说明改动后再运行。没有报错时，对照第一处不同的输出检查变量。</p></template></section><section class="slide cover" id="s07-unit-5" data-unit="5">
+<header><span>07　/　字符串与格式化　　 05 · 路线</span><span>32 / 47</span></header>
+<h1>清理表单里的空格</h1><div class="stage"><div class="route"><div><small>第 05 站　/　课堂问题</small><p>调用 strip 后，为什么再打印原变量还有空格？</p></div><ol><li class=""><b>01</b>取一个字符</li><li class=""><b>02</b>取连续的一段</li><li class=""><b>03</b>拼接、重复和查找成员</li><li class=""><b>04</b>查到的是位置还是次数</li><li class="here"><b>05</b>清理表单里的空格</li><li class=""><b>06</b>把变量嵌进一句话</li></ol></div></div>
+<template class="notes"><p>字符串方法返回新结果。把返回值保存下来，后面的步骤才能继续使用清理过的文字。</p><p>用带首尾空格的 py 再跑一次。用方括号标出空格是否还在。</p></template></section><section class="slide " id="s07-33" data-unit="5">
+<header><span>07　/　字符串与格式化　　 05 · 示范</span><span>33 / 47</span></header>
+<h1>清理输入</h1><div class="stage"><p class="lead">把两端空格去掉，中间的空格会消失吗？</p><div class="split "><div><div class="bar"><b>s07_demo.py</b><span>整段运行</span><button data-replay>逐步执行</button></div><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-s">&quot;  py class  &quot;</span></span><span class="line" data-n="2">clean = s.strip()</span><span class="line" data-n="3"><span class="tok-b">print</span>(<span class="tok-s">&quot;[&quot;</span> + clean + <span class="tok-s">&quot;]&quot;</span>)</span><span class="line" data-n="4"><span class="tok-b">print</span>(clean.replace(<span class="tok-s">&quot;py&quot;</span>, <span class="tok-s">&quot;Python&quot;</span>))</span><span class="line" data-n="5"><span class="tok-b">print</span>(clean.upper())</span><span class="line" data-n="6"><span class="tok-b">print</span>(clean.split())</span></code></pre><script class="runs" type="application/json">[{"inputs": [], "frames": [[1, "<module>", "", ""], [2, "<module>", "s = '  py class  '", ""], [3, "<module>", "s = '  py class  '\nclean = 'py class'", ""], [4, "<module>", "s = '  py class  '\nclean = 'py class'", "[py class]\n"], [5, "<module>", "s = '  py class  '\nclean = 'py class'", "[py class]\nPython class\n"], [6, "<module>", "s = '  py class  '\nclean = 'py class'", "[py class]\nPython class\nPY CLASS\n"], [0, "<module>", "s = '  py class  '\nclean = 'py class'", "[py class]\nPython class\nPY CLASS\n['py', 'class']\n"]]}]</script></div><div><div class="io"><small>本次输出</small><pre class="out">[py class]
+Python class
+PY CLASS
+[&#x27;py&#x27;, &#x27;class&#x27;]</pre></div><p class="explain">strip 保留中间空格。replace 换掉指定文字，split 按空白拆开，得到下一课要用的列表。</p></div></div></div>
+<template class="notes"><p>strip 保留中间空格。replace 换掉指定文字，split 按空白拆开，得到下一课要用的列表。</p><h3>s07_demo.py · 完整代码</h3><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-s">&quot;  py class  &quot;</span></span><span class="line" data-n="2">clean = s.strip()</span><span class="line" data-n="3"><span class="tok-b">print</span>(<span class="tok-s">&quot;[&quot;</span> + clean + <span class="tok-s">&quot;]&quot;</span>)</span><span class="line" data-n="4"><span class="tok-b">print</span>(clean.replace(<span class="tok-s">&quot;py&quot;</span>, <span class="tok-s">&quot;Python&quot;</span>))</span><span class="line" data-n="5"><span class="tok-b">print</span>(clean.upper())</span><span class="line" data-n="6"><span class="tok-b">print</span>(clean.split())</span></code></pre></template></section><section class="slide lab" id="s07-18" data-unit="5">
+<header><span>07　/　字符串与格式化　　 05 · S07-18　/　核心</span><span>34 / 47</span></header>
+<h1>替换文字</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_18.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一段文字，把里面的 itheima 全部替换成 ITHEIMA 输出。</p><p>输入：一行文字。</p><p>输出：替换后的文字。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s.<mark>________</mark>(<span class="tok-s">&quot;itheima&quot;</span>, <span class="tok-s">&quot;ITHEIMA&quot;</span>))</span></code></pre></div></div><div><div class="io"><small>输入 · 每项回车</small><pre class="in">hello itheima and itheimaApp</pre><small>目标输出</small><pre class="out">hello ITHEIMA and ITHEIMAApp</pre></div><p class="why">两处 itheima 都换成了大写。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>replace(旧, 新) 把旧内容换成新内容。</div></div><div class="row"><b>02</b><div>拓展：只替换第一次，用 replace 的第三个参数 1。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入一段文字，把里面的 itheima 全部替换成 ITHEIMA 输出。</p><p>输入：一行文字。</p><p>输出：替换后的文字。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s.<mark>________</mark>(<span class="tok-s">&quot;itheima&quot;</span>, <span class="tok-s">&quot;ITHEIMA&quot;</span>))</span></code></pre></template></section><section class="slide lab" id="s07-20" data-unit="5">
+<header><span>07　/　字符串与格式化　　 05 · S07-20　/　核心</span><span>35 / 47</span></header>
+<h1>去掉两端空格</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_20.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一行文字（前后可能带空格），输出去掉两端空格后的内容。</p><p>输入：一行文字。</p><p>输出：去掉两端空格的结果。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s.<mark>________</mark>())</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">   hello world   </pre><small>目标输出</small><pre class="out">hello world</pre></div><p class="why">两端的空格被去掉。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">  abc</pre><small>目标输出</small><pre class="out">abc</pre></div><p class="why">去掉前导空格。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>strip() 去掉两端的空白。</div></div><div class="row"><b>02</b><div>拓展：只去左边用 lstrip()，只去右边用 rstrip()。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入一行文字（前后可能带空格），输出去掉两端空格后的内容。</p><p>输入：一行文字。</p><p>输出：去掉两端空格的结果。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s.<mark>________</mark>())</span></code></pre></template></section><section class="slide lab" id="s07-21" data-unit="5">
+<header><span>07　/　字符串与格式化　　 05 · S07-21　/　核心</span><span>36 / 47</span></header>
+<h1>统一大写</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_21.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一行英文，全部变成大写输出。</p><p>输入：一行英文。</p><p>输出：大写结果。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s.<mark>________</mark>())</span></code></pre></div></div><div><div class="io"><small>输入 · 每项回车</small><pre class="in">hello World</pre><small>目标输出</small><pre class="out">HELLO WORLD</pre></div><p class="why">全部变成 HELLO WORLD。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>upper() 全部大写。</div></div><div class="row"><b>02</b><div>拓展：再输出全部小写。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入一行英文，全部变成大写输出。</p><p>输入：一行英文。</p><p>输出：大写结果。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s.<mark>________</mark>())</span></code></pre></template></section><section class="slide lab" id="s07-19" data-unit="5">
+<header><span>07　/　字符串与格式化　　 05 · S07-19　/　拓展</span><span>37 / 47</span></header>
+<h1>按空格拆开</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_19.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一句英文，按空格把它拆成几段输出。</p><p>输入：一行英文。</p><p>输出：拆开后的结果（会看到中括号和引号）。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s.<mark>________</mark>())</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">hello world</pre><small>目标输出</small><pre class="out">[&#x27;hello&#x27;, &#x27;world&#x27;]</pre></div><p class="why">拆成 hello 和 world 两段。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">this is string example</pre><small>目标输出</small><pre class="out">[&#x27;this&#x27;, &#x27;is&#x27;, &#x27;string&#x27;, &#x27;example&#x27;]</pre></div><p class="why">拆成 4 段。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>split() 不写参数时按空格拆。</div></div><div class="row"><b>02</b><div>拓展：用 split(&quot;i&quot;) 按字母 i 拆。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入一句英文，按空格把它拆成几段输出。</p><p>输入：一行英文。</p><p>输出：拆开后的结果（会看到中括号和引号）。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s.<mark>________</mark>())</span></code></pre></template></section><section class="slide lab" id="s07-22" data-unit="5">
+<header><span>07　/　字符串与格式化　　 05 · S07-22　/　拓展</span><span>38 / 47</span></header>
+<h1>统一小写</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_22.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一行英文，全部变成小写输出。</p><p>输入：一行英文。</p><p>输出：小写结果。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s.<mark>________</mark>())</span></code></pre></div></div><div><div class="io"><small>输入 · 每项回车</small><pre class="in">Hello WORLD</pre><small>目标输出</small><pre class="out">hello world</pre></div><p class="why">全部变成 hello world。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>lower() 全部小写。</div></div><div class="row"><b>02</b><div>拓展：判断两个大小写不同的词是不是同一个。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入一行英文，全部变成小写输出。</p><p>输入：一行英文。</p><p>输出：小写结果。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s.<mark>________</mark>())</span></code></pre></template></section><section class="slide lab" id="s07-23" data-unit="5">
+<header><span>07　/　字符串与格式化　　 05 · S07-23　/　拓展</span><span>39 / 47</span></header>
+<h1>整理一句话</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_23.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一句可能前后带空格、大小写混杂的英文，输出去掉两端空格并全部大写后的结果。</p><p>输入：一行英文。</p><p>输出：整理后的结果。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s.<mark>________</mark>().<mark>________</mark>())</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">   hello world   </pre><small>目标输出</small><pre class="out">HELLO WORLD</pre></div><p class="why">去空格再大写，得 HELLO WORLD。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">  python  </pre><small>目标输出</small><pre class="out">PYTHON</pre></div><p class="why">得 PYTHON。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>可以连着调用：先 strip() 再去 upper()。</div></div><div class="row"><b>02</b><div>拓展：再按空格拆开输出。</div></div><div class="row"><b>03</b><div>按样例逐组核对</div></div><h3>完整题面</h3><p>输入一句可能前后带空格、大小写混杂的英文，输出去掉两端空格并全部大写后的结果。</p><p>输入：一行英文。</p><p>输出：整理后的结果。</p><pre class="py"><code><span class="line" data-n="1">s = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(s.<mark>________</mark>().<mark>________</mark>())</span></code></pre></template></section><section class="slide review" id="s07-40" data-unit="5">
+<header><span>07　/　字符串与格式化　　 05 · 验收</span><span>40 / 47</span></header>
+<h1>清理表单里的空格</h1><div class="stage"><div class="split equal"><div><small>回到开头的问题</small><p class="ask">调用 strip 后，为什么再打印原变量还有空格？</p><p>字符串方法返回新结果。把返回值保存下来，后面的步骤才能继续使用清理过的文字。</p></div><div><small>换一组数据</small><p>用带首尾空格的 py 再跑一次。用方括号标出空格是否还在。</p><small>课堂练习系统</small><p>提交 S07-18、S07-20、S07-21 的源码和运行记录。拓展题另交。</p></div></div></div>
+<template class="notes"><p>未通过时，先记下异常类型和出错行，说明改动后再运行。没有报错时，对照第一处不同的输出检查变量。</p></template></section><section class="slide cover" id="s07-unit-6" data-unit="6">
+<header><span>07　/　字符串与格式化　　 06 · 路线</span><span>41 / 47</span></header>
+<h1>把变量嵌进一句话</h1><div class="stage"><div class="route"><div><small>第 06 站　/　课堂问题</small><p>屏幕上怎么直接出现了花括号里的 name？</p></div><ol><li class=""><b>01</b>取一个字符</li><li class=""><b>02</b>取连续的一段</li><li class=""><b>03</b>拼接、重复和查找成员</li><li class=""><b>04</b>查到的是位置还是次数</li><li class=""><b>05</b>清理表单里的空格</li><li class="here"><b>06</b>把变量嵌进一句话</li></ol></div></div>
+<template class="notes"><p>引号前加 f，花括号里的表达式才会求值。格式说明 .2f 让小数显示两位。</p><p>把 87.5 改成 90，核对是否显示 90.00。</p></template></section><section class="slide " id="s07-42" data-unit="6">
+<header><span>07　/　字符串与格式化　　 06 · 示范</span><span>42 / 47</span></header>
+<h1>格式化字符串</h1><div class="stage"><p class="lead">87.5 的末尾怎么保留一个 0？</p><div class="split "><div><div class="bar"><b>s07_demo.py</b><span>整段运行</span><button data-replay>逐步执行</button></div><pre class="py"><code><span class="line" data-n="1">name = <span class="tok-s">&quot;小林&quot;</span></span><span class="line" data-n="2">avg = <span class="tok-n">87.5</span></span><span class="line" data-n="3"><span class="tok-b">print</span>(f&quot;{name} 平均 {avg:.2f} 分&quot;)</span><span class="line" data-n="4"><span class="tok-b">print</span>(avg)</span></code></pre><script class="runs" type="application/json">[{"inputs": [], "frames": [[1, "<module>", "", ""], [2, "<module>", "name = '小林'", ""], [3, "<module>", "name = '小林'\navg = 87.5", ""], [4, "<module>", "name = '小林'\navg = 87.5", "小林 平均 87.50 分\n"], [0, "<module>", "name = '小林'\navg = 87.5", "小林 平均 87.50 分\n87.5\n"]]}]</script></div><div><div class="io"><small>本次输出</small><pre class="out">小林 平均 87.50 分
+87.5</pre></div><p class="explain">f 让花括号中的变量替换为当前值。.2f 规定显示两位小数，原来的数值没有改变。</p></div></div></div>
+<template class="notes"><p>f 让花括号中的变量替换为当前值。.2f 规定显示两位小数，原来的数值没有改变。</p><h3>s07_demo.py · 完整代码</h3><pre class="py"><code><span class="line" data-n="1">name = <span class="tok-s">&quot;小林&quot;</span></span><span class="line" data-n="2">avg = <span class="tok-n">87.5</span></span><span class="line" data-n="3"><span class="tok-b">print</span>(f&quot;{name} 平均 {avg:.2f} 分&quot;)</span><span class="line" data-n="4"><span class="tok-b">print</span>(avg)</span></code></pre></template></section><section class="slide lab" id="s07-25" data-unit="6">
+<header><span>07　/　字符串与格式化　　 06 · S07-25　/　核心</span><span>43 / 47</span></header>
+<h1>格式化问候</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_25.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入一个名字，用 f-string 输出 &quot;你好，名字&quot;。</p><p>输入：一行文字。</p><p>输出：一句问候。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">name = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">张三</pre><small>目标输出</small><pre class="out">你好，张三</pre></div><p class="why">花括号里放 name。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">李四</pre><small>目标输出</small><pre class="out">你好，李四</pre></div><p class="why">同理。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>f 写在引号前面，花括号里放变量。</div></div><div class="row"><b>02</b><div>拓展：再输出 “名字，欢迎”。</div></div><div class="row"><b>03</b><div>按样例核对</div></div><h3>完整题面</h3><p>输入一个名字，用 f-string 输出 &quot;你好，名字&quot;。</p><p>输入：一行文字。</p><p>输出：一句问候。</p><pre class="py"><code><span class="line" data-n="1">name = <span class="tok-b">input</span>()</span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide lab" id="s07-26" data-unit="6">
+<header><span>07　/　字符串与格式化　　 06 · S07-26　/　核心</span><span>44 / 47</span></header>
+<h1>姓名与分数</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_26.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>输入名字和分数（各一行），用 f-string 输出 &quot;名字：分数 分&quot;。</p><p>输入：两行。</p><p>输出：一行。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">name = <span class="tok-b">input</span>()</span><span class="line" data-n="2">score = <span class="tok-b">input</span>()</span><span class="line" data-n="3"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><small>换组后重新运行</small><div class="tabs"><div class="tablist"><button data-tab="0" aria-pressed="true">1</button><button data-tab="1" aria-pressed="false">2</button></div><div data-pane="0"><div class="io"><small>输入 · 每项回车</small><pre class="in">张三<i>↵</i>90</pre><small>目标输出</small><pre class="out">张三：90 分</pre></div><p class="why">一句话里放两个变量。</p></div><div data-pane="1" hidden><div class="io"><small>输入 · 每项回车</small><pre class="in">李四<i>↵</i>78</pre><small>目标输出</small><pre class="out">李四：78 分</pre></div><p class="why">同理。</p></div></div></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>一句话里可以放多个变量。</div></div><div class="row"><b>02</b><div>拓展：改成 “分数 90 分，姓名 张三”。</div></div><div class="row"><b>03</b><div>按样例核对</div></div><h3>完整题面</h3><p>输入名字和分数（各一行），用 f-string 输出 &quot;名字：分数 分&quot;。</p><p>输入：两行。</p><p>输出：一行。</p><pre class="py"><code><span class="line" data-n="1">name = <span class="tok-b">input</span>()</span><span class="line" data-n="2">score = <span class="tok-b">input</span>()</span><span class="line" data-n="3"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide lab" id="s07-27" data-unit="6">
+<header><span>07　/　字符串与格式化　　 06 · S07-27　/　拓展</span><span>45 / 47</span></header>
+<h1>保留两位小数</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_27.py</b><span>第 1 行起</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>给定 avg = 87.5，用 f-string 输出 &quot;平均：87.50&quot;（保留两位小数）。</p><p>输入：不需要输入。</p><p>输出：一行。</p></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">avg = <span class="tok-n">87.5</span></span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">平均：87.50</pre></div><p class="why">{avg:.2f} 保留两位小数。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>花括号里加 :.2f。</div></div><div class="row"><b>02</b><div>拓展：改成保留一位小数 :.1f。</div></div><div class="row"><b>03</b><div>按样例核对</div></div><h3>完整题面</h3><p>给定 avg = 87.5，用 f-string 输出 &quot;平均：87.50&quot;（保留两位小数）。</p><p>输入：不需要输入。</p><p>输出：一行。</p><pre class="py"><code><span class="line" data-n="1">avg = <span class="tok-n">87.5</span></span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide lab" id="s07-28" data-unit="6">
+<header><span>07　/　字符串与格式化　　 06 · S07-28　/　拓展</span><span>46 / 47</span></header>
+<h1>排错：忘了 f</h1><div class="stage"><div class="split practice"><div><div class="bar"><b>s07_28.py</b><span>修复原代码</span><button class="accent" data-fill-toggle aria-expanded="false">关键行填空</button></div><div class="question" data-task><p>下面的代码想输出 &quot;你好，张三&quot;，却输出了字面量 {name}。先运行看结果，再补上 f。</p><p>输入：不需要输入。</p><p>输出：你好，张三。</p><pre class="py"><code><span class="line" data-n="1">name = <span class="tok-s">&quot;张三&quot;</span></span><span class="line" data-n="2"><span class="tok-b">print</span>(<span class="tok-s">&quot;你好，{name}&quot;</span>)</span></code></pre></div><div data-fill hidden><pre class="py"><code><span class="line" data-n="1">name = <span class="tok-s">&quot;张三&quot;</span></span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></div></div><div><div class="io"><small>目标输出</small><pre class="out">你好，张三</pre></div><p class="why">字符串前少了 f，花括号不会被替换。</p></div></div><div class="delivery">课堂练习系统　交本题 .py 和运行记录，逐组核对输入、输出及文件要求。</div></div>
+<template class="notes"><div class="row"><b>01</b><div>字符串前少了一个 f。</div></div><div class="row"><b>02</b><div>拓展：把 f 去掉再运行，观察区别。</div></div><div class="row"><b>03</b><div>按样例核对</div></div><h3>完整题面</h3><p>下面的代码想输出 &quot;你好，张三&quot;，却输出了字面量 {name}。先运行看结果，再补上 f。</p><p>输入：不需要输入。</p><p>输出：你好，张三。</p><pre class="py"><code><span class="line" data-n="1">name = <span class="tok-s">&quot;张三&quot;</span></span><span class="line" data-n="2"><span class="tok-b">print</span>(<mark>______</mark>)</span></code></pre></template></section><section class="slide review" id="s07-47" data-unit="6">
+<header><span>07　/　字符串与格式化　　 06 · 验收</span><span>47 / 47</span></header>
+<h1>把变量嵌进一句话</h1><div class="stage"><div class="split equal"><div><small>回到开头的问题</small><p class="ask">屏幕上怎么直接出现了花括号里的 name？</p><p>引号前加 f，花括号里的表达式才会求值。格式说明 .2f 让小数显示两位。</p></div><div><small>换一组数据</small><p>把 87.5 改成 90，核对是否显示 90.00。</p><small>课堂练习系统</small><p>提交 S07-25、S07-26 的源码和运行记录。拓展题另交。</p></div></div></div>
+<template class="notes"><p>未通过时，先记下异常类型和出错行，说明改动后再运行。没有报错时，对照第一处不同的输出检查变量。</p></template></section></main>
+<nav><button id="prev">← 上一页</button><span id="counter"></span><button id="next">下一页 →</button>
+<button id="toc">目录</button><button id="notes">详解</button></nav>
+<dialog id="reader"><form method="dialog"><button>关闭</button></form><h2></h2><article></article></dialog>
+<script>const pictures = [];
+'use strict';
+const slides = [...document.querySelectorAll('.slide')];
+const deck = document.querySelector('.deck');
+const counter = document.querySelector('#counter');
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+function show(index) {
+  current = Math.max(0, Math.min(slides.length - 1, index));
+  slides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === current);
+    slide.setAttribute('aria-hidden', String(i !== current));
+  });
+  counter.textContent = `${current + 1} / ${slides.length}`;
+  prev.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  const url = new URL(location.href);
+  url.searchParams.set('slide', String(current + 1));
+  history.replaceState(null, '', url);
+}
+function resize() {
+  const scale = Math.min(innerWidth / 1280, Math.max(1, innerHeight - 56) / 720);
+  deck.style.transform = `scale(${scale})`;
+}
+prev.addEventListener('click', () => show(current - 1));
+next.addEventListener('click', () => show(current + 1));
+document.addEventListener('keydown', event => {
+  if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (event.target.closest('button') && [' ', 'Enter'].includes(event.key)) return;
+  if (['ArrowRight', 'PageDown', ' ', 'ArrowLeft', 'PageUp', 'Home', 'End'].includes(event.key)) {
+    event.preventDefault();
+    if (['ArrowRight', 'PageDown', ' '].includes(event.key)) show(current + 1);
+    if (['ArrowLeft', 'PageUp'].includes(event.key)) show(current - 1);
+    if (event.key === 'Home') show(0);
+    if (event.key === 'End') show(slides.length - 1);
+  }
+});
+window.addEventListener('resize', resize);
+const requested = Number(new URL(location.href).searchParams.get('slide'));
+show(Number.isInteger(requested) && requested > 0 ? requested - 1 : 0);
+resize();
+// 步进仅展示源稿中声明的执行快照；切页后保留本页演示进度。
+document.querySelectorAll('.stepper').forEach(stepper => {
+  const frames = [...stepper.querySelectorAll('.step-frame')];
+  const previous = stepper.querySelector('[data-step-prev]');
+  const following = stepper.querySelector('[data-step-next]');
+  function step(delta) {
+    const index = Math.max(0, Math.min(frames.length - 1, Number(stepper.dataset.stepIndex) + delta));
+    stepper.dataset.stepIndex = String(index);
+    frames.forEach((frame, i) => { frame.hidden = i !== index; });
+    stepper.querySelector('.step-count').textContent = `${index + 1} / ${frames.length}`;
+    previous.disabled = index === 0;
+    following.disabled = index === frames.length - 1;
+  }
+  previous.addEventListener('click', () => step(-1));
+  following.addEventListener('click', () => step(1));
+  step(0);
+});
+document.querySelectorAll('.programming').forEach(panel => {
+  function highlight(line) {
+    panel.querySelectorAll('[data-code-line]').forEach(row => row.classList.toggle('linked', row.dataset.codeLine === line));
+    panel.querySelectorAll('[data-output-line]').forEach(row => row.classList.toggle('linked', row.dataset.outputLine === line));
+  }
+  panel.addEventListener('pointerover', event => {
+    const row = event.target.closest('[data-code-line], [data-output-line]');
+    if (row) highlight(row.dataset.codeLine || row.dataset.outputLine);
+  });
+  panel.addEventListener('pointerleave', () => highlight(''));
+  panel.addEventListener('focusin', event => {
+    const row = event.target.closest('[data-code-line]');
+    if (row) highlight(row.dataset.codeLine);
+  });
+  panel.addEventListener('focusout', () => highlight(''));
+});
+// 操作图按步骤切换；显示的是标明来源的官方截图，不模拟软件操作。
+document.querySelectorAll('.operation-gallery').forEach(gallery => {
+  const buttons=[...gallery.querySelectorAll('[data-shot-select]')];
+  const frames=[...gallery.querySelectorAll('[data-shot-frame]')];
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    const index=button.dataset.shotSelect;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    frames.forEach(frame=>{frame.hidden=frame.dataset.shotFrame!==index;});
+  }));
+});
+
+const reader=document.querySelector('#reader');
+const article=reader.querySelector('article');
+function display(title,content,zoom=false){
+  reader.classList.toggle('zoom',zoom);
+  reader.querySelector('h2').textContent=title;
+  article.replaceChildren(content);
+  hydrate(article);
+  if(!reader.open) reader.showModal();
+  reader.scrollTop=0;
+}
+function hydrate(root){
+  for(const image of root.querySelectorAll('[data-picture]')){
+    image.src=pictures[image.dataset.picture];
+  }
+}
+hydrate(deck);
+reader.onkeydown=event=>event.stopPropagation();
+document.querySelector('#toc').onclick=()=>{
+  const items=document.createDocumentFragment();
+  slides.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.className='jump';
+    const num=document.createElement('b');
+    num.textContent=String(i+1).padStart(2,'0');
+    b.append(num,s.querySelector('h1').textContent);
+    if(i===current)b.setAttribute('aria-current','page');
+    b.onclick=()=>{reader.close();show(i)};
+    items.append(b);
+  });
+  display('本讲目录',items);
+  article.querySelector('[aria-current]').scrollIntoView({block:'center'});
+};
+document.querySelector('#notes').onclick=()=>{
+  const s=slides[current];
+  display(s.querySelector('h1').textContent,s.querySelector('.notes').content.cloneNode(true));
+};
+document.addEventListener('click',event=>{
+  const target=event.target, b=target.closest('button');
+  if(target.matches('img')){
+    if(reader.classList.contains('zoom'))reader.close();
+    else display('原图',target.cloneNode(),true);
+  }
+  if(target.closest('.line'))target.closest('.line').classList.toggle('pinned');
+  if(!b)return;
+  if(b.hasAttribute('data-open'))display(b.textContent,b.nextElementSibling.content.cloneNode(true));
+  if(b.hasAttribute('data-tab')){
+    const group=b.closest('.tabs');
+    for(const pane of group.querySelectorAll(':scope > [data-pane]'))pane.hidden=pane.dataset.pane!==b.dataset.tab;
+    for(const btn of b.parentNode.children)btn.setAttribute('aria-pressed',String(btn===b));
+  }
+  if(b.hasAttribute('data-fill-toggle')&&b.closest('.stage')){
+    const s=b.closest('.slide'),fill=s.querySelector('[data-fill]');
+    fill.hidden=!fill.hidden;
+    s.querySelector('[data-task]').hidden=!fill.hidden;
+    b.textContent=fill.hidden?'关键行填空':'返回题目';
+    b.setAttribute('aria-expanded',String(!fill.hidden));
+  }
+});
+
+// Snapshots are captured by Python at build time. No browser-side Python runtime.
+function replay(button){
+  const slide=button.closest('.slide');
+  const data=JSON.parse(slide.querySelector('.runs').textContent);
+  const selected=slide.querySelector('.split>div+div [data-tab][aria-pressed=true]');
+  const {frames,inputs}=data[Number(selected?.dataset.tab||0)];
+  const surface=document.createElement('div');
+  surface.className='player';
+  surface.innerHTML='<div class="controls"><button data-back>← 上一步</button><button class="accent" data-step>下一步 →</button><button data-start>重新开始</button><input type="range" min="0" value="0" aria-label="执行进度"><span></span></div>'+
+    '<div class="playbody"><pre class="py"></pre><div class="watch"><small></small><pre></pre><small>已经输出</small><pre></pre></div></div>';
+  const code=surface.querySelector('.py');
+  for(const line of slide.querySelectorAll('.split>div:first-child .line')){
+    const row=line.cloneNode(true);
+    row.classList.remove('pinned');
+    code.append(row);
+  }
+  const lines=[...code.children];
+  const [locals,output]=surface.querySelectorAll('.watch pre');
+  const [back,step,reset]=surface.querySelectorAll('button');
+  const slider=surface.querySelector('input');
+  slider.max=frames.length-1;
+  slider.oninput=()=>move(Number(slider.value));
+  let pos=0;
+  function move(index){
+    pos=Math.max(0,Math.min(index,frames.length-1));
+    slider.value=pos;
+    const [number,scope,vars,stdout]=frames[pos];
+    for(const row of lines)row.classList.toggle('current',Number(row.dataset.n)===number);
+    const nextLine=lines[number-1];
+    if(nextLine)code.scrollTop=nextLine.offsetTop-code.clientHeight/2;
+    surface.querySelector('.controls span').textContent=(pos+1)+' / '+frames.length+(number?'　将执行第 '+number+' 行':'　执行完毕');
+    surface.querySelector('.watch small').textContent=scope==='<module>'?'当前变量':'当前变量 · '+scope;
+    locals.textContent=vars||'（暂无）';
+    output.textContent=stdout||'（还没有输出）';
+    output.scrollTop=output.scrollHeight;
+    back.disabled=pos===0;
+    step.disabled=pos===frames.length-1;
+  }
+  back.onclick=()=>move(pos-1);
+  step.onclick=()=>move(pos+1);
+  reset.onclick=()=>move(0);
+  display('运行回放'+(inputs.length?'　输入 '+inputs.join(' ↵ '):''),surface,true);
+  reader.onkeydown=event=>{
+    event.stopPropagation();
+    if(event.target===slider)return;
+    if(event.key==='ArrowRight')move(pos+1);
+    if(event.key==='ArrowLeft')move(pos-1);
+  };
+  reader.addEventListener('close',()=>{reader.onkeydown=event=>event.stopPropagation()},{once:true});
+  move(0);
+}
+for(const button of document.querySelectorAll('[data-replay]'))button.onclick=()=>replay(button);
+
+</script></body></html>

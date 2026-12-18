@@ -1,0 +1,1859 @@
+/* The practice surface and the game stay independent. Only the contents
+   of the character column change when a player opens a collection or fights. */
+#journey {
+  --glint: #ffdf93;
+  --ice: #a5edff;
+  --night: #0b1630;
+  --inset: clamp(6px, 1.1dvh, 12px);
+  align-self: center;
+  width: auto;
+  height: min(calc(100dvh - var(--top) - 2.6dvh), 866px);
+  padding: 0;
+  isolation: isolate;
+  gap: var(--inset);
+  font-variant-numeric: tabular-nums;
+}
+#journey .notice {
+  position: absolute;
+  inset: 4px auto auto 50%;
+  max-width: 100%;
+  width: max-content;
+  z-index: 10;
+  padding: 6px 9px;
+  font-size: 13px;
+  line-height: 1.45;
+  pointer-events: none;
+  background: #102442;
+  box-shadow: 0 6px 16px #0006;
+}
+#strip {
+  gap: 4px;
+  width: 100%;
+  justify-content: flex-start;
+}
+#strip .rank {
+  width: min(90%, 298px);
+  padding: 4px 4px 0;
+}
+#strip .identity b {
+  font-size: clamp(20px, 3dvh, 30px);
+}
+#strip .identity em {
+  font-size: 13px;
+}
+#strip .meditation {
+  margin-top: 2px;
+}
+#strip .gauge {
+  height: 5px;
+}
+#strip .altar {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  container-type: size;
+}
+#strip .portrait,
+#strip .portrait:hover {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+}
+#strip .portrait {
+  overflow: clip;
+}
+#strip .portrait .avatar {
+  width: min(100cqh, 75cqw);
+}
+#strip .portrait .field {
+  width: min(118cqh, 90cqw);
+}
+#strip .portrait:after {
+  width: min(113cqh, 76cqw);
+  height: min(9cqw, 11cqh);
+  bottom: max(1%, calc(50% - 36cqw));
+}
+#strip .gain {
+  left: 22%;
+}
+#strip .combo {
+  right: 19%;
+  top: 8%;
+  font-size: 12px;
+}
+#strip .combo b {
+  font-size: 19px;
+}
+#strip .badges {
+  --tile: min(28cqh, 15.2cqw, 75px);
+  position: absolute;
+  inset: 0 1%;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template: repeat(3, var(--tile)) / repeat(2, var(--tile));
+  justify-content: space-between;
+  gap: min(5cqh, 3cqw, 14px) 0;
+  align-content: center;
+  pointer-events: none;
+}
+#strip .badges button {
+  position: relative;
+  pointer-events: auto;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--quality, #ccdeff);
+  font: 600 clamp(11px, 3.3cqw, 14px) / 1.15 var(--brush);
+  border-radius: 8px;
+  transition:
+    border-color 0.2s,
+    filter 0.18s;
+  overflow: hidden;
+}
+#strip .badges .empty,
+#strip .kitLink {
+  background: linear-gradient(145deg, #253c69f5, #101d3af5 72%);
+  border: 1px solid #7895c4;
+  box-shadow:
+    inset 0 0 0 3px #0b18344a,
+    0 4px 10px #0914369e;
+}
+#strip .kitLink {
+  --quality: #ffdf9f;
+  border-color: #c19e64;
+  background: linear-gradient(145deg, #493b41, #1b1f39);
+}
+#strip .badges svg {
+  width: 50%;
+  height: 51%;
+  margin-bottom: 3%;
+  filter: drop-shadow(0 2px 2px #050a1d);
+}
+#strip .badges .treasure {
+  width: 72%;
+  height: 72%;
+  max-width: none;
+}
+#strip .badges button:hover,
+#strip .badges button:focus-visible {
+  border-color: white;
+  filter: brightness(1.24);
+}
+#strip .badges .empty:before {
+  content: "";
+  position: absolute;
+  right: 8%;
+  top: 8%;
+  height: 11%;
+  aspect-ratio: 1;
+  background:
+    linear-gradient(var(--ice), var(--ice)) center/100% 1px no-repeat,
+    linear-gradient(var(--ice), var(--ice)) center/1px 100% no-repeat;
+}
+#journey .challenge,
+#journey .mission {
+  display: inline-flex;
+  margin: 0;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  height: clamp(37px, 5.4dvh, 48px);
+  padding: 0 15px;
+  white-space: nowrap;
+}
+#journey .mission {
+  background: var(--night);
+}
+#journey .challenge:not(.ready) {
+  border-color: #88aedb;
+  color: #deedff;
+  background: linear-gradient(100deg, #192850, #102349f5 70%, #293c5f);
+}
+#journey .challenge.ready {
+  background: linear-gradient(#ffe5a1, #edb959);
+  color: #342025;
+}
+#journey .challenge:hover {
+  filter: brightness(1.15);
+}
+#journey .challenge .beast {
+  width: 31px;
+}
+#journey .challenge small {
+  font-size: 12px;
+}
+#dockbar {
+  flex: none;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  border-top: 1px solid #8fb5f05c;
+  background: linear-gradient(90deg, #0e1b3600, #0d1939cb 50%, #08122b42);
+}
+#dockbar button {
+  flex: 1;
+  padding: 0 2px;
+  color: #d1e0ff;
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 600;
+  height: clamp(34px, 5.3dvh, 48px);
+  border-radius: 0;
+  text-shadow: 0 2px 3px #03091a;
+}
+#dockbar #handle {
+  color: var(--glint);
+  background: #30293d;
+}
+#dockbar [aria-pressed="true"] {
+  color: var(--ice);
+  box-shadow: inset 0 -2px var(--ice);
+  background: #1b345c;
+}
+#vault {
+  flex: none;
+  text-align: center;
+  background: linear-gradient(180deg, #07163385, #0a1531e6 48%, #07102c88);
+  border-radius: 12px;
+  padding-bottom: 2px;
+}
+.wallet {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 3px;
+  flex-wrap: wrap;
+  min-height: 32px;
+  padding-inline: 3px;
+  color: #c9e3ff;
+  background: #091531aa;
+  border-block: 1px solid #a5bbef33;
+}
+#vault .cash {
+  color: var(--glint);
+  gap: 3px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+#vault .cash b {
+  color: #fff3cf;
+  font-size: 16px;
+}
+.wallet button {
+  padding: 4px 3px;
+  font-size: 13px;
+  min-height: 30px;
+}
+#vault .pond.charged {
+  color: #95ffda;
+  font-weight: 700;
+}
+#vault .oddsLink {
+  color: var(--ice);
+}
+#vault .draws {
+  --diameter: clamp(118px, 18dvh, 155px);
+  position: relative;
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr min(var(--diameter), 37%) 1fr;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  justify-items: stretch;
+  gap: 0 7px;
+  padding: 4px 4px 7px;
+}
+#vault .draws button {
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  background: none;
+  border: none;
+  overflow: visible;
+}
+#vault .draws .unseal {
+  grid-area: 1/2/3/3;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
+}
+#vault .tenfold {
+  grid-area: 2/1;
+  --glow: #69deff;
+  --base: linear-gradient(145deg, #196099, #142e5e 53%, #0f5b84);
+  --label: #c5f8ff;
+}
+#vault .hundredfold {
+  grid-area: 2/3;
+  --glow: #ffd983;
+  --base: linear-gradient(#ffedb9, #ffc357 53%, #ed9c32);
+  --label: #452005;
+}
+#vault .xp {
+  grid-area: 1/1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  gap: 1px 6px;
+  font-size: 13px;
+  color: #ffe39d;
+  font-weight: 600;
+}
+#vault .xp b {
+  margin: 0;
+  font: 700 15px var(--brush);
+  color: #fff0c5;
+}
+#vault .forecastLabel {
+  color: #ccddff;
+  width: 100%;
+  font-size: 12px;
+}
+#vault .fullPower {
+  grid-area: 1/3;
+  justify-self: center;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  color: #dce8ff;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 36px;
+}
+#vault .fullPower i {
+  display: block;
+  border: 1px solid #a2b9df;
+  background: #162a4e;
+  padding: 3px;
+  width: 34px;
+  border-radius: 20px;
+}
+#vault .fullPower i:before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #b4caf1;
+  transition: translate 0.18s ease;
+}
+#vault .fullPower[aria-checked="true"] {
+  color: #ffe29b;
+}
+#vault .fullPower[aria-checked="true"] i {
+  background: #f7b84b;
+  border-color: #ffe698;
+  box-shadow: 0 0 9px #e87b3688;
+}
+#vault .fullPower[aria-checked="true"] i:before {
+  background: #402511;
+  translate: 14px 0;
+}
+#vault .levelRise {
+  position: absolute;
+  top: 2px;
+  left: calc(50% + min(var(--diameter) * 0.36, 13%));
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 3;
+  font: 900 16px/1 var(--brush);
+  color: #ffed97;
+  text-shadow:
+    0 1px 3px #0e0c18,
+    0 0 5px #8c4a12;
+}
+.levelRise svg {
+  width: 32px;
+  filter: drop-shadow(0 1px 4px #ff8b1f);
+}
+#vault:has(.levelRise) .fullPower {
+  align-self: end;
+  margin-bottom: 6px;
+}
+.priceTag {
+  width: 100%;
+  border: 1px solid var(--glow);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--label);
+  background: var(--base);
+  box-shadow:
+    inset 0 1px 0 #ffffff50,
+    inset 0 -3px 0 #2a14292e,
+    0 3px 7px #050920ac;
+  padding: 5px 1px;
+  min-height: clamp(54px, 7.6dvh, 68px);
+  transition:
+    filter 0.2s ease-out,
+    transform 0.18s ease-out,
+    box-shadow 0.18s ease-out;
+}
+.priceTag b {
+  font: 850 clamp(17px, 1.6vw, 23px) / 1.16 var(--brush);
+  letter-spacing: 0.04em;
+}
+.priceTag small {
+  font-size: clamp(11px, 0.96vw, 14px);
+  line-height: 1.25;
+  font-weight: 600;
+  color: inherit;
+  text-align: center;
+  text-wrap: balance;
+}
+.priceTag:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    #fff5 48%,
+    transparent 71%
+  );
+  transform: translateX(-130%);
+}
+#vault .draws .claim .priceTag {
+  box-shadow:
+    inset 0 0 0 2px #fff4,
+    0 0 11px -2px var(--glow),
+    0 5px 8px #0005;
+}
+#vault .draws button:is(:hover, :focus-visible) .priceTag {
+  filter: brightness(1.17);
+  transform: translateY(-2px);
+  box-shadow: 0 0 14px -1px var(--glow);
+}
+#vault .draws button:active .priceTag {
+  transform: scale(0.96);
+}
+.strongbox {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.strongbox > :is(.radiance, .chestSpark) {
+  pointer-events: none;
+}
+.vaultRing {
+  position: absolute;
+  width: 100%;
+  inset: 0;
+  background: radial-gradient(
+    closest-side,
+    #432e27a8 14%,
+    #08172dc9 89%,
+    transparent 92%
+  );
+  filter: drop-shadow(0 0 4px #7cbaff66);
+}
+.powerArc {
+  transition: stroke-dasharray 0.42s ease-out;
+}
+#vault .strongbox .treasure {
+  position: absolute;
+  top: 5%;
+  width: 79%;
+  height: auto;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 5px 4px #080f1e);
+}
+.strongbox .available {
+  position: absolute;
+  bottom: 9%;
+  border-radius: 8px;
+  min-width: 64%;
+  padding: 1px 4px;
+  background: #0a1938f7;
+  color: #f6f9ff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.strongbox .available b {
+  font-weight: 850;
+  color: #ffda87;
+  font-size: 17px;
+}
+.unseal .bill {
+  color: #e2edff;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.unseal:is(:hover, :focus-visible) .strongbox {
+  filter: brightness(1.17);
+}
+.unseal:active .strongbox {
+  transform: scale(0.96);
+}
+.strongbox .openLid,
+.strongbox[data-opening] .closedLid {
+  visibility: hidden;
+}
+.strongbox[data-opening] .openLid {
+  visibility: visible;
+}
+.radiance {
+  position: absolute;
+  width: 146%;
+  height: 126%;
+  bottom: -13%;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse closest-side,
+    #ffe391df,
+    #feaf3150 54%,
+    transparent 99%
+  );
+  mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+}
+.radiance:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(
+    from -4deg at 50% 58%,
+    #ffdb8450 0deg,
+    transparent 7deg 22deg
+  );
+  mask-image: radial-gradient(ellipse closest-side, #000 36%, transparent);
+}
+.chestSpark {
+  position: absolute;
+  width: 8%;
+  aspect-ratio: 1;
+  clip-path: polygon(
+    48% 0,
+    65% 38%,
+    100% 48%,
+    66% 60%,
+    48% 100%,
+    35% 61%,
+    0 48%,
+    37% 38%
+  );
+  background: #fff1b5;
+  left: calc(-11% + 20% * var(--i));
+  bottom: 32%;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #journey:not(.quiet) .strongbox:not([data-opening]) .closedLid {
+    animation: levitate 3.4s ease-in-out infinite;
+  }
+  #journey:not(.quiet) .radiance {
+    animation: glimmer 3.4s ease-in-out infinite;
+  }
+  #journey:not(.quiet) .chestSpark {
+    animation: goldDust 2.8s calc(-1.68s * var(--i)) ease-out infinite;
+  }
+  #journey:not(.quiet) .strongbox[data-opening] .chestSpark {
+    animation: goldBurst 0.62s ease-out both;
+  }
+  #journey:not(.quiet) .strongbox[data-opening] .radiance {
+    filter: brightness(1.9);
+    transform: scale(1.12);
+  }
+  #journey:not(.quiet) .levelRise svg {
+    animation: riseTier 0.72s ease-in-out 5 alternate;
+  }
+  @keyframes riseTier {
+    from {
+      transform: translateY(3px);
+    }
+    to {
+      transform: translateY(-3px);
+      filter: drop-shadow(0 0 7px #ffb540) brightness(1.23);
+    }
+  }
+  #journey:not(.quiet) .priceTag:before {
+    animation: shine 4.8s infinite;
+  }
+  #journey:not(.quiet) .tenfold .priceTag:before {
+    animation-delay: 1s;
+  }
+  #journey:not(.quiet) .hundredfold .priceTag:before {
+    animation-delay: 1.5s;
+  }
+}
+@keyframes levitate {
+  50% {
+    transform: translateY(-5%);
+    filter: drop-shadow(0 6px 8px #69440a) brightness(1.13);
+  }
+}
+@keyframes glimmer {
+  50% {
+    transform: scale(1.1);
+    filter: brightness(1.36);
+  }
+}
+@keyframes goldDust {
+  0% {
+    transform: translateY(0) scale(0.55);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-510%) scale(0.22);
+  }
+}
+@keyframes goldBurst {
+  0% {
+    opacity: 1;
+    transform: translate(calc(50% - var(--i) * 5%), 0) scale(1.8);
+  }
+  100% {
+    transform: translate(calc((var(--i) - 3) * 160%), -630%) scale(0.5);
+  }
+}
+@keyframes shine {
+  0% {
+    transform: translateX(-120%);
+  }
+  19%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Inline detail pages share a single scroll area. */
+#journey:not([data-panel="0"]) {
+  background: linear-gradient(180deg, #0c1835af, #0a1531ed 45%, #0c1935fa);
+  border-radius: 12px;
+  gap: 4px;
+}
+#journey:not([data-panel="0"]) #dockbar {
+  order: -1;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+#journey:not([data-panel="0"]) #strip {
+  flex: none;
+  height: clamp(138px, 26dvh, 242px);
+}
+#journey:not([data-panel="0"]) .rank {
+  display: none;
+}
+#journey:not([data-panel="0"]) .combo {
+  display: none;
+}
+#journey:not([data-panel="0"]) #strip .badges {
+  inset-inline: 5%;
+}
+#journey:not([data-panel="0"]) #strip .badges button {
+  font-size: 11px;
+}
+#journey:not([data-panel="0"]) #vault .draws {
+  --diameter: clamp(105px, 15dvh, 135px);
+}
+#garden {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+}
+#inside {
+  flex: 1;
+  width: 100%;
+  padding: 4px 9px 14px;
+  overflow: auto;
+  scrollbar-gutter: stable both-edges;
+  overscroll-behavior: contain;
+}
+#inside :is(p, small) {
+  font-size: 13px;
+  line-height: 1.5;
+}
+#inside :is(h2, h3) {
+  font-size: 18px;
+}
+#inside small {
+  color: var(--sub);
+}
+#inside .tokens,
+#inside .receipt,
+.harvest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-block: 6px;
+  font-size: 13px;
+}
+#inside .golden {
+  padding: 5px 8px;
+  font-size: 13px;
+  width: 100%;
+}
+#inside .tokens label {
+  cursor: pointer;
+}
+#inside .odds {
+  display: block;
+  text-align: left;
+  margin-block: 4px;
+}
+#inside .batchNote {
+  display: block;
+  color: #ffe0ae;
+  margin: 6px 0;
+}
+.receipt strong {
+  font-size: 15px;
+  color: var(--glint);
+}
+#inside #loot {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+#inside #loot.multi {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#inside #loot .prize {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  padding: 6px 1px;
+  gap: 3px;
+  font-size: 13px;
+  min-width: 0;
+  line-height: 1.25;
+  color: var(--quality);
+}
+#inside #loot .prize:hover {
+  border-color: #fff;
+  filter: brightness(1.28);
+}
+#inside #loot .treasure {
+  width: min(80%, 81px);
+}
+#inside #loot.multi .treasure {
+  width: min(76%, 62px);
+}
+#inside #loot .prizeName {
+  font-weight: 700;
+  text-wrap: balance;
+}
+#inside #loot .origin {
+  font-size: 11px;
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  z-index: 1;
+  border-radius: 3px;
+  background: #07132ad9;
+  padding: 2px 4px;
+}
+#inside #loot .grade {
+  font-size: 11px;
+  color: var(--sub);
+}
+#inside #loot .wear {
+  font-size: 12px;
+  margin-top: auto;
+  background: #ffffff14;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+#inside .machineHead {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#inside .machineHead small {
+  width: 100%;
+  text-align: left;
+}
+#inside .machineHead b,
+#inside .machineHead em {
+  font-size: 16px;
+}
+#inside .distribution {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+#inside .distribution span {
+  font-size: 12px;
+  padding: 2px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 0;
+  background: #132342;
+}
+#inside .distribution b {
+  font-size: 13px;
+}
+#inside .distribution .locked {
+  opacity: 0.67;
+}
+#inside .probability {
+  font-size: 13px;
+}
+#inside .probability table {
+  font-size: clamp(10px, 0.93vw, 13px);
+}
+#inside .probability :is(td, th) {
+  padding: 4px 1px;
+}
+#inside .loadoutMenu {
+  display: grid;
+  gap: 3px;
+  grid-template-columns: repeat(6, 1fr);
+  margin: 5px 0;
+}
+#inside .loadoutMenu button {
+  padding: 7px 0;
+  font-size: 13px;
+}
+#inside .loadoutMenu small {
+  display: none;
+}
+#inside #panel3 .detail {
+  display: block;
+  position: static;
+  margin: 0;
+  padding: 0 0 6px;
+  background: none;
+}
+#inside .pieceInfo {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 6px;
+  align-items: center;
+}
+#inside .pieceInfo .framed {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 1px;
+}
+#inside .pieceInfo .framed .treasure {
+  width: 100%;
+  height: auto;
+}
+#inside .pieceInfo .grow {
+  min-width: 0;
+}
+#inside .pieceInfo .grow strong {
+  font-size: 14px;
+}
+#inside .pieceInfo .grow small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+}
+#inside .pieceInfo .grow small.compare {
+  color: var(--ice);
+}
+#inside .pieceInfo button,
+#inside .setTitle button {
+  padding: 5px 7px;
+  font-size: 13px;
+}
+#inside .setTitle {
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+#inside .setTitle strong {
+  font-size: 14px;
+  flex: 1;
+  white-space: normal;
+}
+#inside .perks {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 11px;
+  text-wrap: balance;
+}
+#inside .perks span {
+  flex: 1;
+  text-align: center;
+}
+#inside #panel3 .catalog {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin: 8px 0;
+}
+#inside .catalog .item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1px;
+  font-size: 12px;
+  line-height: 1.27;
+  padding: 3px 1px 6px;
+  min-width: 0;
+}
+#inside .catalog .treasure {
+  width: 88%;
+  height: auto;
+}
+#inside .catalog small {
+  font-size: 10px;
+  color: var(--quality);
+}
+#inside .catalog .item .stars {
+  font-size: 10px;
+}
+#inside .catalog .item.unseen::after {
+  display: none;
+}
+#inside .catalog .item.unseen .treasure {
+  opacity: 0.53;
+}
+#inside .illustration {
+  text-align: center;
+  display: block;
+}
+#inside .illustration strong {
+  font-size: 18px;
+}
+#inside .illustration em {
+  font-size: 14px;
+}
+#inside .annotation {
+  max-width: none;
+  width: 100%;
+  margin: 5px 0;
+}
+#inside .annotation b {
+  font-size: 14px;
+}
+#inside .annotation p {
+  margin: 3px 0;
+}
+#inside #panel4 .looks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+#inside #panel4 .looks button {
+  padding: 3px 0;
+  gap: 1px;
+}
+#inside #panel4 .bust {
+  width: 49px;
+  height: 38px;
+}
+#inside #panel4 .bust .avatar {
+  width: 49px;
+}
+#inside #panel4 .looks b {
+  font-size: 13px;
+}
+#inside #panel4 .looks small {
+  font-size: 11px;
+}
+#inside .codexHead,
+#inside .flowHeading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-block: 7px;
+}
+#inside .phases {
+  gap: 4px;
+}
+#inside .phases button {
+  font-size: 13px;
+  padding: 4px 9px;
+}
+#inside .palette {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+}
+#inside .share {
+  font-size: 12px;
+}
+#inside .share b {
+  font-size: 13px;
+}
+#inside .loadout {
+  gap: 3px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+#inside .loadout button {
+  grid-column: 1/-1;
+  order: 1;
+}
+#inside .loadout span {
+  max-width: 100%;
+  width: auto;
+  font-size: 12px;
+  white-space: normal;
+}
+#inside .loadout .treasure {
+  width: 38px;
+}
+#inside .harvest .pool {
+  min-width: auto;
+  padding: 4px 9px;
+  font-size: 13px;
+}
+#inside .harvest .charge {
+  width: 100%;
+}
+#inside .statRow {
+  font-size: 13px;
+  grid-template-columns: 1.35fr repeat(3, 1fr);
+  gap: 3px;
+}
+#inside .statRow b {
+  font-size: 12px;
+}
+#inside .enemyLine {
+  gap: 6px;
+  font-size: 13px;
+}
+#inside .enemyLine .specimen {
+  width: 60px;
+  flex: none;
+}
+#inside .openCodex {
+  font-size: 13px;
+  padding: 5px 7px;
+}
+#inside #panel1 .line {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  font-size: 13px;
+}
+#inside #panel1 .line .treasure {
+  width: 36px;
+}
+#inside #panel1 .line button {
+  font-size: 13px;
+  padding: 5px 7px;
+}
+#journey #inside .beastPortrait {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  height: auto;
+  justify-content: center;
+}
+#inside .beastPortrait {
+  background: radial-gradient(
+    ellipse 45% 76% at 20% 50%,
+    color-mix(in srgb, var(--aura) 16%, transparent),
+    transparent
+  );
+}
+#inside .fullBeast {
+  width: 38%;
+}
+#inside .foeBio {
+  width: auto;
+  flex: 1;
+}
+#inside .foeBio h2,
+#inside .foeBio p {
+  margin: 4px 0;
+}
+#inside .foeBio b {
+  font-size: 13px;
+}
+#inside .foeBio small {
+  font-size: 12px;
+}
+#inside .codexHeading {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#inside .codexHeading h3 {
+  font-size: 15px;
+  margin: 4px 0;
+}
+#inside .foeProgress,
+#inside .foeProgress span,
+#inside .foeProgress b {
+  font-size: 12px;
+  gap: 8px;
+}
+#inside .familyList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+}
+#inside .familyList button,
+#inside .tierStrip button {
+  font-size: 13px;
+  padding: 6px 1px;
+}
+#inside .foeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+#inside .foeCard {
+  padding: 4px 1px;
+}
+#inside .foeCard .beast {
+  width: 65px;
+}
+#inside .foeCard strong {
+  font-size: 13px;
+}
+#inside .foeCard small {
+  font-size: 11px;
+}
+#inside .tierStrip {
+  gap: 3px;
+}
+#inside .profileStats span,
+#inside .profileStats b {
+  font-size: 13px;
+}
+#inside .codexHelp small {
+  font-size: 12px;
+}
+#inside .backToFoe {
+  font-size: 12px;
+  padding: 5px;
+}
+
+/* Opponents share one field. The portrait stays still throughout the duel. */
+#journey.fighting > :not(#clash):not(.notice) {
+  display: none !important;
+}
+#clash {
+  position: relative;
+  isolation: isolate;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: var(--ink);
+  text-align: center;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 12px;
+  padding: 14px 9px;
+  background: linear-gradient(
+    #0b1633e8,
+    #0d183fa8 28%,
+    #12224980 65%,
+    #09122def 86%
+  );
+}
+#clash .matchup {
+  margin: 0;
+  gap: 10px;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+#clash .side {
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+}
+#clash .side > span {
+  min-height: 2.8em;
+  display: block;
+  text-wrap: balance;
+}
+#clash .side .foeCode {
+  display: block;
+  font-size: 12px;
+  line-height: 1.65;
+}
+#clash .foeCode:after {
+  content: none;
+}
+#clash .side strong {
+  font-size: clamp(14px, 1.22vw, 18px);
+  color: #f5f8ff;
+}
+#clash .side div {
+  height: 6px;
+  margin-block: 4px;
+}
+#clash .side small {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+  line-height: 1.5;
+  font-size: 12px;
+  color: #d1e0f6;
+  flex-wrap: wrap;
+}
+#clash .side small span {
+  white-space: nowrap;
+}
+#clash .arena {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  margin: 0 -9px;
+  container-type: size;
+  background:
+    radial-gradient(ellipse at 26% 72%, #225aa3a1, transparent 60%),
+    radial-gradient(ellipse at 76% 32%, #49315982, transparent 69%);
+}
+#clash .duelHero {
+  position: absolute;
+  left: 1%;
+  bottom: 2%;
+  width: min(58cqw, 59cqh);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.duelHero .avatar {
+  width: 100%;
+}
+.duelHero .field {
+  width: 120%;
+  left: -10%;
+  opacity: 0.9;
+}
+.duelHero:before {
+  content: "";
+  position: absolute;
+  inset: 86% 0 0;
+  color: var(--divine);
+  background: radial-gradient(
+    ellipse closest-side,
+    #12316677 28%,
+    currentColor 72%,
+    transparent 75% 85%,
+    currentColor 88%,
+    transparent 90%
+  );
+  filter: drop-shadow(0 2px 6px currentColor);
+  z-index: -1;
+}
+#clash .domain {
+  top: 1%;
+  right: 1%;
+  width: min(57cqw, 54cqh);
+  translate: none;
+}
+#clash .edict,
+#clash .ascension {
+  width: min(24cqw, 27cqh);
+  left: 53%;
+  top: 51%;
+  translate: -50% -50%;
+  z-index: 1;
+}
+#clash .ascension {
+  width: min(44cqw, 48cqh);
+  left: 71%;
+  top: 29%;
+  background: none;
+  color: var(--glint);
+}
+#clash [data-action="won"] .ascension {
+  display: grid;
+  animation: consecrate 0.5s ease-out;
+}
+#clash [data-action="won"] :is(.domain, .edict, .currentSpell),
+#clash [data-action="lost"] :is(.edict, .currentSpell) {
+  display: none;
+}
+#clash [data-action="lost"] .field {
+  opacity: 0.35;
+}
+.currentSpell {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--divine);
+  opacity: 0.82;
+  filter: drop-shadow(0 0 5px currentColor);
+  stroke-dasharray: 8 9;
+  animation: sendSpell 1.25s linear infinite;
+}
+[data-action="resist"] .currentSpell,
+[data-action="rebut"] .currentSpell {
+  color: var(--aura);
+  animation-direction: reverse;
+}
+@keyframes sendSpell {
+  to {
+    stroke-dashoffset: -102;
+  }
+}
+#clash .duelReport {
+  margin: 0;
+  color: var(--divine);
+  text-shadow: 0 2px 6px #000b;
+}
+#clash .duelReport h2 {
+  font-size: clamp(17px, 1.65vw, 24px);
+  line-height: 1.4;
+  margin: 5px 0;
+  color: inherit;
+  text-wrap: balance;
+}
+#clash .duelReport p {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 5px auto 10px;
+  min-height: 2.9em;
+  text-wrap: balance;
+  color: #d1e3ff;
+}
+#clash .skipFight {
+  align-self: center;
+  background: #17274b;
+  color: #c5e7ff;
+}
+#clash .fightControls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+#clash .fightControls button {
+  padding: 5px 9px;
+  min-width: 0;
+  flex: 1;
+}
+/* Short laptop displays keep the same three draw targets. */
+@media (min-width: 920px) and (max-height: 680px) {
+  #journey {
+    gap: 4px;
+  }
+  #strip .rank {
+    padding-top: 0;
+  }
+  #strip .meditation {
+    font-size: 12px;
+  }
+  #vault .draws {
+    --diameter: 100px;
+  }
+  #journey .challenge {
+    height: 33px;
+  }
+}
+@media (min-width: 920px) and (max-height: 550px) {
+  #strip .meditation {
+    display: none;
+  }
+  #vault .draws {
+    --diameter: 78px;
+  }
+  #journey .priceTag {
+    min-height: 40px;
+  }
+  #journey .priceTag b {
+    font-size: 14px;
+  }
+  #journey .priceTag small {
+    font-size: 11px;
+  }
+  #journey .challenge {
+    height: 29px;
+  }
+  #journey .challenge .beast {
+    width: 25px;
+  }
+  #journey .available {
+    font-size: 10px;
+  }
+  #journey .available b {
+    font-size: 12px;
+  }
+  #journey #dockbar button {
+    height: 27px;
+  }
+  #journey:not([data-panel="0"]) #strip {
+    height: 100px;
+  }
+}
+@media (max-width: 919px), (orientation: portrait) {
+  #journey {
+    flex: none;
+    width: 100%;
+    height: min(62dvh, 580px);
+    margin: 5px 0 9px;
+    gap: 3px;
+    min-height: 0;
+    max-width: 100%;
+  }
+  #journey[data-panel="0"]:not(.fighting) {
+    --brief: clamp(146px, 19dvh, 194px);
+    display: grid;
+    grid-template-columns: 46% 1fr;
+    grid-template-rows: minmax(0, 1fr) 34px;
+    height: calc(var(--brief) + 37px);
+    gap: 3px;
+  }
+  #journey[data-panel="0"] #strip {
+    gap: 2px;
+    grid-area: 1/1;
+  }
+  #strip .rank {
+    width: 100%;
+    padding: 0;
+  }
+  #strip .identity {
+    gap: 5px;
+  }
+  #strip .identity b,
+  #strip .identity.long b {
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+  #strip .identity em {
+    font-size: 11px;
+    letter-spacing: 0;
+    padding: 1px 3px;
+  }
+  #strip .meditation,
+  #strip .combo {
+    display: none;
+  }
+  #strip .badges {
+    --tile: min(30cqh, 18.6cqw, 48px);
+    gap: 3cqh 0;
+    inset-inline: 0;
+  }
+  #strip .badges button {
+    border-radius: 6px;
+  }
+  #strip .badges button span:not(.treasure) {
+    display: none;
+  }
+  #strip .badges svg,
+  #strip .badges .treasure {
+    width: 77%;
+    height: 77%;
+    margin: 0;
+  }
+  #strip .gain {
+    font-size: 15px;
+    left: 17%;
+  }
+  #strip .portrait .avatar {
+    width: min(100cqh, 70cqw);
+  }
+  #journey[data-panel="0"] #shortcuts {
+    grid-area: 2/1;
+    align-self: center;
+  }
+  #journey .challenge,
+  #journey .mission {
+    display: flex;
+    width: 100%;
+    padding: 1px 3px;
+    gap: 3px;
+    font-size: clamp(12px, 3.3vw, 15px);
+    height: 32px;
+  }
+  #journey .challenge small {
+    display: none;
+  }
+  #journey .challenge .beast {
+    width: 25px;
+  }
+  #journey[data-panel="0"] #dockbar {
+    grid-area: 2/2;
+    background: #0c1938c7;
+  }
+  #dockbar button {
+    height: 34px;
+    font-size: 14px;
+  }
+  #journey[data-panel="0"] :is(#tab3, #tab4) {
+    display: none;
+  }
+  #journey[data-panel="0"] #vault {
+    grid-area: 1/2;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  #journey[data-panel="0"] .wallet {
+    min-height: 24px;
+    justify-content: space-evenly;
+    gap: 2px;
+    padding-inline: 1px;
+  }
+  #journey[data-panel="0"] #vault .cash,
+  #journey[data-panel="0"] #vault .cash b {
+    font-size: 12px;
+    gap: 1px;
+  }
+  #journey[data-panel="0"] #vault .cash .icon {
+    display: none;
+  }
+  #journey[data-panel="0"] #vault .pond {
+    padding: 0 1px;
+    min-height: 22px;
+    font-size: 11px;
+  }
+  #journey[data-panel="0"] #vault .oddsLink {
+    display: none;
+  }
+  #journey[data-panel="0"] #vault .draws {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) 46%;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) 27px;
+    gap: 3px;
+    padding: 2px;
+  }
+  #journey[data-panel="0"] #vault .unseal {
+    grid-area: 1/1/3/2;
+    align-self: stretch;
+    justify-content: center;
+  }
+  #journey[data-panel="0"] #vault .strongbox {
+    flex: 1;
+    min-height: 0;
+    width: auto;
+    height: 0;
+    max-width: 100%;
+    aspect-ratio: 1;
+    max-height: min(25vw, 119px);
+  }
+  #journey[data-panel="0"] #vault .strongbox .available {
+    font-size: 10px;
+    bottom: 7%;
+  }
+  #journey[data-panel="0"] #vault .strongbox .available b {
+    font-size: 13px;
+  }
+  #journey[data-panel="0"] #vault .bill {
+    font-size: 10px;
+    line-height: 1.1;
+  }
+  #journey[data-panel="0"] #vault .xp {
+    grid-area: 3/1;
+    flex-wrap: nowrap;
+    gap: 3px;
+  }
+  #journey[data-panel="0"] #vault .xp,
+  #journey[data-panel="0"] #vault .xp b {
+    font-size: 11px;
+  }
+  #journey[data-panel="0"] #vault .forecastLabel {
+    display: none;
+  }
+  #journey[data-panel="0"] #vault .fullPower {
+    grid-area: 3/2;
+    font-size: 12px;
+    min-height: 26px;
+    gap: 3px;
+  }
+  #journey[data-panel="0"] #vault .tenfold {
+    grid-area: 1/2;
+  }
+  #journey[data-panel="0"] #vault .hundredfold {
+    grid-area: 2/2;
+  }
+  #journey[data-panel="0"] #vault .priceTag {
+    height: 100%;
+    min-height: 0;
+    padding: 2px 0;
+    border-radius: 6px;
+  }
+  #journey[data-panel="0"] #vault .priceTag b {
+    font-size: 15px;
+  }
+  #journey[data-panel="0"] #vault .priceTag small {
+    font-size: 10px;
+    line-height: 1.1;
+  }
+  #journey:not([data-panel="0"]) #strip {
+    height: clamp(96px, 17dvh, 160px);
+  }
+  #journey:not([data-panel="0"]) #strip .badges {
+    inset-inline: 9%;
+  }
+  #journey:not([data-panel="0"]) #vault .draws {
+    --diameter: 94px;
+    gap: 4px;
+    padding: 2px;
+  }
+  #vault .bill {
+    font-size: 11px;
+  }
+  #vault .available {
+    font-size: 11px;
+  }
+  #vault .available b {
+    font-size: 13px;
+  }
+  #vault .xp,
+  #vault .xp b {
+    font-size: 12px;
+  }
+  #vault .wallet button {
+    min-height: 25px;
+  }
+  #vault .wallet,
+  #vault .wallet .cash,
+  #vault .wallet .cash b,
+  #vault .wallet button {
+    font-size: 12px;
+  }
+  #vault .levelRise {
+    font-size: 13px;
+  }
+  #vault .levelRise svg {
+    width: 24px;
+  }
+  #vault .fullPower {
+    font-size: 13px;
+  }
+  #vault:has(.levelRise) .fullPower {
+    margin-bottom: 0;
+  }
+  #vault .priceTag {
+    min-height: 46px;
+  }
+  #inside {
+    padding: 3px 6px 10px;
+    scrollbar-gutter: auto;
+  }
+  #inside .probability table {
+    font-size: 11px;
+  }
+  #clash {
+    padding: 8px;
+  }
+  #clash .side,
+  #clash .side strong {
+    font-size: 13px;
+  }
+  #clash .side > span {
+    min-height: 2.8em;
+  }
+  #clash .side small {
+    font-size: 11px;
+  }
+  #clash .duelReport h2 {
+    margin: 3px 0;
+    font-size: 16px;
+  }
+  #clash .duelReport p {
+    margin: 3px 0 7px;
+    font-size: 12px;
+  }
+  #clash .skipFight,
+  #clash .fightControls button {
+    min-height: 34px;
+  }
+}
+@media (max-width: 360px) and (max-height: 600px) {
+  #journey[data-panel="0"]:not(.fighting) {
+    --brief: 118px;
+    margin-block: 3px;
+  }
+  #journey[data-panel="0"] #vault .draws {
+    grid-template-rows: repeat(2, minmax(0, 1fr)) 21px;
+    gap: 2px;
+  }
+  #journey[data-panel="0"] #vault .priceTag b {
+    font-size: 13px;
+  }
+  #journey[data-panel="0"] #vault .fullPower {
+    min-height: 21px;
+  }
+  #journey[data-panel="0"] #vault .priceTag {
+    padding-block: 1px;
+  }
+}
+@media (max-width: 355px) {
+  #journey .challenge {
+    font-size: 11px;
+  }
+  #journey .challenge .beast {
+    width: 20px;
+  }
+  #journey #vault .wallet {
+    gap: 1px;
+  }
+  #journey #vault .wallet button {
+    padding: 1px 0;
+  }
+  #journey #vault .priceTag small {
+    font-size: 10px;
+  }
+  #journey #vault .fullPower {
+    font-size: 11px;
+    gap: 2px;
+  }
+  #journey #vault .fullPower i {
+    width: 28px;
+    padding: 2px;
+  }
+  #journey #vault .fullPower[aria-checked="true"] i:before {
+    translate: 10px 0;
+  }
+  #inside .probability table {
+    font-size: 10px;
+  }
+  #inside .catalog .item {
+    font-size: 11px;
+  }
+  #inside .catalog .item small {
+    font-size: 9px;
+  }
+  #inside .statRow b {
+    font-size: 11px;
+  }
+  #inside #loot .prize {
+    font-size: 12px;
+  }
+}
+@media (max-height: 550px) and (max-width: 919px) {
+  #journey {
+    margin-block: 2px;
+    height: min(calc(100dvh - 179px), 340px);
+  }
+  #journey[data-panel="0"]:not(.fighting) {
+    --brief: clamp(106px, 30dvh, 135px);
+    grid-template-columns: 31% minmax(0, 1fr) 23%;
+    grid-template-rows: 1fr 34px;
+    height: var(--brief);
+  }
+  #journey[data-panel="0"] #strip {
+    grid-area: 1/1/3/2;
+  }
+  #journey[data-panel="0"] #vault {
+    grid-area: 1/2/3/3;
+  }
+  #journey[data-panel="0"] #shortcuts {
+    grid-area: 1/3;
+  }
+  #journey[data-panel="0"] #dockbar {
+    grid-area: 2/3;
+  }
+  #journey[data-panel="0"] #vault .draws {
+    grid-template-columns: 33% 1fr 1fr;
+    grid-template-rows: 1fr 28px;
+  }
+  #journey[data-panel="0"] #vault .unseal {
+    grid-area: 1/1/3/2;
+  }
+  #journey[data-panel="0"] #vault .tenfold {
+    grid-area: 1/2;
+  }
+  #journey[data-panel="0"] #vault .hundredfold {
+    grid-area: 1/3;
+  }
+  #journey[data-panel="0"] #vault .xp {
+    grid-area: 2/2;
+  }
+  #journey[data-panel="0"] #vault .fullPower {
+    grid-area: 2/3;
+  }
+  #journey .challenge {
+    font-size: 11px;
+  }
+  #journey .challenge .beast {
+    display: none;
+  }
+  #journey #dockbar button {
+    font-size: 12px;
+    height: 28px;
+  }
+  #journey:not([data-panel="0"]):not(.fighting) {
+    display: grid;
+    grid-template-columns: 33% minmax(0, 1fr);
+    grid-template-rows: 30px minmax(0, 1fr);
+  }
+  #journey:not([data-panel="0"]) #dockbar {
+    grid-column: 1/-1;
+  }
+  #journey:not([data-panel="0"]) #strip {
+    height: 100%;
+  }
+  #journey:not([data-panel="0"]) #vault .draws {
+    --diameter: 73px;
+  }
+  #journey[data-panel="5"] #garden {
+    grid-column: 1/-1;
+  }
+  #journey .duelReport p,
+  #clash .side small {
+    display: none;
+  }
+  #clash .side > span {
+    min-height: 0;
+  }
+  #clash .side br,
+  #clash .foeCode {
+    display: none;
+  }
+  #clash .side strong {
+    font-size: 11px;
+  }
+  #clash .side {
+    font-size: 12px;
+  }
+  #clash .side > span {
+    display: flex;
+    gap: 5px;
+    justify-content: flex-start;
+  }
+  #clash .foe > span {
+    justify-content: flex-end;
+  }
+  #clash .side .foeCode {
+    display: none;
+  }
+  #clash .duelReport h2 {
+    font-size: 13px;
+  }
+  #clash .arena {
+    margin: 0 auto;
+    width: min(100%, 46dvh);
+  }
+}

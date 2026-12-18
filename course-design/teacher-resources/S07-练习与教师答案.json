@@ -1,0 +1,1188 @@
+[
+  {
+    "id": "S07-01",
+    "section": 1,
+    "title": "取第一个字符",
+    "prompt": "输入一个名字，输出它的第一个字符。\n输入：一行文字。\n输出：第一个字符。",
+    "filename": "s07_01.py",
+    "answer": "s = input()\nprint(s[0])",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：把名字倒过来输出。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "张三"
+        ],
+        "output": "张\n",
+        "explanation": "第一个字符是“张”。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "Li"
+        ],
+        "output": "L\n",
+        "explanation": "第一个字符是 L。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(s[________])",
+    "tier": "基础",
+    "first_step": "先想清楚“第一个”的位置编号是几。",
+    "extend": "把名字倒过来输出。",
+    "starter": "",
+    "level": "核心",
+    "template": "s = input()\n\n# 目标：取第一个字符\n# 提示：先想清楚“第一个”的位置编号是几。"
+  },
+  {
+    "id": "S07-02",
+    "section": 1,
+    "title": "取最后一位",
+    "prompt": "输入一个身份证号，输出它的最后一位。\n输入：一行字符串。\n输出：最后一个字符。",
+    "filename": "s07_02.py",
+    "answer": "s = input()\nprint(s[-1])",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：再输出倒数第二位。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "440301200001011234"
+        ],
+        "output": "4\n",
+        "explanation": "负索引 -1 取最后一个字符，是 4。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "abc"
+        ],
+        "output": "c\n",
+        "explanation": "最后一个字符是 c。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(s[________])",
+    "tier": "基础",
+    "first_step": "用负索引，别去数长度。",
+    "extend": "再输出倒数第二位。",
+    "starter": "",
+    "level": "核心",
+    "template": "s = input()\n\n# 目标：取最后一位\n# 提示：用负索引，别去数长度。"
+  },
+  {
+    "id": "S07-03",
+    "section": 1,
+    "title": "取第 3 个字符",
+    "prompt": "输入一行文字，输出第 3 个字符。\n输入：一行文字（至少 3 个字符）。\n输出：第 3 个字符。",
+    "filename": "s07_03.py",
+    "answer": "s = input()\nprint(s[2])",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：把“第 3 个”改成变量 n，输出第 n 个。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "abcdef"
+        ],
+        "output": "c\n",
+        "explanation": "索引从 0 开始，第 3 个是索引 2，得 c。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "中国人"
+        ],
+        "output": "人\n",
+        "explanation": "第 3 个字符是“国”。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(s[________])",
+    "tier": "基础",
+    "first_step": "第 3 个字符是索引 2，不是 3。",
+    "extend": "把“第 3 个”改成变量 n，输出第 n 个。",
+    "starter": "",
+    "level": "核心",
+    "template": "s = input()\n\n# 目标：取第 3 个字符\n# 提示：第 3 个字符是索引 2，不是 3。"
+  },
+  {
+    "id": "S07-04",
+    "section": 1,
+    "title": "排错：下标越界",
+    "prompt": "下面的代码想取最后一个字符，却写成了固定下标 100，运行会报 IndexError。先原样运行看清报错，再改成用负索引取最后一个字符。\n输入：一个字符串。\n输出：最后一个字符。",
+    "filename": "s07_04.py",
+    "answer": "s = input()\nprint(s[-1])",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：用 len(s) 说明为什么下标 100 越界。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "hello"
+        ],
+        "output": "o\n",
+        "explanation": "最后一位是 o。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "中华人民共和国"
+        ],
+        "output": "国\n",
+        "explanation": "最后一位是“国”。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(s[________])",
+    "tier": "进阶",
+    "first_step": "先原样运行，把红色报错里的 IndexError 看清楚。",
+    "extend": "用 len(s) 说明为什么下标 100 越界。",
+    "starter": "s = input()\nprint(s[100])",
+    "level": "拓展",
+    "template": "# 下面这段是错的：先原样运行，看清报错\ns = input()\nprint(s[100])\n\n# 再把它改成正确写法"
+  },
+  {
+    "id": "S07-05",
+    "section": 2,
+    "title": "取前 3 个",
+    "prompt": "输入一行文字，输出前 3 个字符。\n输入：一行文字。\n输出：前 3 个字符（不足 3 个就全部输出）。",
+    "filename": "s07_05.py",
+    "answer": "s = input()\nprint(s[:3])",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：取前 n 个，n 从键盘输入。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "abcdef"
+        ],
+        "output": "abc\n",
+        "explanation": "[:3] 取索引 0、1、2，得 abc。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "中国人"
+        ],
+        "output": "中国人\n",
+        "explanation": "正好 3 个，全部输出。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(s[________:3])",
+    "tier": "基础",
+    "first_step": "切片写 [起点:终点]，起点省略就是从 0 开始。",
+    "extend": "取前 n 个，n 从键盘输入。",
+    "starter": "",
+    "level": "核心",
+    "template": "s = input()\n\n# 目标：取前 3 个\n# 提示：切片写 [起点:终点]，起点省略就是从 0 开始。"
+  },
+  {
+    "id": "S07-06",
+    "section": 2,
+    "title": "取中间一段",
+    "prompt": "输入一行文字，输出索引 2 到 4 的字符（包含索引 4）。\n输入：一行文字（至少 5 个字符）。\n输出：中间这 3 个字符。",
+    "filename": "s07_06.py",
+    "answer": "s = input()\nprint(s[2:5])",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：把这段改成从第 a 个到第 b 个。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "abcdef"
+        ],
+        "output": "cde\n",
+        "explanation": "[2:5] 取索引 2、3、4，得 cde。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "0123456789"
+        ],
+        "output": "234\n",
+        "explanation": "取索引 2、3、4，得 234。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(s[2:________])",
+    "tier": "基础",
+    "first_step": "左闭右开，终点要写成“最后一个的下一个”。",
+    "extend": "把这段改成从第 a 个到第 b 个。",
+    "starter": "",
+    "level": "核心",
+    "template": "s = input()\n\n# 目标：取中间一段\n# 提示：左闭右开，终点要写成“最后一个的下一个”。"
+  },
+  {
+    "id": "S07-07",
+    "section": 2,
+    "title": "省略起点和终点",
+    "prompt": "输入一行文字，先输出从第 2 个字符到末尾的部分，再输出最后 3 个字符。\n输入：一行文字。\n输出：两行。",
+    "filename": "s07_07.py",
+    "answer": "s = input()\nprint(s[2:])\nprint(s[-3:])",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：输出去掉首尾各一个字符后的部分。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "abcdef"
+        ],
+        "output": "cdef\ndef\n",
+        "explanation": "从索引 2 到末尾得 cdef；最后 3 个得 def。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "中华人民共和国"
+        ],
+        "output": "人民共和国\n共和国\n",
+        "explanation": "从索引 2 到末尾；最后 3 个得“共和国”。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(s[________:])\nprint(s[________:])",
+    "tier": "进阶",
+    "first_step": "省略终点就是“到末尾”；负数起点是从后往前数。",
+    "extend": "输出去掉首尾各一个字符后的部分。",
+    "starter": "",
+    "level": "拓展",
+    "template": "s = input()\n\n# 目标：省略起点和终点\n# 提示：省略终点就是“到末尾”；负数起点是从后往前数。"
+  },
+  {
+    "id": "S07-08",
+    "section": 2,
+    "title": "倒序输出",
+    "prompt": "输入一行文字，把它倒过来输出。\n输入：一行文字。\n输出：倒序后的文字。",
+    "filename": "s07_08.py",
+    "answer": "s = input()\nprint(s[::-1])",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：输出隔一个取一个的倒序（步长 -2）。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "abc"
+        ],
+        "output": "cba\n",
+        "explanation": "步长 -1 表示从后往前，得 cba。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "中国人"
+        ],
+        "output": "人国中\n",
+        "explanation": "倒序后是“人国中”。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(s[________])",
+    "tier": "进阶",
+    "first_step": "切片第三个位置是步长，倒序用 -1。",
+    "extend": "输出隔一个取一个的倒序（步长 -2）。",
+    "starter": "",
+    "level": "拓展",
+    "template": "s = input()\n\n# 目标：倒序输出\n# 提示：切片第三个位置是步长，倒序用 -1。"
+  },
+  {
+    "id": "S07-09",
+    "section": 3,
+    "title": "拼接问候语",
+    "prompt": "输入姓和名（各一行），用 + 拼成“你好，姓名”输出。\n输入：两行文字。\n输出：一行问候语。",
+    "filename": "s07_09.py",
+    "answer": "xing = input()\nming = input()\nprint(\"你好，\" + xing + ming)",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：改成“姓名，你好！”的顺序。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "张",
+          "三"
+        ],
+        "output": "你好，张三\n",
+        "explanation": "拼成“你好，张三”。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "李",
+          "四"
+        ],
+        "output": "你好，李四\n",
+        "explanation": "拼成“你好，李四”。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "xing = input()\nming = input()\nprint(________)",
+    "tier": "基础",
+    "first_step": "用 + 把三段文字接起来。",
+    "extend": "改成“姓名，你好！”的顺序。",
+    "starter": "",
+    "level": "核心",
+    "template": "xing = input()\nming = input()\n\n# 目标：拼接问候语\n# 提示：用 + 把三段文字接起来。"
+  },
+  {
+    "id": "S07-10",
+    "section": 3,
+    "title": "重复输出横线",
+    "prompt": "输入一个整数 n，输出 n 个连续的减号。\n输入：一个正整数。\n输出：一行横线。",
+    "filename": "s07_10.py",
+    "answer": "n = int(input())\nprint(\"-\" * n)",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：输出 n 个“=-”交替的横线。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "5"
+        ],
+        "output": "-----\n",
+        "explanation": "5 个减号。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "1"
+        ],
+        "output": "-\n",
+        "explanation": "1 个减号。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "n = int(input())\nprint(________)",
+    "tier": "基础",
+    "first_step": "字符串乘以数字就是重复。",
+    "extend": "输出 n 个“=-”交替的横线。",
+    "starter": "",
+    "level": "核心",
+    "template": "n = int(input())\n\n# 目标：重复输出横线\n# 提示：字符串乘以数字就是重复。"
+  },
+  {
+    "id": "S07-11",
+    "section": 3,
+    "title": "判断包含",
+    "prompt": "输入一个名字，判断里面有没有“张”，输出 True 或 False。\n输入：一行文字。\n输出：True 或 False。",
+    "filename": "s07_11.py",
+    "answer": "s = input()\nprint(\"张\" in s)",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：同时判断“张”或“王”，任一在就输出 True。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "张三"
+        ],
+        "output": "True\n",
+        "explanation": "名字里有“张”，输出 True。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "李四"
+        ],
+        "output": "False\n",
+        "explanation": "没有“张”，输出 False。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(________ in s)",
+    "tier": "基础",
+    "first_step": "用 in 判断“在不在里面”。",
+    "extend": "同时判断“张”或“王”，任一在就输出 True。",
+    "starter": "",
+    "level": "核心",
+    "template": "s = input()\n\n# 目标：判断包含\n# 提示：用 in 判断“在不在里面”。"
+  },
+  {
+    "id": "S07-12",
+    "section": 3,
+    "title": "排错：类型错误",
+    "prompt": "下面的代码想把年龄接在文字后面，却报 TypeError。先原样运行看清报错，再用逗号打印的方式修好。\n输入：一个整数。\n输出：“年龄： 18”这样的结果。",
+    "filename": "s07_12.py",
+    "answer": "age = int(input())\nprint(\"年龄：\", age)",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：用 str(age) 把数字转成文字后再用 + 拼。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "18"
+        ],
+        "output": "年龄： 18\n",
+        "explanation": "用逗号打印，输出“年龄： 18”。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "7"
+        ],
+        "output": "年龄： 7\n",
+        "explanation": "输出“年龄： 7”。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "age = int(input())\nprint(________)",
+    "tier": "进阶",
+    "first_step": "数字不能直接和文字用 + 拼；print 可以用逗号隔开多段。",
+    "extend": "用 str(age) 把数字转成文字后再用 + 拼。",
+    "starter": "age = int(input())\nprint(\"年龄：\" + age)",
+    "level": "拓展",
+    "template": "# 下面这段是错的：先原样运行，看清报错\nage = int(input())\nprint(\"年龄：\" + age)\n\n# 再把它改成正确写法"
+  },
+  {
+    "id": "S07-13",
+    "section": 4,
+    "title": "字符串长度",
+    "prompt": "输入一行文字，输出它有多少个字符。\n输入：一行文字。\n输出：一个整数。",
+    "filename": "s07_13.py",
+    "answer": "s = input()\nprint(len(s))",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：输出“长度： 3”这种格式。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "abc"
+        ],
+        "output": "3\n",
+        "explanation": "3 个字符。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "中国人"
+        ],
+        "output": "3\n",
+        "explanation": "3 个字符。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(________)",
+    "tier": "基础",
+    "first_step": "用 len() 数长度。",
+    "extend": "输出“长度： 3”这种格式。",
+    "starter": "",
+    "level": "核心",
+    "template": "s = input()\n\n# 目标：字符串长度\n# 提示：用 len() 数长度。"
+  },
+  {
+    "id": "S07-14",
+    "section": 4,
+    "title": "查找位置 find",
+    "prompt": "输入一段文字和一个词（各一行），输出这个词第一次出现的下标；没有就输出 -1。\n输入：两行文字。\n输出：一个整数。",
+    "filename": "s07_14.py",
+    "answer": "s = input()\nw = input()\nprint(s.find(w))",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：用 index 试同样的输入，观察找不到时的报错。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "hello world",
+          "world"
+        ],
+        "output": "6\n",
+        "explanation": "world 从下标 6 开始，输出 6。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "hello",
+          "xyz"
+        ],
+        "output": "-1\n",
+        "explanation": "找不到，输出 -1。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nw = input()\nprint(s.________(w))",
+    "tier": "进阶",
+    "first_step": "find 返回下标，找不到返回 -1。",
+    "extend": "用 index 试同样的输入，观察找不到时的报错。",
+    "starter": "",
+    "level": "核心",
+    "template": "s = input()\nw = input()\n\n# 目标：查找位置 find\n# 提示：find 返回下标，找不到返回 -1。"
+  },
+  {
+    "id": "S07-15",
+    "section": 4,
+    "title": "出现次数 count",
+    "prompt": "输入一段文字和一个词（各一行），输出这个词出现的次数。\n输入：两行文字。\n输出：一个整数。",
+    "filename": "s07_15.py",
+    "answer": "s = input()\nw = input()\nprint(s.count(w))",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：数某个字符（比如逗号）出现几次。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "hello world itheima and itheimaApp",
+          "itheima"
+        ],
+        "output": "2\n",
+        "explanation": "itheima 出现 2 次。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "abc",
+          "x"
+        ],
+        "output": "0\n",
+        "explanation": "没有出现，输出 0。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nw = input()\nprint(s.________(w))",
+    "tier": "进阶",
+    "first_step": "count 数出现次数。",
+    "extend": "数某个字符（比如逗号）出现几次。",
+    "starter": "",
+    "level": "核心",
+    "template": "s = input()\nw = input()\n\n# 目标：出现次数 count\n# 提示：count 数出现次数。"
+  },
+  {
+    "id": "S07-16",
+    "section": 4,
+    "title": "身份证取出生日期",
+    "prompt": "输入一个 18 位身份证号，输出出生日期，格式 YYYY-MM-DD。\n输入：一行 18 位字符串。\n输出：一行日期。",
+    "filename": "s07_16.py",
+    "answer": "s = input()\nprint(s[6:10] + \"-\" + s[10:12] + \"-\" + s[12:14])",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：再输出性别（第 17 位奇数为男、偶数为女）。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "440301200001011234"
+        ],
+        "output": "2000-01-01\n",
+        "explanation": "第 7—14 位是 20000101，拼成 2000-01-01。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "110105199912310012"
+        ],
+        "output": "1999-12-31\n",
+        "explanation": "第 7—14 位是 19991231，拼成 1999-12-31。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(s[6:10] + \"-\" + s[________] + \"-\" + s[12:14])",
+    "tier": "挑战",
+    "first_step": "生日是第 7 到第 14 位，对应索引 6 到 13。",
+    "extend": "再输出性别（第 17 位奇数为男、偶数为女）。",
+    "starter": "",
+    "level": "拓展",
+    "template": "s = input()\n\n# 目标：身份证取出生日期\n# 提示：生日是第 7 到第 14 位，对应索引 6 到 13。"
+  },
+  {
+    "id": "S07-17",
+    "section": 4,
+    "title": "选做：提取邮箱域名",
+    "prompt": "选做。输入一个邮箱地址，输出 @ 后面的域名。\n输入：一行邮箱。\n输出：一行域名。",
+    "filename": "s07_17.py",
+    "answer": "s = input()\ni = s.find(\"@\")\nprint(s[i+1:])",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：同时输出用户名部分。",
+    "statement_style": "problem",
+    "mode": "选做",
+    "cases": [
+      {
+        "input": [
+          "abc@example.com"
+        ],
+        "output": "example.com\n",
+        "explanation": "@ 在下标 3，从 4 开始切到末尾得 example.com。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "x@qq.com"
+        ],
+        "output": "qq.com\n",
+        "explanation": "得 qq.com。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\ni = s.________(\"@\")\nprint(s[i+1:])",
+    "tier": "挑战",
+    "first_step": "先找到 @ 的下标，再从它后面切。",
+    "extend": "同时输出用户名部分。",
+    "starter": "",
+    "level": "拓展",
+    "template": "s = input()\n\n# 目标：提取邮箱域名\n# 提示：先找到 @ 的下标，再从它后面切。"
+  },
+  {
+    "id": "S07-18",
+    "section": 5,
+    "title": "替换文字",
+    "prompt": "输入一段文字，把里面的 itheima 全部替换成 ITHEIMA 输出。\n输入：一行文字。\n输出：替换后的文字。",
+    "filename": "s07_18.py",
+    "answer": "s = input()\nprint(s.replace(\"itheima\", \"ITHEIMA\"))",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：只替换第一次，用 replace 的第三个参数 1。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "hello itheima and itheimaApp"
+        ],
+        "output": "hello ITHEIMA and ITHEIMAApp\n",
+        "explanation": "两处 itheima 都换成了大写。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(s.________(\"itheima\", \"ITHEIMA\"))",
+    "tier": "基础",
+    "first_step": "replace(旧, 新) 把旧内容换成新内容。",
+    "extend": "拓展：只替换第一次，用 replace 的第三个参数 1。",
+    "starter": "",
+    "level": "核心",
+    "template": "s = input()\n\n# 目标：替换文字\n# 提示：replace(旧, 新) 把旧内容换成新内容。"
+  },
+  {
+    "id": "S07-19",
+    "section": 5,
+    "title": "按空格拆开",
+    "prompt": "输入一句英文，按空格把它拆成几段输出。\n输入：一行英文。\n输出：拆开后的结果（会看到中括号和引号）。",
+    "filename": "s07_19.py",
+    "answer": "s = input()\nprint(s.split())",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：用 split(\"i\") 按字母 i 拆。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "hello world"
+        ],
+        "output": "['hello', 'world']\n",
+        "explanation": "拆成 hello 和 world 两段。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "this is string example"
+        ],
+        "output": "['this', 'is', 'string', 'example']\n",
+        "explanation": "拆成 4 段。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(s.________())",
+    "tier": "进阶",
+    "first_step": "split() 不写参数时按空格拆。",
+    "extend": "拓展：用 split(\"i\") 按字母 i 拆。",
+    "starter": "",
+    "level": "拓展",
+    "template": "s = input()\n\n# 目标：按空格拆开\n# 提示：split() 不写参数时按空格拆。"
+  },
+  {
+    "id": "S07-20",
+    "section": 5,
+    "title": "去掉两端空格",
+    "prompt": "输入一行文字（前后可能带空格），输出去掉两端空格后的内容。\n输入：一行文字。\n输出：去掉两端空格的结果。",
+    "filename": "s07_20.py",
+    "answer": "s = input()\nprint(s.strip())",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：只去左边用 lstrip()，只去右边用 rstrip()。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "   hello world   "
+        ],
+        "output": "hello world\n",
+        "explanation": "两端的空格被去掉。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "  abc"
+        ],
+        "output": "abc\n",
+        "explanation": "去掉前导空格。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(s.________())",
+    "tier": "基础",
+    "first_step": "strip() 去掉两端的空白。",
+    "extend": "拓展：只去左边用 lstrip()，只去右边用 rstrip()。",
+    "starter": "",
+    "level": "核心",
+    "template": "s = input()\n\n# 目标：去掉两端空格\n# 提示：strip() 去掉两端的空白。"
+  },
+  {
+    "id": "S07-21",
+    "section": 5,
+    "title": "统一大写",
+    "prompt": "输入一行英文，全部变成大写输出。\n输入：一行英文。\n输出：大写结果。",
+    "filename": "s07_21.py",
+    "answer": "s = input()\nprint(s.upper())",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：再输出全部小写。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "hello World"
+        ],
+        "output": "HELLO WORLD\n",
+        "explanation": "全部变成 HELLO WORLD。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(s.________())",
+    "tier": "基础",
+    "first_step": "upper() 全部大写。",
+    "extend": "拓展：再输出全部小写。",
+    "starter": "",
+    "level": "核心",
+    "template": "s = input()\n\n# 目标：统一大写\n# 提示：upper() 全部大写。"
+  },
+  {
+    "id": "S07-22",
+    "section": 5,
+    "title": "统一小写",
+    "prompt": "输入一行英文，全部变成小写输出。\n输入：一行英文。\n输出：小写结果。",
+    "filename": "s07_22.py",
+    "answer": "s = input()\nprint(s.lower())",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：判断两个大小写不同的词是不是同一个。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "Hello WORLD"
+        ],
+        "output": "hello world\n",
+        "explanation": "全部变成 hello world。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(s.________())",
+    "tier": "基础",
+    "first_step": "lower() 全部小写。",
+    "extend": "拓展：判断两个大小写不同的词是不是同一个。",
+    "starter": "",
+    "level": "拓展",
+    "template": "s = input()\n\n# 目标：统一小写\n# 提示：lower() 全部小写。"
+  },
+  {
+    "id": "S07-23",
+    "section": 5,
+    "title": "整理一句话",
+    "prompt": "输入一句可能前后带空格、大小写混杂的英文，输出去掉两端空格并全部大写后的结果。\n输入：一行英文。\n输出：整理后的结果。",
+    "filename": "s07_23.py",
+    "answer": "s = input()\nprint(s.strip().upper())",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：再按空格拆开输出。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "   hello world   "
+        ],
+        "output": "HELLO WORLD\n",
+        "explanation": "去空格再大写，得 HELLO WORLD。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "  python  "
+        ],
+        "output": "PYTHON\n",
+        "explanation": "得 PYTHON。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(s.________().________())",
+    "tier": "挑战",
+    "first_step": "可以连着调用：先 strip() 再去 upper()。",
+    "extend": "拓展：再按空格拆开输出。",
+    "starter": "",
+    "level": "拓展",
+    "template": "s = input()\n\n# 目标：整理一句话\n# 提示：可以连着调用：先 strip() 再去 upper()。"
+  },
+  {
+    "id": "S07-24",
+    "section": 2,
+    "title": "隔一个取一个",
+    "prompt": "输入一行文字，隔一个取一个输出（取第 1、3、5…个字符）。\n输入：一行文字。\n输出：取出的字符连成的串。",
+    "filename": "s07_24.py",
+    "answer": "s = input()\nprint(s[::2])",
+    "checks": [
+      "按样例逐组核对"
+    ],
+    "hint": "拓展：再输出倒序 s[::-1]。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "abcdef"
+        ],
+        "output": "ace\n",
+        "explanation": "步长 2 取 a、c、e，得 ace。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "中国人"
+        ],
+        "output": "中人\n",
+        "explanation": "取第 1、3 个，得“中人”。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "s = input()\nprint(s[________])",
+    "tier": "进阶",
+    "first_step": "步长写两个冒号后：s[::2]。",
+    "extend": "拓展：再输出倒序 s[::-1]。",
+    "starter": "",
+    "level": "拓展",
+    "template": "s = input()\n\n# 目标：隔一个取一个\n# 提示：步长写两个冒号后：s[::2]。"
+  },
+  {
+    "id": "S07-25",
+    "section": 6,
+    "title": "格式化问候",
+    "prompt": "输入一个名字，用 f-string 输出 \"你好，名字\"。\n输入：一行文字。\n输出：一句问候。",
+    "filename": "s07_25.py",
+    "answer": "name = input()\nprint(f\"你好，{name}\")",
+    "checks": [
+      "按样例核对"
+    ],
+    "hint": "拓展：再输出 “名字，欢迎”。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "张三"
+        ],
+        "output": "你好，张三\n",
+        "explanation": "花括号里放 name。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "李四"
+        ],
+        "output": "你好，李四\n",
+        "explanation": "同理。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "f 写在引号前面，花括号里放变量。",
+    "extend": "拓展：再输出 “名字，欢迎”。",
+    "starter": "",
+    "level": "核心",
+    "template": "name = input()\n\n# 目标：格式化问候\n# 提示：f 写在引号前面，花括号里放变量。"
+  },
+  {
+    "id": "S07-26",
+    "section": 6,
+    "title": "姓名与分数",
+    "prompt": "输入名字和分数（各一行），用 f-string 输出 \"名字：分数 分\"。\n输入：两行。\n输出：一行。",
+    "filename": "s07_26.py",
+    "answer": "name = input()\nscore = input()\nprint(f\"{name}：{score} 分\")",
+    "checks": [
+      "按样例核对"
+    ],
+    "hint": "拓展：改成 “分数 90 分，姓名 张三”。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "张三",
+          "90"
+        ],
+        "output": "张三：90 分\n",
+        "explanation": "一句话里放两个变量。",
+        "check": {
+          "type": "exact"
+        }
+      },
+      {
+        "input": [
+          "李四",
+          "78"
+        ],
+        "output": "李四：78 分\n",
+        "explanation": "同理。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "一句话里可以放多个变量。",
+    "extend": "拓展：改成 “分数 90 分，姓名 张三”。",
+    "starter": "",
+    "level": "核心",
+    "template": "name = input()\nscore = input()\n\n# 目标：姓名与分数\n# 提示：一句话里可以放多个变量。"
+  },
+  {
+    "id": "S07-27",
+    "section": 6,
+    "title": "保留两位小数",
+    "prompt": "给定 avg = 87.5，用 f-string 输出 \"平均：87.50\"（保留两位小数）。\n输入：不需要输入。\n输出：一行。",
+    "filename": "s07_27.py",
+    "answer": "avg = 87.5\nprint(f\"平均：{avg:.2f}\")",
+    "checks": [
+      "按样例核对"
+    ],
+    "hint": "拓展：改成保留一位小数 :.1f。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "平均：87.50\n",
+        "explanation": "{avg:.2f} 保留两位小数。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "花括号里加 :.2f。",
+    "extend": "拓展：改成保留一位小数 :.1f。",
+    "starter": "",
+    "level": "拓展",
+    "template": "# （这题不需要输入）\n\n# 目标：保留两位小数\n# 提示：花括号里加 :.2f。"
+  },
+  {
+    "id": "S07-28",
+    "section": 6,
+    "title": "排错：忘了 f",
+    "prompt": "下面的代码想输出 \"你好，张三\"，却输出了字面量 {name}。先运行看结果，再补上 f。\n输入：不需要输入。\n输出：你好，张三。",
+    "filename": "s07_28.py",
+    "answer": "name = \"张三\"\nprint(f\"你好，{name}\")",
+    "checks": [
+      "按样例核对"
+    ],
+    "hint": "拓展：把 f 去掉再运行，观察区别。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "你好，张三\n",
+        "explanation": "字符串前少了 f，花括号不会被替换。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "字符串前少了一个 f。",
+    "extend": "拓展：把 f 去掉再运行，观察区别。",
+    "starter": "name = \"张三\"\nprint(\"你好，{name}\")",
+    "level": "拓展",
+    "template": "# 下面这段是错的：先原样运行，看清报错\nname = \"张三\"\nprint(\"你好，{name}\")\n\n# 再把它改成正确写法"
+  }
+]

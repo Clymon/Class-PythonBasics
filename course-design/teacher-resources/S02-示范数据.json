@@ -1,0 +1,197 @@
+[
+  {
+    "id": "s02-review",
+    "section": 1,
+    "title": "先接上第一讲：输入、转换、计算",
+    "code": "price = 2.5\ncount = 4\nprint(price * count)",
+    "output": "10.0\n",
+    "points": [
+      "input接收文字；int/float转换后再做数值运算。",
+      "本讲继续用独立.py文件练习，不重新安装软件。"
+    ],
+    "follow": 1,
+    "minutes": 2
+  },
+  {
+    "id": "s02-division",
+    "section": 1,
+    "title": "/、//、%：平均数、完整份数、剩余数",
+    "code": "print(17 / 5)\nprint(17 // 5)\nprint(17 % 5)\nprint(-17 // 5)",
+    "output": "3.4\n3\n2\n-4\n",
+    "points": [
+      "/为普通除法；//向下取整，负数也向更小的整数取。",
+      "%给出余数；装满多少份和剩多少个要分别计算。"
+    ],
+    "follow": 2,
+    "minutes": 3
+  },
+  {
+    "id": "s02-groups",
+    "section": 1,
+    "title": "不足一组也要安排一组",
+    "code": "people = 11\nsize = 3\ngroups = (people + size - 1) // size\nprint(groups)",
+    "output": "4\n",
+    "points": [
+      "人数、容量均为正整数时：(人数 + 容量 - 1) // 容量。",
+      "先看8人每组4人，再看11人每组3人；不能一律商加1。"
+    ],
+    "follow": 3,
+    "minutes": 2
+  },
+  {
+    "id": "s02-priority",
+    "section": 1,
+    "title": "**与括号：把计算顺序写清楚",
+    "code": "print(2 + 3 ** 2)\nprint((2 + 3) ** 2)\nprint(-3 ** 2)\nprint((-3) ** 2)",
+    "output": "11\n25\n-9\n9\n",
+    "points": [
+      "**表示乘方；乘方先于乘除，乘除先于加减。",
+      "括号先算；-3 ** 2是-(3 ** 2)，负数平方要写(-3) ** 2。"
+    ],
+    "follow": 4,
+    "minutes": 3
+  },
+  {
+    "id": "s02-augmented",
+    "section": 2,
+    "title": "+=、-=、*=、/=：数值更新的简写",
+    "code": "stock = 12\nstock += 5\nstock -= 3\nprint(stock)\nstock *= 2\nstock /= 4\nprint(stock)",
+    "output": "14\n7.0\n",
+    "points": [
+      "对本讲数值变量，x += y等价于x = x + y；其他同理。",
+      "增强赋值前变量必须有值；/=使用普通除法。"
+    ],
+    "follow": 5,
+    "minutes": 2
+  },
+  {
+    "id": "s02-swap",
+    "section": 2,
+    "title": "a, b = b, a：交换前先读取右侧",
+    "code": "a = 3\nb = 8\na, b = b, a\nprint(a, b)",
+    "output": "8 3\n",
+    "points": [
+      "右侧先取交换前两个值，再依次交给左侧两个名称。",
+      "a = b后再写b = a会丢掉原来的a。"
+    ],
+    "follow": 6,
+    "minutes": 2
+  },
+  {
+    "id": "s02-assignment",
+    "section": 2,
+    "title": "多个名称赋值：逐项对应与同一初值",
+    "code": "rows, columns = 3, 5\nleft = right = 0\nleft += rows * columns\nprint(rows, columns)\nprint(left, right)",
+    "output": "3 5\n15 0\n",
+    "points": [
+      "a, b = 3, 5：两边数量要匹配。",
+      "left = right = 0：两个名称从同一数值开始；更新left不改变right。"
+    ],
+    "follow": 7,
+    "minutes": 2
+  },
+  {
+    "id": "s02-continuation",
+    "section": 2,
+    "title": "长算式换行：优先使用括号",
+    "code": "total = (\n    12 * 3\n    + 8 * 2\n)\nother = 12 * 3 + \\\n    8 * 2\nprint(total, other)",
+    "output": "52 52\n",
+    "points": [
+      "括号里的表达式可以跨行，结果不变；空行用于分隔步骤。",
+      "反斜杠也可续行，必须位于行末；不在它后面加空格或注释。"
+    ],
+    "follow": 8,
+    "minutes": 2
+  },
+  {
+    "id": "s02-evaluation",
+    "section": 2,
+    "title": "表达式与转换：eval和int用途不同",
+    "code": "print(eval(\"2 + 3 * 4\"))\nprint(int(\"14\"))",
+    "output": "14\n14\n",
+    "points": [
+      "eval把给定字符串作为Python表达式求值；int转换整数文字。",
+      "这里只运行教师给出的固定常量；外部输入用int/float，不交给eval。"
+    ],
+    "follow": 9,
+    "minutes": 3
+  },
+  {
+    "id": "s02-comparison",
+    "section": 3,
+    "title": "比较运算：结果是True或False",
+    "code": "print(6 == 6)\nprint(6 != 6)\nprint(6 > 5, 6 < 5)\nprint(6 >= 6, 6 <= 6)",
+    "output": "True\nFalse\nTrue False\nTrue True\n",
+    "points": [
+      "=负责赋值，==比较相等；!=表示不等。",
+      ">、<、>=、<=比较大小，结果是布尔值True或False。"
+    ],
+    "follow": 10,
+    "minutes": 3
+  },
+  {
+    "id": "s02-and",
+    "section": 3,
+    "title": "and：两个条件都满足",
+    "code": "score = 80\nattendance = 90\nprint(score >= 60 and attendance >= 80)\nprint(60 <= score <= 100)",
+    "output": "True\nTrue\n",
+    "points": [
+      "and连接的两个条件都为True，组合结果才为True。",
+      "60 <= score <= 100是范围判断；先写两个比较再组合。"
+    ],
+    "follow": 11,
+    "minutes": 2
+  },
+  {
+    "id": "s02-or-not",
+    "section": 3,
+    "title": "or与not：至少一个成立、结果取反",
+    "code": "is_weekend = False\nis_holiday = True\nprint(is_weekend or is_holiday)\nprint(not is_holiday)\nprint(not (is_weekend or is_holiday))",
+    "output": "True\nFalse\nFalse\n",
+    "points": [
+      "or：至少一个条件为True就成立；not：把布尔结果反过来。",
+      "组合条件先用括号标清范围：比较通常先于not、and、or。"
+    ],
+    "follow": 12,
+    "minutes": 3
+  },
+  {
+    "id": "s02-membership",
+    "section": 3,
+    "title": "in与not in：文字中是否包含另一段文字",
+    "code": "title = \"Python入门练习\"\nprint(\"Python\" in title)\nprint(\"Java\" not in title)",
+    "output": "True\nTrue\n",
+    "points": [
+      "in判断子串是否包含，not in判断是否不包含。",
+      "区分大小写；==比较整段文字是否相同，不能代替包含判断。"
+    ],
+    "follow": 13,
+    "minutes": 2
+  },
+  {
+    "id": "s02-precision",
+    "section": 4,
+    "title": "浮点数与round：别把近似数当精确小数",
+    "code": "print(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)\nprint(round(0.1 + 0.2, 2))",
+    "output": "0.30000000000000004\nFalse\n0.3\n",
+    "points": [
+      "很多十进制小数只能用二进制近似保存；直接相等可能失败。",
+      "round(x, 2)用于本讲数值舍入，不保证显示两位小数，也不使浮点变精确。"
+    ],
+    "follow": 14,
+    "minutes": 3
+  },
+  {
+    "id": "s02-discount",
+    "section": 4,
+    "title": "从公式到程序：折扣、预算和布尔结果",
+    "code": "price = 12.5\ncount = 4\nrate = 0.8\nbudget = 45.0\ntotal = price * count * rate\nprint(total)\nprint(total <= budget)",
+    "output": "40.0\nTrue\n",
+    "points": [
+      "八折写0.8，折后金额=单价×数量×折扣系数。",
+      "先算金额，再比较预算；这次只输出布尔结果，下一讲再用if选择提示。"
+    ],
+    "follow": 15,
+    "minutes": 3
+  }
+]

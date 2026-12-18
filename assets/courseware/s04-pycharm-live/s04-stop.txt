@@ -1,0 +1,225 @@
+Window: "python_start – s04demo.py", App: PyCharm.
+0 标准窗口 python_start – s04demo.py, Secondary Actions: Raise
+	1 container (selectable) Description: 根窗格, Value: 0
+		2 container (selectable) 0
+			3 container (selectable) Description: 主工具栏 ⌥⇞, Value: 0
+				4 container (selectable) 0
+					5 按钮 (selectable) Description: 项目: python_start，菜单, Help: ~/Documents/10-教学工厂/02-python基础教程/courseware/working/操作演示/python_start
+					6 按钮 (selectable) Description: main，菜单, Help: Git 分支: main
+					7 container (selectable)
+				8 container (selectable)
+				9 container (selectable) 0
+					10 container (selectable) 0
+						11 按钮 (selectable) Description: 当前文件, 运行/调试配置, Help: 运行/调试配置
+						12 按钮 (selectable) 运行 's04demo.py'
+						13 按钮 (selectable) 调试 's04demo.py'
+						14 按钮 (selectable) 停止 's04demo'
+						15 按钮 (selectable) 更多操作
+					16 按钮 (selectable) JetBrains AI
+					17 按钮 (selectable) 随处搜索
+					18 按钮 (selectable) IDE 和项目设置
+					19 按钮 (selectable) 试用
+		20 标签组 (selectable, settable, unknown) s04demo.py
+			21 滚动条 (selectable) 0
+				22 按钮 (selectable)
+				23 按钮 (selectable)
+			24 container (selectable)
+			25 container (selectable) Description: 操作工具栏, Value: 0
+				26 按钮 (selectable, disabled) 同步更改
+				27 按钮 (selectable, disabled) 隐藏此通知
+			28 container (selectable) 0
+				29 按钮 (selectable) 代码已更改:
+				30 按钮 (selectable) 隐藏
+			31 container (selectable)
+			32 container (selectable) 0
+				33 图像 (selectable)
+			34 文本 (selectable)
+			35 滚动区 (selectable) 0
+				36 滚动条 (selectable)
+				37 container (selectable)
+				38 文本输入区 (selectable, settable) Description: s04demo.py 的编辑器, Value: left = 3
+while left > 0:
+    input()
+    print("还剩：", left)
+print("发放完成")
+		39 container (selectable) Description: 项目 工具窗口, Value: 0
+			40 文本 (selectable) 项目
+			41 按钮 (selectable) 项目
+			42 container (selectable)
+			43 container (selectable) Description: 操作工具栏, Value: 0
+				44 按钮 (selectable) 新建文件或目录…
+				45 按钮 (selectable) 选择打开的文件 (⌥F1, 1)
+				46 按钮 (selectable) 扩展所选
+				47 按钮 (selectable) 全部收起
+				48 按钮 (selectable) 选项
+				49 按钮 (selectable) 隐藏
+			50 滚动区 (selectable) 0
+				51 滚动条 (selectable)
+				52 滚动条 (selectable)
+				53 外框 (selectable) Description: 项目结构树, Value: 0
+					54 row (selected) Description: python_start  ~/Documents/10-教学工厂/02-python基础教程/courseware/working/操作演示/python_start, 模块, Value: 0
+						55 文本 (selectable) Description: python_start  ~/Documents/10-教学工厂/02-python基础教程/courseware/working/操作演示/python_start, 模块, Value: 0
+							56 文本 (selectable) .venv, 排除的目录
+							57 文本 (selectable) demo01.py
+							58 文本 (selectable) demo02.py
+							59 文本 (selectable) demo03.py
+							60 文本 (selectable) demo04.py
+							61 文本 (selectable) h01.py
+							62 文本 (selectable) h02.py
+							63 文本 (selectable) h03.py
+							64 文本 (selectable) h04.py
+							65 文本 (selectable) h05.py
+							66 文本 (selectable) h06.py
+							67 文本 (selectable) h07.py
+							68 文本 (selectable) h08.py
+							69 文本 (selectable) h09.py
+							70 文本 (selectable) h10.py
+							71 文本 (selectable) h11.py
+							72 文本 (selectable) h12.py
+							73 文本 (selectable) h13.py
+							74 文本 (selectable) h14.py
+							75 文本 (selectable) h15.py
+							76 文本 (selectable) h16.py
+							77 文本 (selectable) result.txt
+							78 文本 (selectable) s02_demo.py
+							79 文本 (selected) s04demo.py
+					80 row (selected) Description: .venv, 排除的目录, Value: 0
+						81 文本 (selectable) .venv, 排除的目录
+					82 row (selected) Description: demo01.py, Value: 0
+						83 文本 (selectable) demo01.py
+					84 row (selected) Description: demo02.py, Value: 0
+						85 文本 (selectable) demo02.py
+					86 row (selected) Description: demo03.py, Value: 0
+						87 文本 (selectable) demo03.py
+					88 row (selected) Description: demo04.py, Value: 0
+						89 文本 (selectable) demo04.py
+					90 row (selected) Description: h01.py, Value: 0
+						91 文本 (selectable) h01.py
+					92 row (selected) Description: h02.py, Value: 0
+						93 文本 (selectable) h02.py
+					94 row (selected) Description: h03.py, Value: 0
+						95 文本 (selectable) h03.py
+					96 row (selected) Description: h04.py, Value: 0
+						97 文本 (selectable) h04.py
+					98 row (selected) Description: h05.py, Value: 0
+						99 文本 (selectable) h05.py
+					100 row (selected) Description: h06.py, Value: 0
+						101 文本 (selectable) h06.py
+					102 row (selected) Description: h07.py, Value: 0
+						103 文本 (selectable) h07.py
+					104 row (selected) Description: h08.py, Value: 0
+						105 文本 (selectable) h08.py
+					106 row (selected) Description: h09.py, Value: 0
+						107 文本 (selectable) h09.py
+					108 row (selected) Description: h10.py, Value: 0
+						109 文本 (selectable) h10.py
+					110 row (selected) Description: h11.py, Value: 0
+						111 文本 (selectable) h11.py
+					112 row (selected) Description: h12.py, Value: 0
+						113 文本 (selectable) h12.py
+					114 row (selected) Description: h13.py, Value: 0
+						115 文本 (selectable) h13.py
+					116 row (selected) Description: h14.py, Value: 0
+						117 文本 (selectable) h14.py
+					118 row (selected) Description: h15.py, Value: 0
+						119 文本 (selectable) h15.py
+					120 row (selected) Description: h16.py, Value: 0
+						121 文本 (selectable) h16.py
+					122 row (selected) Description: result.txt, Value: 0
+						123 文本 (selectable) result.txt
+					124 row (selected) Description: s02_demo.py, Value: 0
+						125 文本 (selectable) s02_demo.py
+					126 row (selected) Description: 外部库, 外部库, Value: 0
+						127 文本 (selectable) 外部库, 外部库
+					128 row (selected) Description: 临时文件和控制台, Value: 0
+						129 文本 (selectable) 临时文件和控制台
+		130 container (selectable) Description: s04demo 工具窗口, Value: 0
+			131 文本 (selectable) 运行
+			132 文本 (selectable) Description: s04demo, Help: 进程 ID: 83096
+			133 container (selectable) Description: 操作工具栏, Value: 0
+				134 按钮 (selectable) 选项
+				135 按钮 (selectable) 隐藏
+			136 标签组 (selectable, settable, unknown) 控制台
+				137 标签组 (selectable, settable, unknown) 控制台
+					138 文本 (selectable) 正在更新…
+					139 滚动区 (selectable) 0
+						140 滚动条 (selectable)
+						141 container (selectable)
+						142 文本 (selectable)
+						143 滚动条 (selectable)
+						144 container (selectable)
+						145 文本输入区 (selectable, settable) Description: 编辑器, Value: /Users/menglingkang/Documents/10-教学工厂/02-python基础教程/courseware/working/操作演示/python_start/.venv/bin/python /Users/menglingkang/Documents/10-教学工厂/02-python基础教程/courseware/working/操作演示/python_start/s04demo.py 
+第一份
+还剩： 3
+第二份
+还剩： 3
+
+		146 container (selectable) Description: 左侧工具栏, Value: 0
+			147 按钮 (selectable) 项目
+			148 按钮 (selectable) Structure
+			149 按钮 (selectable) 提交
+			150 按钮 (selectable) 拉取请求
+			151 按钮 (selectable) 更多
+			152 按钮 (selectable) 问题
+			153 按钮 (selectable) 终端
+			154 按钮 (selectable) Python 控制台
+			155 按钮 (selectable) 服务
+			156 按钮 (selectable) Git
+			157 按钮 (selectable) 运行
+		158 container (selectable) Description: 右侧工具栏, Value: 0
+			159 按钮 (selectable) 通知
+			160 按钮 (selectable) AI 聊天
+			161 按钮 (selectable) Python Packages
+			162 按钮 (selectable) Database
+			163 按钮 (selectable, disabled) 更多
+		164 container (selectable) Description: 状态栏, Value: 0
+			165 滚动区 (selectable) 0
+				166 container (selectable) Description: 导航栏, Value: 0
+					167 按钮 (selectable) python_start
+					168 按钮 (selectable) s04demo.py
+				169 滚动条 (selectable)
+				170 滚动条 (selectable)
+			171 进度指示条 (selectable) Description: 后台进程, Help: 点击查看所有正在运行的进程, Value: 0
+				172 按钮 (selectable) 隐藏进程(1)
+				173 文本 (selectable)
+			174 按钮 (selectable)
+			175 按钮 (selectable)
+			176 按钮 (selectable)
+			177 按钮 (selectable) Description: 6:1, Help: 转到行
+			178 按钮 (selectable) 语言服务按钮
+			179 按钮 (selectable) Description: LF, Help: 行分隔符: \n
+			180 按钮 (selectable) Description: UTF-8, Help: 文件编码: UTF-8
+			181 按钮 (selectable) 列选择模式
+			182 按钮 (selectable) Description: 4 个空格, Help: 缩进: 4 个空格
+				183 图像 (selectable)
+				184 按钮 (selectable) 4 个空格
+			185 按钮 (selectable) Description: 类型: Built-in, Help: 已为 Python 选择的类型提供程序: Built-in
+			186 按钮 (selectable) Description: .venv [3.12.13], Help: 当前解释器: /Users/menglingkang/Documents/10-教学工厂/02-python基础教程/courseware/working/操作演示/python_start/.venv/bin/python
+			187 按钮 (selectable)
+			188 按钮 (selectable)
+			189 按钮 (selectable)
+			190 按钮 (selectable) 将文件设为只读
+			191 按钮 (selectable) Description: 发生了 IDE 错误, Help: 查看详细信息并提交报告
+				192 图像 (selectable)
+	193 关闭按钮
+	194 全屏幕按钮 Help: 此按钮也可以执行缩放窗口的操作, Secondary Actions: 缩放窗口
+	195 最小化按钮
+196 menu bar
+	197 PyCharm
+	198 文件, ID: handleAction:
+	199 编辑, ID: handleAction:
+	200 视图, ID: handleAction:
+	201 导航, ID: handleAction:
+	202 代码, ID: handleAction:
+	203 重构, ID: handleAction:
+	204 运行, ID: handleAction:
+	205 工具, ID: handleAction:
+	206 Git, ID: handleAction:
+	207 窗口, ID: handleAction:
+	208 帮助, ID: handleAction:
+
+The focused UI element is 145 文本输入区 (selectable, settable) Description: 编辑器, Value: /Users/menglingkang/Documents/10-教学工厂/02-python基础教程/courseware/working/操作演示/python_start/.venv/bin/python /Users/menglingkang/Documents/10-教学工厂/02-python基础教程/courseware/working/操作演示/python_start/s04demo.py 
+第一份
+还剩： 3
+第二份
+还剩： 3

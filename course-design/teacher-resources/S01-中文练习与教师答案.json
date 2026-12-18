@@ -1,0 +1,552 @@
+[
+  {
+    "id": "H01",
+    "section": 1,
+    "title": "自习室门口的提示",
+    "goal": "按顺序输出多行文字",
+    "prompt": "输出三行提示：欢迎来到自习室、请将手机调为静音、离开时带走随身物品。每条单独一行，不增加别的文字。",
+    "filename": "h01.py",
+    "answer": "print(\"欢迎来到自习室\")\nprint(\"请将手机调为静音\")\nprint(\"离开时带走随身物品\")",
+    "cases": [
+      {
+        "input": [],
+        "output": "欢迎来到自习室\n请将手机调为静音\n离开时带走随身物品\n"
+      }
+    ],
+    "checks": [
+      "三行顺序正确",
+      "没有多打引号或空行"
+    ],
+    "hint": "每一行提示各用一次print。"
+  },
+  {
+    "id": "H02",
+    "section": 1,
+    "title": "给社团写一张招新海报",
+    "goal": "独立修改文字并维持输出格式",
+    "prompt": "固定输出三行：摄影社招新、周三下午见、地点：实训楼一楼。先按要求输出，再在自己的副本中交换第二、三行，观察顺序。提交保留原顺序。",
+    "filename": "h02.py",
+    "answer": "print(\"摄影社招新\")\nprint(\"周三下午见\")\nprint(\"地点：实训楼一楼\")",
+    "cases": [
+      {
+        "input": [],
+        "output": "摄影社招新\n周三下午见\n地点：实训楼一楼\n"
+      }
+    ],
+    "checks": [
+      "冒号使用中文全角",
+      "提交版本顺序与题面一致"
+    ],
+    "hint": "不要把三行内容写到同一对引号中。"
+  },
+  {
+    "id": "H03",
+    "section": 2,
+    "title": "打印算式，还是算出答案",
+    "goal": "区别文字与表达式",
+    "prompt": "先原样输出8 * 3，再输出这个算式的结果。不得把24直接写进第二行代码。",
+    "filename": "h03.py",
+    "answer": "print(\"8 * 3\")\nprint(8 * 3)",
+    "cases": [
+      {
+        "input": [],
+        "output": "8 * 3\n24\n"
+      }
+    ],
+    "checks": [
+      "第一行保留算式中的空格",
+      "第二行由Python计算得到"
+    ],
+    "hint": "引号内是原样显示的文字；引号外可以计算。"
+  },
+  {
+    "id": "H04",
+    "section": 2,
+    "title": "一年有多少分钟",
+    "goal": "用乘法算式进行单位换算",
+    "prompt": "按一年365天、一天24小时、一小时60分钟计算，输出一年共有多少分钟。只输出计算结果，必须让Python执行乘法，不能直接输出525600。不考虑闰年；本题不需要键盘输入。",
+    "filename": "h04.py",
+    "answer": "print(365 * 24 * 60)",
+    "cases": [
+      {
+        "input": [],
+        "output": "525600\n"
+      }
+    ],
+    "checks": [
+      "用365 × 24 × 60计算，不直接写结果",
+      "屏幕只显示一行525600"
+    ],
+    "hint": "把天数、每天小时数和每小时分钟数相乘，再用print输出。"
+  },
+  {
+    "id": "H05",
+    "section": 2,
+    "title": "活动签到时打个招呼",
+    "goal": "接收一次输入并在输出中使用",
+    "prompt": "输入一个昵称，输出“昵称，签到成功！”；不输出额外提示文字。运行时在空白输入行键入昵称并回车。",
+    "filename": "h05.py",
+    "answer": "name = input()\nprint(name + \"，签到成功！\")",
+    "cases": [
+      {
+        "input": [
+          "小禾"
+        ],
+        "output": "小禾，签到成功！\n"
+      },
+      {
+        "input": [
+          "阿远"
+        ],
+        "output": "阿远，签到成功！\n"
+      }
+    ],
+    "checks": [
+      "两轮只换输入不改代码",
+      "输出使用本轮昵称"
+    ],
+    "hint": "input()可以不带提示文字，作用仍然是等待一行输入。"
+  },
+  {
+    "id": "H06",
+    "section": 2,
+    "title": "为同学预留一本书",
+    "goal": "同一变量重复使用",
+    "prompt": "输入一本书的书名，不含书名号。输出两行：“已预约：《书名》”“到馆后请领取《书名》”。两处都使用这次输入。",
+    "filename": "h06.py",
+    "answer": "book = input()\nprint(\"已预约：《\" + book + \"》\")\nprint(\"到馆后请领取《\" + book + \"》\")",
+    "cases": [
+      {
+        "input": [
+          "城南旧事"
+        ],
+        "output": "已预约：《城南旧事》\n到馆后请领取《城南旧事》\n"
+      },
+      {
+        "input": [
+          "昆虫记"
+        ],
+        "output": "已预约：《昆虫记》\n到馆后请领取《昆虫记》\n"
+      }
+    ],
+    "checks": [
+      "两处书名一致",
+      "换书后两处同时变化"
+    ],
+    "hint": "只接收一次输入，两次读取同一个变量。"
+  },
+  {
+    "id": "H07",
+    "section": 2,
+    "title": "社团报名表",
+    "goal": "用不同变量保存多个输入",
+    "prompt": "依次输入昵称、社团名称、活动地点。依次输出“报名人：昵称”“社团：社团名称”“地点：活动地点”。不增加输入提示。",
+    "filename": "h07.py",
+    "answer": "name = input()\nclub = input()\nplace = input()\nprint(\"报名人：\" + name)\nprint(\"社团：\" + club)\nprint(\"地点：\" + place)",
+    "cases": [
+      {
+        "input": [
+          "小禾",
+          "摄影社",
+          "图书馆门口"
+        ],
+        "output": "报名人：小禾\n社团：摄影社\n地点：图书馆门口\n"
+      },
+      {
+        "input": [
+          "阿远",
+          "羽毛球社",
+          "体育馆"
+        ],
+        "output": "报名人：阿远\n社团：羽毛球社\n地点：体育馆\n"
+      }
+    ],
+    "checks": [
+      "输入顺序和字段对应",
+      "三个值没有互相覆盖"
+    ],
+    "hint": "三个信息以后都要用，给它们三个不同名称。"
+  },
+  {
+    "id": "H08",
+    "section": 2,
+    "title": "归还失物的小纸条",
+    "goal": "从空白迁移输入输出",
+    "prompt": "依次输入失物名称和领取地点，输出两行：“你遗失的物品：物品名称”“请到领取地点领取”。使用虚构信息。",
+    "filename": "h08.py",
+    "answer": "item = input()\nplace = input()\nprint(\"你遗失的物品：\" + item)\nprint(\"请到\" + place + \"领取\")",
+    "cases": [
+      {
+        "input": [
+          "蓝色水杯",
+          "教学楼值班室"
+        ],
+        "output": "你遗失的物品：蓝色水杯\n请到教学楼值班室领取\n"
+      },
+      {
+        "input": [
+          "黑色雨伞",
+          "图书馆服务台"
+        ],
+        "output": "你遗失的物品：黑色雨伞\n请到图书馆服务台领取\n"
+      }
+    ],
+    "checks": [
+      "独立新建文件完成",
+      "两组数据均符合样例",
+      "引号内的说明文字和变量没有混淆"
+    ],
+    "hint": "先写接收哪两项，再按题面拼出两行文字。"
+  },
+  {
+    "id": "H09",
+    "section": 3,
+    "title": "更换集合地点",
+    "goal": "理解重新赋值后的当前值",
+    "prompt": "输入原集合地点，再输入新集合地点；只输出“最新集合地点：新地点”。本题指定两次输入都赋给place。",
+    "filename": "h09.py",
+    "answer": "place = input()\nplace = input()\nprint(\"最新集合地点：\" + place)",
+    "cases": [
+      {
+        "input": [
+          "教学楼门口",
+          "体育馆门口"
+        ],
+        "output": "最新集合地点：体育馆门口\n"
+      },
+      {
+        "input": [
+          "操场",
+          "食堂旁"
+        ],
+        "output": "最新集合地点：食堂旁\n"
+      }
+    ],
+    "checks": [
+      "两次输入都使用place",
+      "输出是第二次输入"
+    ],
+    "hint": "第一次接收后不输出；第二次赋值后再读place。"
+  },
+  {
+    "id": "H10",
+    "section": 3,
+    "title": "一箱有几瓶水",
+    "goal": "区分整数相加与字符串连接",
+    "prompt": "创建数值变量bottles=12和文字变量label=\"12\"；分别输出bottles+bottles、label+label。输出两行，不加标签。",
+    "filename": "h10.py",
+    "answer": "bottles = 12\nlabel = \"12\"\nprint(bottles + bottles)\nprint(label + label)",
+    "cases": [
+      {
+        "input": [],
+        "output": "24\n1212\n"
+      }
+    ],
+    "checks": [
+      "保留一个数值和一个文字",
+      "能够解释两种+的作用"
+    ],
+    "hint": "外观都是12，带引号的值却是文字。"
+  },
+  {
+    "id": "H11",
+    "section": 3,
+    "title": "把库存数量更新两次",
+    "goal": "用旧值计算新值并输出标签",
+    "prompt": "库存原有18本练习本，收到6本，再领走4本。用stock保存数量，每次由旧值计算新值，输出“收到后： 24”和“领走后： 20”。数字由计算得到。",
+    "filename": "h11.py",
+    "answer": "stock = 18\nstock = stock + 6\nprint(\"收到后：\", stock)\nstock = stock - 4\nprint(\"领走后：\", stock)",
+    "cases": [
+      {
+        "input": [],
+        "output": "收到后： 24\n领走后： 20\n"
+      }
+    ],
+    "checks": [
+      "不是直接把24和20赋值",
+      "中文标签后只有一个自动空格"
+    ],
+    "hint": "先算右边，再把结果交给左边名称；用逗号一起输出文字与数值。"
+  },
+  {
+    "id": "H12",
+    "section": 3,
+    "title": "检查一张教室座位记录",
+    "goal": "组合变量、算式与输出",
+    "prompt": "固定每排8个座位，共6排，空着5个座位；用有意义的变量计算实到人数。输出“实到人数： 43”，不得直接写43。加一行#注释说明计算意图。",
+    "filename": "h12.py",
+    "answer": "seats_per_row = 8\nrows = 6\nempty = 5\n# 总座位减去空位，得到实到人数\npresent = seats_per_row * rows - empty\nprint(\"实到人数：\", present)",
+    "cases": [
+      {
+        "input": [],
+        "output": "实到人数： 43\n"
+      }
+    ],
+    "checks": [
+      "数量通过变量参与计算",
+      "注释不出现在屏幕上",
+      "能区分文字标签和数值结果"
+    ],
+    "hint": "先算全部座位，再减空位；乘法先于减法。"
+  },
+  {
+    "id": "H13",
+    "section": 4,
+    "title": "班级采购练习本",
+    "goal": "把输入的整数字符串转换后计算",
+    "prompt": "依次输入每包练习本的本数和包数，均为正整数。每本2元，输出“费用： 总价 元”；示例中标签、数值、元之间各有一个空格。不增加输入提示。",
+    "filename": "h13.py",
+    "answer": "per_pack_text = input()\npacks_text = input()\nper_pack = int(per_pack_text)\npacks = int(packs_text)\ntotal = per_pack * packs * 2\nprint(\"费用：\", total, \"元\")",
+    "cases": [
+      {
+        "input": [
+          "3",
+          "4"
+        ],
+        "output": "费用： 24 元\n"
+      },
+      {
+        "input": [
+          "5",
+          "2"
+        ],
+        "output": "费用： 20 元\n"
+      }
+    ],
+    "checks": [
+      "不能把输入文字直接当数值",
+      "换数据后仍计算正确"
+    ],
+    "hint": "先输入，再int转换，再相乘，最后显示。"
+  },
+  {
+    "id": "H14",
+    "section": 4,
+    "title": "记录两段自习时间",
+    "goal": "接收小数输入并计算",
+    "prompt": "依次输入上午、下午的自习小时数，可以有小数。输出“今日自习： 总小时数 小时”。按Python默认数值显示即可，不要求固定小数位。",
+    "filename": "h14.py",
+    "answer": "morning_text = input()\nafternoon_text = input()\nmorning = float(morning_text)\nafternoon = float(afternoon_text)\nprint(\"今日自习：\", morning + afternoon, \"小时\")",
+    "cases": [
+      {
+        "input": [
+          "1.5",
+          "2"
+        ],
+        "output": "今日自习： 3.5 小时\n"
+      },
+      {
+        "input": [
+          "2",
+          "2"
+        ],
+        "output": "今日自习： 4.0 小时\n"
+      }
+    ],
+    "checks": [
+      "小数用float接收",
+      "2和2输入后允许显示4.0"
+    ],
+    "hint": "不要为了显示好看而先学习额外格式；先确保计算正确。"
+  },
+  {
+    "id": "H15",
+    "section": 4,
+    "title": "两批资料陆续送到",
+    "goal": "输入、转换和数值更新",
+    "prompt": "输入两批送到的资料数量，均为非负整数。total从0开始，每收到一批更新一次；依次输出“第一批后： 数量”“第二批后： 总量”。先用完整赋值写，完成后可在副本用+=对照。",
+    "filename": "h15.py",
+    "answer": "total = 0\nfirst_text = input()\nfirst = int(first_text)\ntotal = total + first\nprint(\"第一批后：\", total)\nsecond_text = input()\nsecond = int(second_text)\ntotal = total + second\nprint(\"第二批后：\", total)",
+    "cases": [
+      {
+        "input": [
+          "6",
+          "9"
+        ],
+        "output": "第一批后： 6\n第二批后： 15\n"
+      },
+      {
+        "input": [
+          "0",
+          "4"
+        ],
+        "output": "第一批后： 0\n第二批后： 4\n"
+      }
+    ],
+    "checks": [
+      "保留两次更新的中间结果",
+      "total的值来自旧值加本批数量"
+    ],
+    "hint": "不能一开始把两批相加后只打印最终值。"
+  },
+  {
+    "id": "H16",
+    "section": 4,
+    "title": "独立完成一张打印费用单",
+    "goal": "迁移输入→转换→计算→输出",
+    "prompt": "依次输入昵称、页数、份数，页数和份数均为正整数。每页0.5元。输出两行：“顾客：昵称”“应付： 总价 元”。按默认小数显示，不加输入提示；源码不写死两组测试结果。",
+    "filename": "h16.py",
+    "answer": "name = input()\npages_text = input()\ncopies_text = input()\npages = int(pages_text)\ncopies = int(copies_text)\ntotal = pages * copies * 0.5\nprint(\"顾客：\" + name)\nprint(\"应付：\", total, \"元\")",
+    "cases": [
+      {
+        "input": [
+          "小禾",
+          "8",
+          "3"
+        ],
+        "output": "顾客：小禾\n应付： 12.0 元\n"
+      },
+      {
+        "input": [
+          "阿远",
+          "5",
+          "2"
+        ],
+        "output": "顾客：阿远\n应付： 5.0 元\n"
+      }
+    ],
+    "checks": [
+      "从空白文件独立完成",
+      "两轮只换输入不改源码",
+      "能指出输入、转换、计算、输出各行"
+    ],
+    "hint": "先写出需要接收的三项，再按先文字后数值处理。"
+  },
+  {
+    "id": "H17",
+    "section": 3,
+    "title": "把班级通知保存为文本",
+    "goal": "print向文件输出；打开文件核对内容",
+    "prompt": "编写h17.py，把“周三下午三点开会”和“地点：实训楼203”保存到notice.txt，一行一句；屏幕也按相同顺序显示这两行。使用UTF-8、w模式和print的file参数，写完关闭文件。运行后在项目中打开notice.txt核对；再次运行应覆盖旧内容，不重复追加。提交h17.py、notice.txt及运行文本。",
+    "filename": "h17.py",
+    "answer": "notice = open(\"notice.txt\", \"w\", encoding=\"utf-8\")\nprint(\"周三下午三点开会\", file=notice)\nprint(\"地点：实训楼203\", file=notice)\nnotice.close()\nprint(\"周三下午三点开会\")\nprint(\"地点：实训楼203\")",
+    "cases": [
+      {
+        "input": [],
+        "output": "周三下午三点开会\n地点：实训楼203\n",
+        "files": {
+          "notice.txt": "周三下午三点开会\n地点：实训楼203\n"
+        }
+      }
+    ],
+    "checks": [
+      "notice.txt与屏幕都是两行，文字及顺序相同",
+      "用file=指定输出文件，使用UTF-8并关闭文件",
+      "再次运行仍只有两行；提交.py、.txt和运行文本"
+    ],
+    "hint": "先打开文件，再指定file=输出，关闭后到项目中打开核对。",
+    "mode": "必做"
+  },
+  {
+    "id": "H18",
+    "section": 4,
+    "title": "算清班级采购费用",
+    "goal": "文字与数值输入、乘加计算、带单位输出",
+    "prompt": "依次输入负责人昵称、每本练习本的价格、购买本数、运费。价格是正数，可有小数；本数为正整数；运费为非负数，可有小数。练习本费用=单价×本数，合计=练习本费用+运费。输出三行：负责人、练习本费用、含运费合计，格式按样例；不增加输入提示，金额按默认小数显示。两组数据只换输入、不改代码。",
+    "filename": "h18.py",
+    "answer": "name = input()\nprice = float(input())\ncount = int(input())\nshipping = float(input())\nsubtotal = price * count\ntotal = subtotal + shipping\nprint(\"负责人：\" + name)\nprint(\"练习本费用：\", subtotal, \"元\")\nprint(\"含运费合计：\", total, \"元\")",
+    "cases": [
+      {
+        "input": [
+          "小禾",
+          "3",
+          "8",
+          "5"
+        ],
+        "output": "负责人：小禾\n练习本费用： 24.0 元\n含运费合计： 29.0 元\n"
+      },
+      {
+        "input": [
+          "阿远",
+          "2.5",
+          "10",
+          "0"
+        ],
+        "output": "负责人：阿远\n练习本费用： 25.0 元\n含运费合计： 25.0 元\n"
+      }
+    ],
+    "checks": [
+      "四项输入顺序正确，单价/运费用float，本数用int",
+      "先乘得练习本费用，再加运费，金额带元",
+      "两组样例均通过，昵称和金额不写死"
+    ],
+    "hint": "把输入、转换、两个计算步骤和三行输出分别写清。",
+    "mode": "选做"
+  },
+  {
+    "id": "H19",
+    "section": 4,
+    "title": "四次练习的总分与平均分",
+    "goal": "多个整数求和；普通除法计算平均值",
+    "prompt": "依次输入四次练习的分数，每个分数为0到100的整数。用int转换后求总分，再用总分除以4得到平均分。输出两行：“总分： 总分”“平均分： 平均分”。不增加输入提示；平均分按Python默认小数格式显示，不要求固定小数位。两组测试只换输入，不改源码。",
+    "filename": "h19.py",
+    "answer": "first = int(input())\nsecond = int(input())\nthird = int(input())\nfourth = int(input())\ntotal = first + second + third + fourth\naverage = total / 4\nprint(\"总分：\", total)\nprint(\"平均分：\", average)",
+    "cases": [
+      {
+        "input": [
+          "80",
+          "90",
+          "85",
+          "95"
+        ],
+        "output": "总分： 350\n平均分： 87.5\n"
+      },
+      {
+        "input": [
+          "60",
+          "70",
+          "80",
+          "90"
+        ],
+        "output": "总分： 300\n平均分： 75.0\n"
+      }
+    ],
+    "checks": [
+      "四次输入分别保存为整数，全部参与求和",
+      "平均分用总分除以4，不用整除",
+      "两组数据均通过，输出不写死"
+    ],
+    "hint": "先接收并转换四次输入，算出total后，再计算total / 4。",
+    "mode": "选做"
+  },
+  {
+    "id": "H20",
+    "section": 4,
+    "title": "把打印费用单同时显示和保存",
+    "goal": "综合输入、转换、计算与文件输出",
+    "prompt": "依次输入昵称、页数、份数，页数和份数为正整数。每页0.5元。屏幕显示两行：“顾客：昵称”“应付： 总价 元”，并把完全相同的两行保存到receipt.txt。使用UTF-8与w模式，写完关闭文件；第二轮用新数据重跑后，文本文件只能保留第二轮内容。不增加输入提示，金额按默认小数显示。提交h20.py、第二轮receipt.txt及两轮运行文本。",
+    "filename": "h20.py",
+    "answer": "name = input()\npages = int(input())\ncopies = int(input())\ntotal = pages * copies * 0.5\nreceipt = open(\"receipt.txt\", \"w\", encoding=\"utf-8\")\nprint(\"顾客：\" + name, file=receipt)\nprint(\"应付：\", total, \"元\", file=receipt)\nreceipt.close()\nprint(\"顾客：\" + name)\nprint(\"应付：\", total, \"元\")",
+    "cases": [
+      {
+        "input": [
+          "小禾",
+          "6",
+          "3"
+        ],
+        "output": "顾客：小禾\n应付： 9.0 元\n",
+        "files": {
+          "receipt.txt": "顾客：小禾\n应付： 9.0 元\n"
+        }
+      },
+      {
+        "input": [
+          "阿远",
+          "5",
+          "4"
+        ],
+        "output": "顾客：阿远\n应付： 10.0 元\n",
+        "files": {
+          "receipt.txt": "顾客：阿远\n应付： 10.0 元\n"
+        }
+      }
+    ],
+    "checks": [
+      "页数×份数×0.5，不能写死金额",
+      "屏幕与receipt.txt内容逐字相同",
+      "第二轮覆盖旧内容，文件无第一轮残留；提交.py与.txt"
+    ],
+    "hint": "先完成屏幕费用单，再把同样的两行用file=写入文件。",
+    "mode": "选做"
+  }
+]

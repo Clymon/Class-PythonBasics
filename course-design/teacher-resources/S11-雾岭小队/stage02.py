@@ -1,0 +1,9 @@
+"""第 2 关 · 石桥列阵 · 参考编队。"""
+from heroes import Hero
+
+
+def build_team():
+    guard = Hero("岩青", "战士", 24, 4)
+    scout = Hero("阿岚", "猎人", 12, 7)
+    return [guard, None, None,  # 前排 [0–2]
+            None, scout, None]  # 后排 [3–5]

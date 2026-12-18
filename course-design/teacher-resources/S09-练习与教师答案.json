@@ -1,0 +1,482 @@
+[
+  {
+    "id": "S09-01",
+    "section": 1,
+    "title": "按名字查分数",
+    "prompt": "给定字典 scores，输出 \"张三\" 的分数。\n输入：不需要输入。\n输出：一个整数。",
+    "filename": "s09_01.py",
+    "answer": "scores = {\"张三\": 90, \"李四\": 85}\nprint(scores[\"张三\"])",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：再查李四的分数。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "90\n",
+        "explanation": "用键 \"张三\" 取值，得 90。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "字典用键取值：scores[\"张三\"]。",
+    "extend": "拓展：再查李四的分数。",
+    "starter": "",
+    "level": "核心",
+    "template": "scores = {\"张三\": 90, \"李四\": 85}\n\n# 目标：按名字查分数\n# 提示：字典用键取值：scores[\"张三\"]。"
+  },
+  {
+    "id": "S09-02",
+    "section": 1,
+    "title": "查不到给默认值",
+    "prompt": "给定字典 scores，查 \"王五\" 的分数；没有这个人就输出 0。\n输入：不需要输入。\n输出：一个整数。",
+    "filename": "s09_02.py",
+    "answer": "scores = {\"张三\": 90, \"李四\": 85}\nprint(scores.get(\"王五\", 0))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：用 get 查张三，看默认值会不会生效。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "0\n",
+        "explanation": "get 第二个参数是查不到时的默认值。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "get(键, 默认值) 查不到就给默认值。",
+    "extend": "拓展：用 get 查张三，看默认值会不会生效。",
+    "starter": "",
+    "level": "核心",
+    "template": "scores = {\"张三\": 90, \"李四\": 85}\n\n# 目标：查不到给默认值\n# 提示：get(键, 默认值) 查不到就给默认值。"
+  },
+  {
+    "id": "S09-03",
+    "section": 1,
+    "title": "排错：键不存在",
+    "prompt": "下面的代码查一个不存在的人，报 KeyError。先原样运行看清报错，再改成用 get 输出 0。\n输入：不需要输入。\n输出：0。",
+    "filename": "s09_03.py",
+    "answer": "scores = {\"张三\": 90, \"李四\": 85}\nprint(scores.get(\"王五\", 0))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：对比 in 判断再取值。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "0\n",
+        "explanation": "键不存在时用 get 给默认值。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "字典没有这个键会报 KeyError；用 get 可以给默认值。",
+    "extend": "拓展：对比 in 判断再取值。",
+    "starter": "scores = {\"张三\": 90, \"李四\": 85}\nprint(scores[\"王五\"])",
+    "level": "拓展",
+    "template": "# 下面这段是错的：先原样运行，看清报错\nscores = {\"张三\": 90, \"李四\": 85}\nprint(scores[\"王五\"])\n\n# 再把它改成正确写法"
+  },
+  {
+    "id": "S09-04",
+    "section": 2,
+    "title": "新增一个人",
+    "prompt": "给定字典 scores，给 \"王五\" 加 78 分，再输出整个字典。\n输入：不需要输入。\n输出：加完后的字典。",
+    "filename": "s09_04.py",
+    "answer": "scores = {\"张三\": 90, \"李四\": 85}\nscores[\"王五\"] = 78\nprint(scores)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：再加一个人，分数随便。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "{'张三': 90, '李四': 85, '王五': 78}\n",
+        "explanation": "给新键赋值就是新增。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "scores[\"王五\"] = 78 就是新增。",
+    "extend": "拓展：再加一个人，分数随便。",
+    "starter": "",
+    "level": "核心",
+    "template": "scores = {\"张三\": 90, \"李四\": 85}\n\n# 目标：新增一个人\n# 提示：scores[\"王五\"] = 78 就是新增。"
+  },
+  {
+    "id": "S09-05",
+    "section": 2,
+    "title": "改分数",
+    "prompt": "给定字典 scores，把张三的分数改成 95，再输出。\n输入：不需要输入。\n输出：改完后的字典。",
+    "filename": "s09_05.py",
+    "answer": "scores = {\"张三\": 90, \"李四\": 85}\nscores[\"张三\"] = 95\nprint(scores)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：改完再查张三的分数。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "{'张三': 95, '李四': 85}\n",
+        "explanation": "键已存在就是修改。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "键存在时赋值就是改。",
+    "extend": "拓展：改完再查张三的分数。",
+    "starter": "",
+    "level": "核心",
+    "template": "scores = {\"张三\": 90, \"李四\": 85}\n\n# 目标：改分数\n# 提示：键存在时赋值就是改。"
+  },
+  {
+    "id": "S09-06",
+    "section": 2,
+    "title": "删掉一个人",
+    "prompt": "给定字典 scores，删掉 \"李四\"，再输出。\n输入：不需要输入。\n输出：删完后的字典。",
+    "filename": "s09_06.py",
+    "answer": "scores = {\"张三\": 90, \"李四\": 85}\ndel scores[\"李四\"]\nprint(scores)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：用 pop 删并拿到删掉的值。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "{'张三': 90}\n",
+        "explanation": "del 按键删。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "del scores[\"李四\"] 删键。",
+    "extend": "拓展：用 pop 删并拿到删掉的值。",
+    "starter": "",
+    "level": "拓展",
+    "template": "scores = {\"张三\": 90, \"李四\": 85}\n\n# 目标：删掉一个人\n# 提示：del scores[\"李四\"] 删键。"
+  },
+  {
+    "id": "S09-07",
+    "section": 2,
+    "title": "字典长度",
+    "prompt": "给定字典 scores，输出它有几对键值。\n输入：不需要输入。\n输出：一个整数。",
+    "filename": "s09_07.py",
+    "answer": "scores = {\"张三\": 90, \"李四\": 85}\nprint(len(scores))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：加一个人后再看长度。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "2\n",
+        "explanation": "2 对键值。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "len 数键值对个数。",
+    "extend": "拓展：加一个人后再看长度。",
+    "starter": "",
+    "level": "拓展",
+    "template": "scores = {\"张三\": 90, \"李四\": 85}\n\n# 目标：字典长度\n# 提示：len 数键值对个数。"
+  },
+  {
+    "id": "S09-08",
+    "section": 3,
+    "title": "遍历名字",
+    "prompt": "给定字典 scores，用 for 把每个名字单独输出一行。\n输入：不需要输入。\n输出：每行一个名字。",
+    "filename": "s09_08.py",
+    "answer": "scores = {\"张三\": 90, \"李四\": 85}\nfor name in scores:\n    print(name)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：只输出分数 >= 90 的名字。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "张三\n李四\n",
+        "explanation": "for 遍历拿到的是键。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "for name in scores: 拿到的是键。",
+    "extend": "拓展：只输出分数 >= 90 的名字。",
+    "starter": "",
+    "level": "核心",
+    "template": "scores = {\"张三\": 90, \"李四\": 85}\n\n# 目标：遍历名字\n# 提示：for name in scores: 拿到的是键。"
+  },
+  {
+    "id": "S09-09",
+    "section": 3,
+    "title": "遍历分数",
+    "prompt": "给定字典 scores，用 for 把每个分数单独输出一行。\n输入：不需要输入。\n输出：每行一个分数。",
+    "filename": "s09_09.py",
+    "answer": "scores = {\"张三\": 90, \"李四\": 85}\nfor v in scores.values():\n    print(v)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：求出最高分。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "90\n85\n",
+        "explanation": "values() 拿到所有值。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "scores.values() 拿到所有分数。",
+    "extend": "拓展：求出最高分。",
+    "starter": "",
+    "level": "核心",
+    "template": "scores = {\"张三\": 90, \"李四\": 85}\n\n# 目标：遍历分数\n# 提示：scores.values() 拿到所有分数。"
+  },
+  {
+    "id": "S09-10",
+    "section": 3,
+    "title": "名字和分数一起输出",
+    "prompt": "给定字典 scores，输出 \"名字：分数\" 两行。\n输入：不需要输入。\n输出：两行。",
+    "filename": "s09_10.py",
+    "answer": "scores = {\"张三\": 90, \"李四\": 85}\nfor name, score in scores.items():\n    print(name, score)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：改成 \"名字：分数\" 的格式。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "张三 90\n李四 85\n",
+        "explanation": "items() 同时拿键和值。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "items() 同时拿键和值。",
+    "extend": "拓展：改成 \"名字：分数\" 的格式。",
+    "starter": "",
+    "level": "核心",
+    "template": "scores = {\"张三\": 90, \"李四\": 85}\n\n# 目标：名字和分数一起输出\n# 提示：items() 同时拿键和值。"
+  },
+  {
+    "id": "S09-11",
+    "section": 3,
+    "title": "判断名字在不在",
+    "prompt": "给定字典 scores，判断 \"张三\" 在不在，输出 True/False。\n输入：不需要输入。\n输出：True 或 False。",
+    "filename": "s09_11.py",
+    "answer": "scores = {\"张三\": 90, \"李四\": 85}\nprint(\"张三\" in scores)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：判断 \"王五\" 在不在。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "True\n",
+        "explanation": "in 判断的是键。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "in 判断键在不在。",
+    "extend": "拓展：判断 \"王五\" 在不在。",
+    "starter": "",
+    "level": "拓展",
+    "template": "scores = {\"张三\": 90, \"李四\": 85}\n\n# 目标：判断名字在不在\n# 提示：in 判断键在不在。"
+  },
+  {
+    "id": "S09-12",
+    "section": 4,
+    "title": "总分与平均",
+    "prompt": "给定字典 scores，输出总分和平均分。\n输入：不需要输入。\n输出：两行。",
+    "filename": "s09_12.py",
+    "answer": "scores = {\"张三\": 90, \"李四\": 85}\ntotal = sum(scores.values())\nprint(\"总分：\", total)\nprint(\"平均：\", round(total / len(scores), 2))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：输出最高分的人和分数。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "总分： 175\n平均： 87.5\n",
+        "explanation": "values() 求和，再除以人数。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "先 sum(values())，再除以 len。",
+    "extend": "拓展：输出最高分的人和分数。",
+    "starter": "",
+    "level": "核心",
+    "template": "scores = {\"张三\": 90, \"李四\": 85}\n\n# 目标：总分与平均\n# 提示：先 sum(values())，再除以 len。"
+  },
+  {
+    "id": "S09-13",
+    "section": 4,
+    "title": "找出最高分的人",
+    "prompt": "给定字典 scores，输出分数最高的人的名字。\n输入：不需要输入。\n输出：一个名字。",
+    "filename": "s09_13.py",
+    "answer": "scores = {\"张三\": 90, \"李四\": 85}\nbest = \"\"\nfor name, score in scores.items():\n    if score > 0 or best == \"\":\n        pass\nprint(max(scores, key=scores.get))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：输出最高分和最低分的人。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "张三\n",
+        "explanation": "max 用 key 参数按值比较。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "挑战",
+    "first_step": "max(scores, key=scores.get) 按值找键。",
+    "extend": "拓展：输出最高分和最低分的人。",
+    "starter": "",
+    "level": "拓展",
+    "template": "scores = {\"张三\": 90, \"李四\": 85}\n\n# 目标：找出最高分的人\n# 提示：max(scores, key=scores.get) 按值找键。"
+  },
+  {
+    "id": "S09-14",
+    "section": 4,
+    "title": "电话簿查询",
+    "prompt": "给定电话簿字典 phone，查 \"张三\" 的号码；查不到输出 \"没有这个人\"。\n输入：不需要输入。\n输出：号码或提示。",
+    "filename": "s09_14.py",
+    "answer": "phone = {\"张三\": \"13800000001\", \"李四\": \"13800000002\"}\nprint(phone.get(\"张三\", \"没有这个人\"))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：改成查一个不存在的人，看提示。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "13800000001\n",
+        "explanation": "get 的默认值就是查不到时的提示。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "挑战",
+    "first_step": "get(名字, \"没有这个人\")。",
+    "extend": "拓展：改成查一个不存在的人，看提示。",
+    "starter": "",
+    "level": "拓展",
+    "template": "phone = {\"张三\": \"13800000001\", \"李四\": \"13800000002\"}\n\n# 目标：电话簿查询\n# 提示：get(名字, \"没有这个人\")。"
+  },
+  {
+    "id": "S09-15",
+    "section": 4,
+    "title": "选做：统计出现次数",
+    "prompt": "选做。给定名单 names（列表），统计每个名字出现几次并输出。\n输入：不需要输入。\n输出：每行 \"名字 次数\"。",
+    "filename": "s09_15.py",
+    "answer": "names = [\"张三\", \"李四\", \"张三\", \"王五\", \"张三\"]\ncount = {}\nfor n in names:\n    count[n] = count.get(n, 0) + 1\nfor k, v in count.items():\n    print(k, v)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：只输出出现 2 次以上的人。",
+    "statement_style": "problem",
+    "mode": "选做",
+    "cases": [
+      {
+        "input": [],
+        "output": "张三 3\n李四 1\n王五 1\n",
+        "explanation": "用 get 默认 0 再累加，是统计的常用写法。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "挑战",
+    "first_step": "用字典记次数：count[n] = count.get(n, 0) + 1。",
+    "extend": "拓展：只输出出现 2 次以上的人。",
+    "starter": "",
+    "level": "拓展",
+    "template": "names = [\"张三\", \"李四\", \"张三\", \"王五\", \"张三\"]\n\n# 目标：选做：统计出现次数\n# 提示：用字典记次数：count[n] = count.get(n, 0) + 1。"
+  }
+]

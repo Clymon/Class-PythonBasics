@@ -1,0 +1,203 @@
+Python第二讲｜教师参考答案与讲评
+2026-10-22。答案不进入学生HTML/TXT；所有数据均为虚构教学数据。
+
+S02-01 复习：资料袋费用
+
+price = float(input())
+count = int(input())
+print("总价：", price * count, "元")
+
+讲评：价格用float，数量用int；换输入仍正确，不写死总价。
+
+S02-02 装满多少盒彩笔
+
+pens = int(input())
+capacity = int(input())
+print("装满：", pens // capacity, "盒")
+print("剩余：", pens % capacity, "支")
+
+讲评：完整盒数用//，余数用%；整除时剩余为0。
+
+S02-03 实训活动分组
+
+people = int(input())
+size = int(input())
+print("需要组数：", (people + size - 1) // size)
+
+讲评：整除时不多加一组；不足一组也有一组；三组测试全部通过。
+
+S02-04 两块正方形展示板
+
+a = int(input())
+b = int(input())
+print("两板面积和：", a ** 2 + b ** 2)
+print("边长和的平方：", (a + b) ** 2)
+
+讲评：第一行是两个平方相加；第二行先相加再平方。
+
+S02-05 活动经费分步扣减
+
+balance = float(input())
+added = float(input())
+spent = float(input())
+balance += added
+print("补入后：", balance, "元")
+balance -= spent
+print("支出后：", balance, "元")
+
+讲评：必须使用+=和-=更新同一变量；负余额照常显示。
+
+S02-06 交换两组的编号
+
+first = int(input())
+second = int(input())
+first, second = second, first
+print("交换后：", first, second)
+
+讲评：使用同一条序列赋值交换；交换后两个原始值均保留。
+
+S02-07 两处领取台分别计数
+
+left = right = 0
+left += int(input())
+right += int(input())
+rows, columns = 2, 4
+print("左台：", left)
+print("右台：", right)
+print("座位：", rows * columns)
+
+讲评：同时使用多目标赋值和逐项赋值；左右计数分别更新。
+
+S02-08 整理采购算式
+
+total = (
+    12 * 3
+    + 8 * 2
+)
+
+other = 12 * 3 + \
+    8 * 2
+print(total)
+print(other)
+
+讲评：两种续行结果相同；反斜杠后不加字符；代码每行一条语句。
+
+S02-09 同一算式，两种运行方式
+
+print(2 + 3 * 4)
+print(eval("2 + 3 * 4"))
+
+讲评：控制台会显示表达式结果，文件式需print；文件中两行都显示14；只对题面固定常量使用eval。
+
+S02-10 报名人数是否达到要求
+
+count = int(input())
+minimum = int(input())
+print(count == minimum)
+print(count >= minimum)
+print(count > minimum)
+
+讲评：相等时>=为True，>为False；三组边界测试均通过。
+
+S02-11 成绩与出勤同时达标
+
+score = int(input())
+attendance = int(input())
+print(score >= 60 and attendance >= 80)
+
+讲评：两个条件均满足才True；两个门槛均含等号。
+
+S02-12 任一渠道报名成功
+
+online = int(input())
+onsite = int(input())
+registered = online > 0 or onsite > 0
+print(registered)
+print(not registered)
+
+讲评：任一渠道有记录即True；第二行取第一行的反值。
+
+S02-13 检查活动标题的关键词
+
+title = input()
+keyword = input()
+print(keyword in title)
+print(keyword not in title)
+
+讲评：检查子串，不用==替代；保持原大小写。
+
+S02-14 把平均用时舍入到两位
+
+first = float(input())
+second = float(input())
+average = (first + second) / 2
+print("平均用时：", round(average, 2), "分钟")
+
+讲评：先算两次用时的平均数；使用round，不要求固定两位显示。
+
+S02-15 班级团购是否超预算
+
+price = float(input())
+count = int(input())
+rate = float(input())
+budget = float(input())
+total = round(price * count * rate, 2)
+print("折后金额：", total, "元")
+print("预算内：", total <= budget)
+
+讲评：12.5元×4个×0.8＝40元，等于40元预算，输出True；10元×3个×0.9＝27元，超过26元预算，输出False；金额先用round处理，再比较；更换输入后无需改代码。
+
+S02-16 审查一段有问题的分组程序
+
+people = int(input())
+size = int(input())
+groups = (people + size - 1) // size
+print("需要组数：", groups)
+
+讲评：先修复文字参与整除的TypeError；整除时不能一律商加1；提交错误定位与三轮复测。
+
+S02-17 独立完成一张活动准备单
+
+title = input()
+people = int(input())
+size = int(input())
+budget = float(input())
+price = float(input())
+# 不足一组也需要一组
+groups = (people + size - 1) // size
+cost = people * price
+remaining = budget - cost
+print("活动：" + title)
+print("需要组数：", groups)
+print("材料支出：", cost, "元")
+print("剩余经费：", remaining, "元")
+print("预算内：", cost <= budget)
+
+讲评：人数整除和有余数时组数均正确；预算不足时显示负余额和False；至少一行#说明；两组数据不改源码。
+
+S02-18 选做：为活动准备单保存文件
+
+title = input()
+people = int(input())
+size = int(input())
+budget = float(input())
+price = float(input())
+# 不足一组也需要一组
+groups = (people + size - 1) // size
+cost = people * price
+remaining = budget - cost
+print("活动：" + title)
+print("需要组数：", groups)
+print("材料支出：", cost, "元")
+print("剩余经费：", remaining, "元")
+print("预算内：", cost <= budget)
+record = open("activity.txt", "w", encoding="utf-8")
+print("活动：" + title, file=record)
+print("需要组数：", groups, file=record)
+print("材料支出：", cost, "元", file=record)
+print("剩余经费：", remaining, "元", file=record)
+print("预算内：", cost <= budget, file=record)
+record.close()
+
+讲评：文件与屏幕相同；第二轮覆盖第一轮。
+

@@ -1,0 +1,2113 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="source-sha256" content="6c7d310fdf7046b26b55995875ff5f54064d9c58f0d32ea9232f020aa662fdca"><title>Python 进阶三件套：异常、文件与模块</title>
+<style>:root{--canvas:#f7f7f4;--ink:#26251e;--body:#5a5852;--accent:#f54e00;--line:#e6e5e0;--blue:#1d6feb}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#e6e5e0;color:var(--ink)}
+.viewport{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.deck{width:1280px;height:720px;position:relative;flex-shrink:0;transform-origin:center}.slide{display:none;position:absolute;inset:0;padding:30px 52px 78px;background:var(--canvas)}.slide.active{display:block}
+header{display:flex;justify-content:space-between;color:var(--body);font-size:16px;letter-spacing:2px;padding-bottom:15px;border-bottom:1px solid var(--line)}h1{font-size:46px;line-height:1.2;margin:20px 0 16px;letter-spacing:-1px}h2{font-size:18px;font-weight:600;margin:0 0 14px;color:var(--blue)}p{font-size:24px;line-height:1.5;margin:0 0 8px}.body{margin-bottom:12px;color:var(--body)}.split{display:grid;grid-template-columns:1.12fr 1fr;gap:24px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;min-height:220px}.panel .body{margin:0}.evidence{border-top:4px solid #1f8a65}
+pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:25px;line-height:1.55;white-space:pre-wrap;overflow-wrap:break-word;margin:0}.code{background:#1e1e1e;color:#f2f2ef;border-radius:8px;padding:20px;font-size:26px;line-height:1.55}.task{border-left:4px solid var(--accent);padding:9px 16px;margin-top:18px;background:#fff3eb}.task strong{font-size:18px;color:#bd3e00}.task p{font-size:24px;margin:5px 0 0}
+nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;background:#fff;border:1px solid var(--line);padding:7px 16px;border-radius:30px;white-space:nowrap}button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.35;cursor:default}#counter{font-size:16px;font-variant-numeric:tabular-nums;min-width:60px;text-align:center}button:focus-visible{outline:2px solid var(--blue);border-radius:6px}
+@media print{@page{size:landscape;margin:0}html,body{height:auto;overflow:visible;background:white}.viewport{display:block;position:static}.deck{transform:none!important;height:auto!important;width:1280px}.slide{position:relative;display:block!important;width:1280px;height:720px;break-after:page;page-break-after:always}nav{display:none}}
+/* 编程页型：代码保持逐行，输入、输出与异常通过文字及颜色共同区分。 */
+.numbered-code{background:#1e1e1e;color:#f2f2ef;border-radius:8px;padding:14px 0;font:24px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+.code-line{display:flex;white-space:pre;min-height:40px;padding-right:12px;border-left:4px solid transparent}.code-line code{font:inherit}.line-no{flex:0 0 42px;color:#969b9f;text-align:right;margin-right:16px;font-size:18px;user-select:none}.code-line.current,.code-line.changed{border-left-color:#ff9d5c;background:#593923}.code-line.current .line-no,.code-line.changed .line-no{color:#ffd8b8}
+.transcript-row{border-left:3px solid #1f8a65;padding:5px 0 5px 12px;margin-bottom:10px}.io-label{display:block;font-size:16px;font-weight:600;color:#1f7357;margin-bottom:3px}.transcript-row.input{border-color:#9b52c0}.input .io-label{color:#83429d}.transcript-row.prompt{border-color:#1d6feb}.prompt .io-label{color:#1d6feb}.transcript-row.error{border-color:#c64235}.error .io-label{color:#b7362b}.transcript pre{font-size:24px;line-height:1.4}.comparison .numbered-code{font-size:24px}.comparison-output{margin-top:16px}.comparison-output pre{font-size:26px;line-height:1.4}.step-label{font-size:24px;color:#ad3d00;margin-bottom:10px}.step-controls{display:flex;align-items:center;gap:14px;margin-top:10px}.step-controls button{font-size:18px;border:1px solid var(--line);background:white;border-radius:8px}.step-count,.step-hint{font-size:16px;color:var(--body)}.variables{margin-bottom:14px}.variables>div{display:flex;align-items:center;gap:20px;background:#f2f5f8;border-radius:6px;padding:8px 12px;font-size:24px}.variables code{color:#1d6feb}.layout-execution .panel,.layout-debug .panel{min-height:230px}.layout-debug .transcript pre{font-size:24px;line-height:1.35}.layout-debug .panel:first-child{display:flex;flex-direction:column;justify-content:center}.layout-debug .panel:first-child h2{margin-bottom:18px}.checklist label{display:flex;align-items:flex-start;gap:12px;font-size:24px;line-height:1.4;margin-bottom:14px}.checklist input{width:23px;height:23px;flex-shrink:0;margin-top:6px;accent-color:#1f8a65}.checklist input:checked+span{color:#1f7357}.layout-independent .body{margin-bottom:16px}.layout-comparison .task p,.layout-debug .task p{font-size:24px}.step-frame[hidden]{display:none}
+@media print{.step-frame[hidden]{display:none!important}.stepper .step-frame{display:none}.step-controls{display:none}}
+.layout-execution .transcript-row.prompt,.layout-execution .transcript-row.input{display:inline-block;vertical-align:top;width:48%}.layout-execution .transcript-row.output{margin-bottom:0}
+@media print{.stepper .step-frame.final-frame{display:block!important}.stepper .step-frame:not(.final-frame){display:none!important}}
+.code-line.linked{background:#233f55;border-left-color:#78b6e8}.transcript-row.linked{background:#edf5fc}.code-line:focus-visible{outline:2px solid #78b6e8;outline-offset:-2px}
+.programming .transcript:has(>.transcript-row:nth-child(4)){display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.layout-execution .panel{padding:16px}.layout-execution .task{margin-top:10px}.layout-execution .step-controls{margin-top:6px}
+.layout-debug .panel{padding:16px}.layout-debug .step-controls{margin-top:6px}.layout-debug .task{margin-top:10px}
+
+.transcript-row.target{border-style:dashed;border-color:#807d72}.target .io-label{color:#5a5852}
+
+.slide[data-page-type="example"] .task{display:flex;align-items:center;gap:16px;padding:10px 14px}.slide[data-page-type="example"] .task strong{white-space:nowrap}.slide[data-page-type="example"] .task p{margin:0}
+/* 知识讲解按信息关系选择结构，不套代码页的左右分栏。 */
+.knowledge-lead{margin:4px 0 22px;max-width:1160px}.knowledge-lead p{font-size:25px;line-height:1.55;color:var(--body)}
+.knowledge-caption{margin-top:20px;padding:12px 0;border-top:1px solid var(--line)}.knowledge-caption pre{font-family:inherit;font-size:24px;line-height:1.5;color:var(--body)}
+.knowledge-question{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;display:flex;gap:18px;align-items:flex-start}.knowledge-question strong{font-size:18px;color:#bd3e00;white-space:nowrap;padding-top:5px}.knowledge-question p{margin:0;font-size:24px;line-height:1.45}
+.concept-timeline{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin:28px 0 16px;padding:0;border-bottom:3px solid #cfcdc4;gap:36px}.concept-timeline li{position:relative;padding:0 0 24px}.concept-timeline li:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);bottom:-7px;left:0}.concept-timeline strong{display:block;font-size:56px;font-weight:750;letter-spacing:-2px;color:var(--ink);line-height:1.1;margin-bottom:8px}.concept-timeline span{font-size:24px;color:var(--body)}
+.concept-flow{list-style:none;display:flex;align-items:stretch;gap:28px;margin:26px 0;padding:0}.concept-flow li{position:relative;flex:1;min-width:0;border-top:3px solid #1d6feb;padding:16px 0 8px}.concept-flow li:not(:last-child):after{content:"→";position:absolute;right:-25px;top:34px;color:#8a929a;font-size:30px}.flow-index{display:block;color:#717a83;font-size:18px;letter-spacing:2px;margin-bottom:8px}.concept-flow strong{display:block;font-size:30px;line-height:1.4;max-width:100%;font-weight:650}
+.knowledge-table{border-collapse:collapse;width:100%;margin:20px 0;font-size:26px;text-align:left}.knowledge-table th{font-size:20px;color:#1d6feb;font-weight:600;padding:12px 18px;border-bottom:2px solid #cfcdc4}.knowledge-table td{padding:18px;border-bottom:1px solid var(--line);line-height:1.4}.knowledge-table th:first-child{width:27%}.knowledge-table th:nth-child(2){width:17%}.knowledge-table td:first-child{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#1d6feb}.knowledge-table tbody tr:last-child td{border-bottom:2px solid #cfcdc4}
+.indent-structure{margin:28px 0 18px;max-width:1040px}.indent-structure .numbered-code{font-size:32px;padding:24px 0}.indent-structure .code-line{min-height:58px}.indent-structure .line-no{flex-basis:54px;margin-right:24px;font-size:22px}.indent-structure .code-line code{position:relative}.indent-structure .code-line.indent-focus code:before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:4ch;border-right:3px solid #ff9d5c;background:#593923;pointer-events:none;z-index:0}.indent-structure .code-line.indent-focus code{isolation:isolate}.indent-structure .code-line.indent-focus code:before{z-index:-1}.structure-labels{display:flex;gap:28px;justify-content:space-between;padding:0 2px}.structure-labels span{font-size:24px;line-height:1.5;color:var(--body)}
+.reference-graph{display:block;width:100%;height:180px;margin:26px 0 12px}.reference-graph text{font-family:inherit;font-size:28px;fill:var(--ink)}.reference-graph .graph-stage{font-size:24px;fill:#1d6feb;font-weight:600}.reference-graph .graph-note{font-size:24px;fill:var(--body)}.reference-graph .name-node{fill:#edf4fd;stroke:#c9dcf5;stroke-width:2}.reference-graph .object-node{fill:white;stroke:#1f8a65;stroke-width:2}.reference-graph .unbound{stroke-dasharray:7 6;stroke:#8a929a;fill:none}.reference-graph g>path{fill:none;stroke:#1d6feb;stroke-width:2.5}
+.principle-lines{list-style:none;margin:28px 0;padding:0}.principle-lines li{display:flex;gap:28px;align-items:flex-start;padding:28px 0;border-bottom:1px solid var(--line)}.principle-lines li>span{font-size:50px;line-height:1;color:#c23f00;font-weight:700;flex:0 0 78px}.principle-lines p{font-size:30px;line-height:1.55;max-width:1000px}
+.map-lead{margin:16px 0 26px;max-width:1120px}.map-lead p{font-size:28px;line-height:1.6;color:var(--body)}.map-result{margin:30px 0;padding-top:20px;border-top:1px solid var(--line)}.map-result pre{font-family:inherit;font-size:28px;line-height:1.6}.layout-lesson-map .concept-flow{margin:38px 0}.layout-lesson-map .concept-flow strong{font-size:30px}.layout-lesson-map .knowledge-question{margin-top:24px}
+.recap-flow{list-style:none;margin:20px 0;padding:0}.recap-flow li{display:flex;gap:24px;align-items:flex-start;padding:10px 0;position:relative}.recap-flow li>span{font-size:20px;line-height:34px;border:1px solid #d1d8df;border-radius:50%;width:36px;text-align:center;flex:0 0 36px;background:var(--canvas);z-index:1;color:#1d6feb}.recap-flow li:not(:last-child):after{content:"";position:absolute;left:17px;top:44px;bottom:-10px;border-left:1px solid #cfd8e2}.recap-flow p{font-size:28px;line-height:1.4;margin:0}.recap-evidence{border-top:1px solid var(--line);padding-top:16px;margin-top:14px}.recap-evidence pre{font-size:24px;font-family:inherit;line-height:1.5}
+.practice-brief{padding:8px 0 18px;margin:12px 0;border-bottom:1px solid var(--line)}.practice-brief p{font-size:28px;line-height:1.55}.practice-evidence{padding:18px 24px;border-left:4px solid #1f8a65;background:white;margin-top:18px}.practice-evidence h2{font-size:18px;margin-bottom:10px}.practice-evidence pre{font-size:26px;line-height:1.5}
+
+.stacked-programming .panel{min-height:0}.stacked-record{margin-top:12px;border-left:3px solid #1f8a65;padding-left:16px}.stacked-record .transcript-row{margin:0;border:0;padding:0}.stacked-record pre{font-size:24px;line-height:1.4}.stacked-record .io-label{margin-bottom:4px}
+
+/* 中文短题：题面在上，样例输入/输出成对；完整多组测试放题卡。 */
+.exercise-samples{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px}
+.exercise-samples>div{background:white;border-top:3px solid #1f8a65;padding:16px 22px;border-radius:10px}
+.exercise-samples>.exercise-input{border-color:#83429d}
+.exercise-samples h2{font-size:18px;color:#1f7357;margin-bottom:10px}
+.exercise-input h2{color:#83429d}
+.exercise-samples pre{font-size:26px;line-height:1.45;white-space:pre-wrap}
+.exercise-checks{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px}
+.exercise-checks label{display:flex;align-items:flex-start;gap:8px;font-size:24px;line-height:1.35}
+.exercise-checks input{width:22px;height:22px;flex-shrink:0;margin-top:5px;accent-color:#1f8a65}
+.exercise-checks input:checked+span{color:#1f7357}
+.exercise-footnote{font-size:18px;color:#59615e;margin-top:12px}
+.layout-exercise .body p{font-size:26px;line-height:1.45}
+.layout-exercise .task p{font-size:24px}
+
+.exercise-samples.output-only{grid-template-columns:1fr}
+.exercise-input-help{font-size:18px;color:#59615e;margin:0 0 8px}
+/* 已确认D版：现行课堂页统一使用知识、操作、图示与明确提交。旧范本保持隔离。 */
+.clear-deck{--canvas:#fff;--ink:#182936;--body:#354e60;--blue:#27597e;--line:#c6d5e1}
+.clear-deck .slide{padding:27px 48px 82px;background:#fff}
+.clear-deck header{font-size:17px;letter-spacing:0;padding-bottom:12px;border:0}
+.clear-deck h1{font-size:46px;line-height:1.2;letter-spacing:0;margin:15px 0 22px;padding-bottom:18px;border-bottom:4px solid #2f658b}
+.clear-deck h2{font-size:25px;color:#27597e;margin:0 0 15px}
+.clear-deck h3{font-size:19px;color:#365c78;margin:0 0 8px}
+.clear-deck figure{margin:0}
+.clear-columns{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.clear-points,.clear-operation-list,.clear-standards{padding-left:29px;margin:0}
+.clear-points li,.clear-operation-list li,.clear-standards li{font-size:25px;line-height:1.5;margin-bottom:12px;padding-left:2px}
+.clear-standards li{font-size:24px;margin-bottom:7px}
+.clear-standards{padding-left:25px}.clear-deck .standard-title{margin-top:20px;margin-bottom:10px}
+.clear-diagram{padding:20px 18px;background:#f5f8fb;border:1px solid #d7e2eb;min-height:270px}
+.clear-diagram svg{width:100%;height:265px;display:block}
+.clear-diagram svg rect{fill:#fff;stroke:#8ba7bc;stroke-width:1.5}
+.clear-diagram svg text{font-family:inherit;font-size:24px;fill:#254f6e}
+.clear-diagram svg .syntax-big{font-family:Menlo,monospace;font-size:43px;fill:#182936}
+.clear-diagram svg path{fill:none;stroke:#6c859b;stroke-width:2}
+.clear-diagram figcaption{font-size:18px;text-align:center;color:#536e81;margin-top:12px;line-height:1.4}
+.clear-pairs>div{display:grid;grid-template-columns:1fr 30px 1.1fr;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #cddbe5;font-size:24px}
+.clear-pairs code{font-size:23px;white-space:nowrap}.clear-pairs strong{font-weight:500;font-size:24px}
+.clear-comment{display:flex;flex-direction:column;gap:23px;padding:14px 4px;font-size:25px;line-height:1.5}
+.clear-comment code{font-size:25px}.clear-comment span{font-size:24px;color:#536e81}
+.clear-explanation .clear-points{list-style:none;padding:0;margin-bottom:15px}
+.clear-explanation .clear-points li{font-size:24px;line-height:1.4;margin:0}
+.clear-operations{margin-bottom:18px}.clear-operations h2{font-size:20px;margin-bottom:8px}
+.clear-operations ol{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:12px;list-style-position:inside;padding:0}
+.clear-operations li{font-size:23px;line-height:1.45;margin:0}
+.clear-program{display:grid;grid-template-columns:1.14fr 86px 1fr;align-items:center;background:#f7f9fb;border:1px solid #cbd9e4;padding:18px 19px}
+.clear-source h2{font-size:21px;margin-bottom:10px}.clear-source .numbered-code{background:#1e1e1e;color:#f2f2ef;border-radius:8px;padding:12px 10px;font-size:25px;line-height:1.4}
+.clear-source .code-line{padding:0;gap:12px;line-height:1.4;grid-template-columns:22px 1fr}
+.clear-source .code-line code{font-size:25px;line-height:1.4;color:#f2f2ef}.clear-source .line-no{font-size:17px;color:#8b949e}
+.clear-run-arrow{text-align:center;font-size:22px;color:#2f658b}
+.clear-console pre,.clear-result pre{font-size:25px;line-height:1.4;white-space:pre-wrap;overflow-wrap:normal}
+.clear-input{border-bottom:1px solid #d1dce5;padding-bottom:12px;margin-bottom:12px}.clear-input h3{color:#704c85}
+.clear-input-help{font-size:18px;line-height:1.35;color:#536e81;margin-bottom:8px}
+.clear-result{border:1px solid #becfdd;align-self:start}.clear-result>h2{font-size:21px;background:#eaf0f5;padding:13px 19px;margin:0;border-bottom:1px solid #becfdd}
+.clear-result-body{padding:19px 20px}.clear-result-body>pre{font-family:inherit;font-size:28px;line-height:1.6}
+.clear-result-body .clear-output pre{font-family:inherit;font-size:28px;line-height:1.6}
+.clear-result-body.multi-input{display:grid;grid-template-columns:.62fr 1fr;gap:15px}
+.clear-result-body.multi-input .clear-input{border-bottom:0;border-right:1px solid #d1dce5;padding:0 12px 0 0;margin:0}
+.clear-result-body.multi-input .clear-output pre{font-size:26px;line-height:1.6}
+/* 实际操作使用有出处的官方原图，SVG仅控制局部显示，不改动原始截图。 */
+.operation-columns{display:grid;grid-template-columns:.84fr 1.45fr;gap:28px;align-items:start}
+.operation-columns .clear-points li,.operation-columns .clear-operation-list li{font-size:25px;line-height:1.5;margin-bottom:14px}
+.operation-gallery{border:1px solid #c5d5e3;background:#f7f9fb;padding:10px 12px 12px;min-width:0}
+.shot-tabs{display:flex;gap:8px;padding:0 0 9px;border-bottom:1px solid #d3dfe8;margin-bottom:8px}
+.shot-tabs button{font-size:19px;line-height:1.3;padding:7px 9px;color:#315c7c;border:1px solid #c0d1df;border-radius:3px;background:#fff}
+.shot-tabs button[aria-pressed=true]{color:white;background:#315f81;border-color:#315f81}
+.shot-frame[hidden]{display:none}.shot-frame svg{width:100%;height:278px;display:block;background:white}
+.shot-frame>a{display:block}.shot-caption{font-size:20px;line-height:1.4;margin:10px 0;color:#2c4d65}
+.operation-gallery figcaption{font-size:16px;color:#596e7d;line-height:1.4;margin-top:8px}
+.operation-gallery figcaption a{color:#4a6a81;text-decoration:underline;text-underline-offset:3px}
+@media print{.shot-tabs{display:none}.shot-frame[hidden]{display:none}}
+
+.shot-frame .shot-mark{fill:none;stroke:#db4d23;stroke-width:3;vector-effect:non-scaling-stroke;pointer-events:none}
+.shot-with-expected svg{height:185px}.shot-expected{border-left:3px solid #315f81;padding:8px 12px;margin:10px 0;background:white}.shot-expected h3{font-size:17px}.shot-expected pre{font-size:25px;line-height:1.4}
+.shot-source{font-size:16px;line-height:1.4;margin:6px 0;color:#596e7d}.shot-source a{color:inherit;text-decoration:underline}
+/* 实拍示范保留完整图片阅读空间，压缩重复说明的间距。 */
+.layout-clear-program .clear-explanation .clear-points{margin-bottom:10px}
+.layout-clear-program .clear-operations{margin-bottom:10px}
+.layout-clear-program .clear-operations h2{margin-bottom:5px}
+.layout-clear-program .clear-operations li{font-size:24px;line-height:1.3}
+.layout-clear-program .operation-gallery{padding:8px 12px}
+.layout-clear-program .shot-caption{margin:7px 0;font-size:19px;line-height:1.3}
+.layout-clear-program .operation-gallery figcaption{margin-top:5px}
+.clear-file-output{border-top:1px solid #c5d5e3;margin-top:14px;padding-top:12px}.clear-file-output pre{font-family:inherit;font-size:24px;line-height:1.5}
+
+.clear-result-body.multi-input.has-file .clear-input{grid-row:1 / 3}
+.clear-result-body.multi-input.has-file .clear-output,.clear-result-body.multi-input.has-file .clear-file-output{grid-column:2}
+.clear-result-body.multi-input.has-file .clear-file-output{margin-top:0}
+/* 练习页：左下角固定红色「关键行填空」按钮，点开骨架占满左栏、按钮原地不动并变「返回」。 */
+.fill-widget{position:static}
+.fill-toggle{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fill-btn{position:absolute;left:48px;bottom:22px;z-index:7;display:inline-flex;align-items:center;gap:7px;cursor:pointer;background:#c0392b;color:#fff;font-size:19px;font-weight:600;padding:8px 14px;border-radius:8px;user-select:none;box-shadow:0 2px 5px rgba(24,41,54,.28)}
+.fill-btn::before{content:"＋";font-weight:700}
+.fill-btn--close::before{content:"⟵"}
+.fill-btn--close{display:none}
+.fill-toggle:checked ~ .fill-btn--open{display:none}
+.fill-toggle:checked ~ .fill-btn--close{display:inline-flex}
+.fill-panel{display:none;position:absolute;left:48px;top:190px;bottom:76px;width:calc(50% - 48px);z-index:5}
+.fill-toggle:checked ~ .fill-panel{display:block}
+.fill-panel pre{height:100%;box-sizing:border-box;overflow:auto;margin:0;background:#2b2b2b;color:#a9b7c6;border:1px solid #7a2a22;border-left:4px solid #c0392b;border-radius:6px;padding:14px 16px;font:21px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+.fill-panel .py-k{color:#cc7832}
+.fill-panel .py-f{color:#ffc66d}
+.fill-panel .py-s{color:#6a8759}
+.fill-panel .py-n{color:#6897bb}
+.fill-panel .py-c{color:#808080;font-style:italic}
+.fill-panel .py-b{color:#ff9e91;background:#5a231c;border-radius:3px;padding:0 3px}
+.layout-clear-exercise .clear-columns>section:has(.fill-toggle:checked)>:not(.fill-widget){display:none}
+/* 章节扉页：深色版面 + 大号节号 + 提示语 + 配图，用于引起注意而非讲知识。 */
+.layout-clear-hero .hero-block{display:grid;grid-template-columns:1.15fr .85fr;background:#16232f;border-radius:16px;overflow:hidden;margin-top:6px;min-height:452px}
+.layout-clear-hero .hero-left{padding:28px 38px;display:flex;flex-direction:column;justify-content:center}
+.layout-clear-hero .hero-num{font-size:132px;font-weight:800;line-height:.85;color:transparent;-webkit-text-stroke:2.5px #f54e00;letter-spacing:-4px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.layout-clear-hero .hero-kicker{font-size:15px;letter-spacing:3px;color:#f54e00;font-weight:700;margin:12px 0 12px}
+.layout-clear-hero .hero-teaser{font-size:27px;line-height:1.4;color:#eef4fa;margin:0 0 20px;max-width:560px}
+.layout-clear-hero .hero-chips{display:flex;flex-wrap:wrap;gap:9px}
+.layout-clear-hero .hero-chips span{font-size:17px;padding:6px 13px;border-radius:18px;background:rgba(255,255,255,.07);color:#cfe0ee;border:1px solid rgba(255,255,255,.18)}
+.layout-clear-hero .hero-art{display:flex;align-items:center;justify-content:center;padding:14px}
+.layout-clear-hero .hero-art svg{width:100%;height:auto;max-height:360px;display:block}
+/* 待审查/待改代码：练习页右栏展示要改的原始代码。 */
+.review-code{padding:12px 20px;background:#fdf4f2;border-bottom:1px solid #ecd6d1}
+.review-code h3{font-size:15px;color:#b0362a;margin:0 0 6px}
+.review-code pre{font:18px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;margin:0;color:#1d2b38}
+/* 第三讲示例代码较长：压缩代码行高与字号，保证与说明同屏。 */
+.layout-clear-program .clear-source .code-line{min-height:0}
+.layout-clear-program .clear-source .numbered-code{font-size:20px;line-height:1.35}
+.layout-clear-program .clear-source .code-line code{font-size:20px;line-height:1.35}
+/* 完整题干直接上屏；不重复显示压缩步骤和同义完成标准。 */
+.exercise-requirements{padding-left:29px;margin:0}
+.exercise-requirements li{font-size:24px;line-height:1.4;margin:0 0 9px;padding-left:2px;overflow-wrap:anywhere}
+.exercise-runs.operation-gallery{padding:0;min-width:0;background:white}
+.exercise-runs .shot-tabs{padding:9px 12px;margin:0;flex-wrap:wrap;gap:6px}
+.exercise-runs .shot-tabs button{font-size:18px;padding:6px 8px}
+.exercise-run-help{font-size:18px;line-height:1.35;color:#536e81;padding:8px 16px 0;margin:0}
+.exercise-runs .clear-result-body{padding:12px 16px}
+.exercise-runs .clear-output pre{font-size:24px!important;line-height:1.4!important}
+.exercise-runs .clear-input pre{font-size:24px;line-height:1.4}
+.exercise-runs .review-code pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:24px;line-height:1.3}
+.exercise-runs .clear-file-output p{font-size:24px;line-height:1.4;margin:0}
+.problem-statement{grid-template-columns:1.1fr .9fr}
+.problem-statement .exercise-requirements{list-style:none;padding:0}
+.problem-statement .exercise-requirements li{padding:0;margin-bottom:9px;font-size:24px;line-height:1.35}
+.exercise-explanation{padding:12px 16px;border-top:1px solid #cbd9e4;background:#f5f8fb}
+.exercise-explanation p{margin:0;font-size:24px;line-height:1.4}
+/* 完整题面的示例区保持24px正文，减少容器留白以容纳逐例解释。 */
+.problem-examples>h2{padding:8px 12px;line-height:1.2}
+.problem-examples .shot-tabs{padding:6px 8px}
+.problem-examples .shot-tabs button{padding:4px 6px}
+.problem-examples .exercise-run-help{padding:4px 12px 0;line-height:1.2}
+.problem-examples .clear-result-body{padding:8px 12px}
+.problem-examples .clear-input pre,.problem-examples .clear-output pre{font-size:24px!important;line-height:1.25!important}
+.problem-examples .exercise-explanation{padding:8px 12px}
+.problem-examples .exercise-explanation p{font-size:24px;line-height:1.25}
+.prompt-emphasis{font-weight:750}
+.prompt-emphasis--key{color:#174f7c}
+.prompt-emphasis--rule{color:#963b0c;background:#fff0da;border-radius:3px}
+.prompt-emphasis--success{color:#156246}
+.lesson-board .clear-points{padding-left:28px;margin-bottom:18px}
+.lesson-board .clear-points li{font-size:24px;line-height:1.4;margin-bottom:8px}
+.lesson-evidence{display:block}
+.lesson-evidence.with-code{display:grid;grid-template-columns:.95fr 1.15fr;gap:26px;align-items:start}
+.lesson-code .numbered-code{font-size:24px;line-height:1.4;padding:12px 0}
+.lesson-code .code-line{min-height:34px;gap:5px}
+.lesson-code .line-no{font-size:16px;flex-basis:25px;margin-right:6px}
+.lesson-table{border-collapse:collapse;width:100%;font-size:24px;line-height:1.35;background:#fff}
+.lesson-table th,.lesson-table td{border:1px solid #c8d7e3;text-align:left;padding:10px 12px}
+.lesson-table th{color:#235775;background:#eaf1f7;font-weight:700}
+.lesson-note{margin-top:14px;font-size:24px;line-height:1.35;color:#8e3d12}
+.layout-clear-live-demo .clear-explanation .clear-points{margin:0 0 10px;list-style:none;padding:0}
+.layout-clear-live-demo .clear-explanation li{font-size:24px;line-height:1.35;margin:0}
+.layout-clear-live-demo .clear-operations{margin-bottom:8px}
+.layout-clear-live-demo .clear-operations h2{font-size:18px;margin:0 0 5px}
+.layout-clear-live-demo .clear-operations ol{display:block;padding-left:26px}
+.layout-clear-live-demo .clear-operations li{font-size:24px;line-height:1.35;margin:0}
+.layout-clear-live-demo .operation-gallery{padding:8px 12px}
+.layout-clear-live-demo .shot-tabs{margin-bottom:5px;padding-bottom:5px}
+.layout-clear-live-demo .shot-tabs button{font-size:18px;padding:5px 8px}
+.layout-clear-live-demo .shot-caption{font-size:20px;line-height:1.3;margin:6px 0}
+.layout-clear-live-demo .operation-gallery figcaption{font-size:16px;line-height:1.2;margin-top:4px}
+.layout-clear-live-demo .teaching-explanation .clear-points{margin-bottom:8px}
+.layout-clear-live-demo .teaching-explanation li{font-size:24px;line-height:1.35;margin-bottom:5px}
+.layout-clear-live-demo .teaching-run{font-size:24px;line-height:1.3;margin:0 0 8px;color:#35576e}
+@media print{.prompt-emphasis{font-weight:800}.prompt-emphasis--rule{text-decoration:underline}}
+@media print{
+ .complete-exercise{display:block}
+ .complete-exercise .fill-widget{display:none}
+ .complete-exercise .exercise-runs{margin-top:18px}
+ .complete-exercise [data-shot-frame][hidden]{display:block!important}
+ .complete-exercise [data-shot-frame]{break-inside:avoid;border-top:1px solid #cbd9e4}
+ .slide:has(.complete-exercise){height:auto;min-height:720px}
+ .complete-exercise>section:has(.fill-toggle:checked)>:not(.fill-widget){display:block!important}
+}
+/* 第五讲长代码/长输出：压缩字号，保证同屏不越界。 */
+.clear-program.long-code .clear-source .numbered-code{font-size:18px;line-height:1.28}
+.clear-program.long-code .clear-source .code-line{min-height:0;line-height:1.28}
+.clear-program.long-code .clear-source .code-line code{font-size:18px;line-height:1.28}
+.clear-program.long-out .clear-console pre{font-size:21px;line-height:1.3}
+.clear-result.long-out .clear-output pre{font-size:20px;line-height:1.25}
+.clear-result.long-out .clear-result-body{padding:12px 16px}
+/* 第五讲极长代码/长输出：进一步压缩并隐藏次要提示。 */
+.clear-result.long-out .exercise-run-help{display:none}
+.clear-result.long-out .clear-output pre{font-size:18px;line-height:1.25}
+.clear-program.long-code .clear-source .numbered-code{font-size:17px;line-height:1.24}
+.clear-program.long-code .clear-source .code-line{min-height:0;line-height:1.24}
+.clear-program.long-code .clear-source .code-line code{font-size:17px;line-height:1.24}
+.clear-result.long-out>h2{padding:8px 16px;font-size:19px}
+.clear-result.long-out .clear-result-body{padding:8px 12px}
+.clear-result.long-out .clear-output pre{font-size:16px;line-height:1.2}
+.clear-result.long-out .exercise-explanation{font-size:17px;line-height:1.3;margin:4px 0 0}
+.clear-result.long-out .exercise-explanation{display:none}
+/* 形象配图：网格与试除图 */
+.grid-figure,.trial-figure{width:100%;height:auto;max-height:250px;display:block}
+.grid-figure .grid-cell{fill:#fff;stroke:#8ba7bc;stroke-width:2}
+.grid-figure .grid-star{fill:#fff3e0;stroke:#c06a1e}
+.grid-figure text{font:22px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#254f6e}
+.trial-figure .trial-n{font:bold 56px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#182936}
+.trial-figure .trial-label{font:18px sans-serif;fill:#536e81}
+.trial-figure .trial-div{fill:#fff;stroke:#8ba7bc;stroke-width:2}
+.trial-figure .trial-div text{font:24px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#254f6e;text-anchor:middle}
+.trial-figure .trial-hit{fill:#fdecea;stroke:#c0392b;stroke-width:3}
+.trial-figure .trial-x{font:30px sans-serif;fill:#c0392b}
+.trial-figure .trial-ok{font:18px sans-serif;fill:#1f8a65}
+.trial-figure .trial-bad{font:18px sans-serif;fill:#c0392b}
+
+/* 代码统一黑底 + 语法配色 */
+.py-k{color:#cc7832}
+.py-f{color:#ffc66d}
+.py-s{color:#6a8759}
+.py-n{color:#6897bb}
+.py-c{color:#808080;font-style:italic}
+.numbered-code .py-b{color:#ffc66d}
+.clear-program.long-code .clear-source .numbered-code{padding:6px 8px}
+.clear-program.long-code .clear-source .numbered-code{font-size:16px;line-height:1.22;padding:4px 8px}
+.clear-program.long-code .clear-source .code-line code{font-size:16px;line-height:1.22}
+.layout-clear-program .clear-operations{margin-bottom:6px}
+.layout-clear-program .clear-operations h2{font-size:18px;margin-bottom:3px}
+.layout-clear-program .clear-operations ol{line-height:1.2}
+.layout-clear-program .clear-explanation .clear-points{margin-bottom:6px}
+.layout-clear-program .clear-explanation .clear-points{margin-bottom:0}
+/* 教材插图式示范页：大图在前，文字与代码缩小到侧栏 */
+.demo-illustrated{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+.demo-art{background:#fff;border:1px solid #d6e2eb;border-radius:18px;padding:20px;display:flex;align-items:center;justify-content:center;min-height:430px}
+.demo-art svg{width:100%;height:auto;max-height:430px}
+.demo-side{display:flex;flex-direction:column;gap:14px}
+.demo-side .clear-explanation .clear-points{margin:0}
+.demo-side .clear-points li{font-size:25px;line-height:1.45}
+.demo-side .clear-operations{margin:0}
+.demo-side .clear-operations h2{font-size:18px;margin:0 0 4px}
+.demo-side .clear-operation-list li{font-size:21px;line-height:1.35}
+.demo-code h3{font-size:18px;color:#536e81;margin:0 0 6px}
+.demo-code .numbered-code{font-size:18px;line-height:1.3;padding:10px}
+.demo-code .clear-source{display:none}
+.demo-illustrated{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+.demo-main{display:flex;flex-direction:column;gap:16px}
+.demo-art{min-height:300px;padding:16px}
+.demo-art svg{max-height:300px}
+.demo-side{gap:14px}
+.demo-side .clear-points li{font-size:23px;line-height:1.4}
+.demo-code .numbered-code{font-size:16px;line-height:1.28;padding:10px}
+.demo-code .code-line code{font-size:16px;line-height:1.28}
+.demo-art{min-height:0;padding:12px}
+.demo-art svg{max-height:280px}
+.demo-code .numbered-code{font-size:15px;line-height:1.25;padding:8px}
+.demo-code .code-line code{font-size:15px;line-height:1.25}
+.demo-side .clear-operation-list li{font-size:21px;line-height:1.3}
+.demo-code .numbered-code{font-size:15px;line-height:1.25;padding:8px 0}
+.demo-code .numbered-code .code-line{min-height:0;padding-right:8px;line-height:1.25}
+.demo-code .numbered-code .code-line code{font-size:15px;line-height:1.25}
+.demo-code .numbered-code .line-no{flex:0 0 26px;margin-right:8px;font-size:13px}
+.grid-figure .grid-row-label{font:15px sans-serif;fill:#536e81}
+.grid-figure .grid-badge{fill:#27597e}
+.grid-figure .grid-badge-text{font:bold 15px sans-serif;fill:#fff;text-anchor:middle}
+.demo-illustrated{display:grid;grid-template-columns:1.3fr .7fr;gap:44px;align-items:center}
+.demo-art{min-height:0;padding:16px}
+.demo-art svg{max-height:360px}
+.demo-code .numbered-code{font-size:16px;line-height:1.3;padding:10px 0}
+.demo-code .numbered-code .code-line{min-height:0;padding-right:10px;line-height:1.3}
+.demo-code .numbered-code .code-line code{font-size:16px;line-height:1.3}
+.demo-code h3{font-size:17px;color:#536e81;margin:0 0 8px}
+.demo-illustrated{display:flex;flex-direction:column;gap:16px;align-items:center}
+.demo-art{width:100%;max-height:372px;padding:8px;border:0;background:transparent;display:flex;align-items:center;justify-content:center}
+.demo-art svg{max-height:372px;max-width:100%;width:auto;height:372px}
+.demo-code{width:100%;max-width:700px}
+.demo-code h3{font-size:16px;color:#536e81;margin:0 0 6px}
+.demo-code .numbered-code{font-size:15px;line-height:1.28;padding:8px 0}
+.demo-code .numbered-code .code-line{min-height:0;padding-right:10px;line-height:1.28}
+.demo-code .numbered-code .code-line code{font-size:15px;line-height:1.28}
+.demo-art-only{display:flex;align-items:center;justify-content:center;min-height:470px}
+.demo-art-only svg{max-height:470px;max-width:100%;width:auto;height:470px}
+.demo-caption{text-align:center;font-size:24px;line-height:1.4;color:#27597e;margin:8px 0 0;font-weight:600}
+.demo-art-only{min-height:415px}
+.demo-art-only svg{max-height:415px;height:415px}
+.nest-figure{width:100%;height:auto;max-height:440px;display:block}
+.nest-outer{fill:#f7fbfe;stroke:#27597e;stroke-width:2}
+.nest-label{font:bold 21px sans-serif;fill:#27597e}
+.nest-count{font:15px sans-serif;fill:#536e81}
+.nest-item{fill:#fff;stroke:#8ba7bc;stroke-width:2}
+.nest-badge{font:bold 20px sans-serif;fill:#27597e}
+.nest-text{font:22px sans-serif;fill:#182936}
+.nest-arrow{stroke:#f54e00;stroke-width:3}
+.nest-note{font:16px sans-serif;fill:#f54e00}
+.code-figure{max-width:720px;margin:0 auto}
+.code-figure .numbered-code{font-size:22px;line-height:1.4;padding:14px 0}
+.code-figure .code-line{min-height:0}
+.code-figure .code-line code{font-size:22px;line-height:1.4}
+.code-concept{display:flex;flex-direction:column;align-items:center;gap:18px}
+.code-concept .clear-explanation{width:100%}
+.code-concept .clear-points{display:flex;gap:44px;justify-content:center;margin:0}
+.code-concept .clear-points li{font-size:24px;line-height:1.4}
+.code-concept figure{width:100%;max-width:820px;margin:0}
+.code-concept figcaption{text-align:center;font-size:24px;font-weight:600;color:#27597e;margin-top:10px}
+.code-concept{min-height:440px;justify-content:center}
+.code-concept .clear-points{flex-direction:column;gap:8px;align-items:center}
+.code-concept figure{width:100%;max-width:880px;margin:0;height:auto;background:transparent;border:0;padding:0}
+.code-figure{max-width:880px}
+.code-figure .numbered-code{font-size:25px;line-height:1.45;padding:20px 0}
+.code-figure .code-line{min-height:0}
+.code-figure .code-line code{font-size:25px;line-height:1.45}
+.code-concept figcaption{text-align:center;font-size:25px;font-weight:700;color:#27597e;margin-top:12px}
+.demo-lead{font-size:26px;line-height:1.45;text-align:center;margin:0 0 12px;color:#182936}
+/* 概念页：编辑部式定义列表，左对齐 + 细线分隔 */
+.code-concept{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center;min-height:0}
+.concept-text{min-width:0}
+.concept-lead{font-size:29px;font-weight:700;line-height:1.5;margin:0 0 20px;color:#182936}
+.concept-list{margin:0;padding:0}
+.concept-row{display:grid;grid-template-columns:92px 1fr;gap:18px;padding:15px 0;border-top:1px solid #e2ecf4}
+.concept-row:last-child{border-bottom:1px solid #e2ecf4}
+.concept-row dt{font-size:15px;font-weight:800;color:#7f98ab;letter-spacing:.1em;padding-top:5px}
+.concept-row dd{margin:0;font-size:23px;line-height:1.5;color:#25404f}
+.code-concept figure{width:100%;margin:0;height:auto;background:transparent;border:0;padding:0}
+.code-concept figcaption{text-align:center;font-size:23px;font-weight:700;color:#27597e;margin-top:12px}
+.code-concept .code-figure{max-width:100%}
+.code-concept .code-figure .numbered-code{font-size:22px;line-height:1.42;padding:18px 0}
+.code-concept .code-figure .code-line{min-height:0}
+.code-concept .code-figure .code-line code{font-size:22px;line-height:1.42}
+.code-concept{min-height:476px;align-content:center}
+/* Cal.com DESIGN.md tokens（VoltAgent/awesome-design-md, MIT） */
+:root{
+  --cal-ink:#111111;--cal-body:#374151;--cal-muted:#6b7280;--cal-muted-soft:#898989;
+  --cal-hairline:#e5e7eb;--cal-hairline-soft:#f3f4f6;
+  --cal-canvas:#ffffff;--cal-surface-soft:#f8f9fa;--cal-surface-card:#f5f5f5;
+  --cal-accent:#3b82f6;--cal-success:#10b981;--cal-warning:#f59e0b;
+  --cal-radius-lg:12px;--cal-radius-md:8px;
+}
+/* 概念页按 Cal 的 title/body/caption 与 hairline 重排 */
+.code-concept .concept-row{grid-template-columns:104px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--cal-hairline)}
+.code-concept .concept-row:last-child{border-bottom:1px solid var(--cal-hairline)}
+.code-concept .concept-row dt{font-size:13px;font-weight:600;letter-spacing:0;color:var(--cal-muted);padding-top:7px}
+.code-concept .concept-row dd{margin:0;font-size:21px;line-height:1.55;color:var(--cal-body)}
+.code-concept .concept-lead{font-size:30px;font-weight:600;letter-spacing:-.6px;color:var(--cal-ink)}
+.code-concept figcaption{font-size:16px;font-weight:600;color:var(--cal-ink);margin-top:14px}
+.code-concept .code-figure .numbered-code{background:#101010;border-radius:12px;padding:18px 0}
+/* S06 分层：层级徽标、第一步、拓展 */
+.tier-badge{display:inline-block;margin-left:10px;padding:3px 12px;border-radius:9999px;font-size:15px;font-weight:700;vertical-align:middle}
+.tier-基础{background:#e5e7eb;color:#374151}
+.tier-进阶{background:#dbeafe;color:#1d4ed8}
+.tier-挑战{background:#ffedd5;color:#c2410c}
+.first-step{margin:10px 0 0;padding:10px 14px;border-left:4px solid #3b82f6;background:#f8f9fa;border-radius:0 8px 8px 0;font-size:19px;line-height:1.5;color:#374151}
+.first-step b,.extend-line b{margin-right:8px;color:#1d4ed8;font-size:16px}
+.extend-line{margin:12px 0 0;padding:10px 14px;border-left:4px solid #f59e0b;background:#fffbeb;border-radius:0 8px 8px 0;font-size:19px;line-height:1.5;color:#374151}
+.clear-result-body.multi-input .clear-input pre{font-size:20px;line-height:1.25}
+.problem-examples .clear-result-body.multi-input .clear-input pre{font-size:20px!important;line-height:1.25!important}
+/* 成品体验与路线图 */
+.terminal-box{background:#0f1115;border-radius:14px;padding:24px 28px;font:21px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#e6edf3;max-width:820px;margin:0 auto;text-align:left}
+.terminal-line{white-space:pre-wrap}
+.step-map{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px;margin:0 auto}
+.step-card{display:flex;align-items:center;gap:14px;background:#f8f9fa;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px}
+.step-no{flex:0 0 34px;height:34px;border-radius:9999px;background:#27597e;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step-label{font-size:22px;font-weight:600;color:#111}
+.step-card.done .step-no{background:#10b981}
+.step-map{grid-template-columns:repeat(2,1fr)}
+.step-label{white-space:nowrap}
+
+/* ===== 瑞士暖纸 × 极简 Keynote 设计语言 ===== */
+:root {
+  --paper: #f6f4ef;
+  --paper-alt: #efeae0;
+  --surface: #ffffff;
+  --ink: #111315;
+  --ink-2: #3f4246;
+  --muted: #76746e;
+  --hairline: rgba(17, 19, 21, 0.11);
+  --hairline-strong: rgba(17, 19, 21, 0.22);
+
+  --accent: #e84c1e;
+  --accent-soft: #f9ebe6;
+  --c1: #d9381e;
+  --c2: #0f766e;
+  --c3: #2845b8;
+  --ok: #12714a;
+  --ok-soft: #e7f4ee;
+  --err: #c92a2a;
+  --err-soft: #fbeceb;
+
+  --dark-bg: #111318;
+  --code-bg: #15181e;
+  --code-fg: #e7ebf0;
+}
+
+body {
+  background: #e3dfd7;
+  color: var(--ink);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.slide {
+  background: var(--paper);
+  padding: 28px 64px 70px;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+.slide.active { display: flex; }
+.slide > header { display: none; }
+
+/* 极简眉标：纯文字 + 编号，不占视觉重量 */
+.sp-kicker {
+  order: -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+.sp-kicker .ch-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 9px;
+  vertical-align: 1px;
+}
+.slide[data-ch="1"] .sp-kicker .ch-dot { background: var(--c1); }
+.slide[data-ch="2"] .sp-kicker .ch-dot { background: var(--c2); }
+.slide[data-ch="3"] .sp-kicker .ch-dot { background: var(--c3); }
+
+/* 标题拥有绝对视觉主导权 */
+.slide h1 {
+  margin: 0 0 10px;
+  font-size: 38px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+.sp-lead {
+  margin: 0 0 14px;
+  font-size: 18px;
+  line-height: 1.46;
+  color: var(--ink-2);
+  max-width: 980px;
+  flex: 0 0 auto;
+}
+.sp-inline {
+  font: 600 0.88em/1.1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: rgba(17, 19, 21, 0.065);
+  color: var(--ink);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.sp-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* 底部极简思考条：只用一条细横线，不再套彩色背景盒 */
+.sp-prompt {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+  font-size: 15.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+.sp-prompt strong {
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  white-space: nowrap;
+  font-weight: 800;
+}
+.slide[data-ch="2"] .sp-prompt strong { color: var(--c2); }
+.slide[data-ch="3"] .sp-prompt strong { color: var(--c3); }
+
+/* ===== 深色哑光封面与章扉页 ===== */
+.slide[data-page-type="cover"] {
+  background: radial-gradient(circle at 82% 24%, rgba(232, 76, 30, 0.16), transparent 46%),
+              linear-gradient(155deg, #101216 0%, #161920 100%);
+  color: #f6f4ef;
+}
+.slide[data-theme="crimson"] {
+  background: radial-gradient(circle at 84% 28%, rgba(217, 56, 30, 0.24), transparent 46%),
+              linear-gradient(155deg, #120f11 0%, #1c1317 100%);
+}
+.slide[data-theme="emerald"] {
+  background: radial-gradient(circle at 84% 28%, rgba(15, 118, 110, 0.28), transparent 46%),
+              linear-gradient(155deg, #0d1414 0%, #111e1d 100%);
+}
+.slide[data-theme="indigo"] {
+  background: radial-gradient(circle at 84% 28%, rgba(40, 69, 184, 0.30), transparent 46%),
+              linear-gradient(155deg, #0e111a 0%, #141a2b 100%);
+}
+.slide[data-page-type="cover"] .sp-kicker { color: rgba(246, 244, 239, 0.52); }
+.slide[data-page-type="cover"] h1 {
+  color: #ffffff;
+  font-size: 52px;
+  line-height: 1.08;
+  margin: 12px 0 14px;
+}
+.slide[data-page-type="cover"] .sp-lead {
+  color: rgba(246, 244, 239, 0.72);
+  font-size: 20px;
+  max-width: 780px;
+}
+.slide[data-page-type="cover"] .sp-inline {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.slide[data-page-type="cover"] .sp-prompt {
+  border-top-color: rgba(255, 255, 255, 0.14);
+  color: rgba(246, 244, 239, 0.68);
+}
+.slide[data-page-type="cover"] .sp-prompt strong { color: #ff8c61; }
+
+/* 实训页：低饱和暖羊皮纸 */
+.slide[data-page-type="practice"] {
+  background: #f3ece1;
+}
+
+/* ===== 极简暗室代码块 ===== */
+.sp-code {
+  margin: 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 12px 0;
+  font: 16px/1.44 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow: auto;
+  box-shadow: 0 12px 28px rgba(17, 19, 21, 0.12);
+}
+.sp-code.compact { font-size: 14.5px; line-height: 1.38; padding: 10px 0; }
+.sp-code.mini { font-size: 13.5px; line-height: 1.34; padding: 9px 0; }
+.sp-code-line {
+  display: block;
+  padding: 1px 16px 1px 6px;
+  border-left: 3px solid transparent;
+  white-space: pre;
+}
+.sp-code-line.hl {
+  background: rgba(232, 76, 30, 0.16);
+  border-left-color: var(--accent);
+}
+.sp-ln {
+  display: inline-block;
+  width: 28px;
+  text-align: right;
+  padding-right: 10px;
+  color: #555c68;
+  font-size: 12.5px;
+  user-select: none;
+}
+.tok-k { color: #f28b72; font-weight: 600; }
+.tok-b { color: #7dc4e4; }
+.tok-f { color: #eed49f; }
+.tok-s { color: #a6da95; }
+.tok-n { color: #8aadf4; }
+.tok-c { color: #6e7681; font-style: italic; }
+.tok-blank {
+  display: inline-block;
+  background: rgba(232, 76, 30, 0.25);
+  color: #ffbfa8;
+  border-bottom: 2px solid #ff7b54;
+  padding: 0 5px;
+  font-weight: 700;
+}
+
+.sp-out {
+  background: #1c2026;
+  color: #d8efe4;
+  border-radius: 10px;
+  padding: 11px 16px;
+  border-left: 3px solid #2ab573;
+}
+.sp-out.err {
+  background: #231517;
+  color: #f8c6c6;
+  border-left-color: #e03131;
+}
+.sp-out h3 {
+  margin: 0 0 5px;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7ee2b0;
+  font-weight: 700;
+}
+.sp-out.err h3 { color: #f89898; }
+.sp-out pre {
+  margin: 0;
+  font: 15px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+}
+
+/* ===== P01 总封面：编辑部大排版 + 三列索引 ===== */
+.sp-cover-main {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 40px;
+  align-items: center;
+  margin-top: 6px;
+}
+.sp-cover-lead-big {
+  font-size: 20px;
+  line-height: 1.5;
+  color: rgba(246, 244, 239, 0.78);
+  margin: 0 0 26px;
+  max-width: 640px;
+}
+.sp-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 18px;
+}
+.sp-trio-card {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 4px 18px 4px 0;
+  margin-right: 18px;
+  text-align: left;
+  color: #f6f4ef;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: opacity 0.15s ease;
+}
+.sp-trio-card:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.sp-trio-card:hover { opacity: 0.8; }
+.sp-trio-card .num {
+  font: 700 12px/1 ui-monospace, Menlo, monospace;
+  letter-spacing: 0.14em;
+  color: #ff7b54;
+}
+.sp-trio-card.k2 .num { color: #4fd1c5; }
+.sp-trio-card.k3 .num { color: #8da2fb; }
+.sp-trio-card strong { font-size: 21px; font-weight: 750; color: #fff; }
+.sp-trio-card p { margin: 0; font-size: 14px; line-height: 1.48; color: rgba(246, 244, 239, 0.68); }
+.sp-trio-card .kw {
+  margin-top: 6px;
+  font: 600 12.5px/1.2 ui-monospace, Menlo, monospace;
+  color: rgba(246, 244, 239, 0.45);
+}
+.sp-cover-graphic svg { width: 100%; height: auto; display: block; }
+
+/* ===== 章节扉页：极简大号数字 + 无框横向刻度 ===== */
+.sp-ch-wrap {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.sp-ch-top {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+.sp-ch-num {
+  font: 800 96px/0.85 ui-monospace, Menlo, monospace;
+  color: transparent;
+  -webkit-text-stroke: 1.8px rgba(255, 255, 255, 0.45);
+  letter-spacing: -5px;
+}
+.sp-route-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  padding-top: 20px;
+}
+.sp-route-item {
+  position: relative;
+}
+.sp-route-item b {
+  display: block;
+  font: 700 12px/1 ui-monospace, Menlo, monospace;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.46);
+  margin-bottom: 8px;
+}
+.sp-route-item strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+.sp-route-item span {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(246, 244, 239, 0.65);
+}
+
+/* ===== 极简底线标签切换条 ===== */
+.sp-seg-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 16px;
+  flex: 0 0 auto;
+}
+.sp-seg-btn {
+  border: 0;
+  border-bottom: 2.5px solid transparent;
+  background: transparent;
+  padding: 6px 2px 10px;
+  margin-bottom: -1px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+.sp-seg-btn:hover { color: var(--ink); }
+.sp-seg-btn.active { color: var(--ink); border-bottom-color: var(--accent); }
+.slide[data-ch="2"] .sp-seg-btn.active { border-bottom-color: var(--c2); }
+.slide[data-ch="3"] .sp-seg-btn.active { border-bottom-color: var(--c3); }
+
+.sp-action-group {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  padding-bottom: 6px;
+}
+.sp-run-btn {
+  background: var(--ink);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 15px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sp-run-btn:disabled { opacity: 0.35; cursor: default; }
+.sp-reset-btn {
+  background: transparent;
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink-2);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== 对照双栏（去边框盒子，靠细竖线与色调区分） ===== */
+.sp-cmp-grid[hidden] { display: none; }
+.sp-cmp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.sp-cmp-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sp-cmp-col.right {
+  border-left: 1px solid var(--hairline);
+  padding-left: 32px;
+}
+.sp-col-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+.sp-col-label.bad { color: var(--err); }
+.sp-col-label.good { color: var(--ok); }
+.sp-col-label::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ===== P04 Traceback 放大镜 ===== */
+.sp-tb-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.88fr;
+  gap: 32px;
+  align-items: start;
+}
+.sp-tb-term {
+  background: #171214;
+  color: #e7b5b5;
+  border-radius: 10px;
+  padding: 20px 18px;
+  font: 16px/1.75 ui-monospace, Menlo, Consolas, monospace;
+  box-shadow: 0 12px 28px rgba(17, 19, 21, 0.14);
+}
+.sp-tb-line {
+  display: block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border-left: 3px solid transparent;
+  transition: all 0.14s ease;
+  white-space: pre-wrap;
+}
+.sp-tb-line.lit {
+  background: rgba(232, 76, 30, 0.24);
+  border-left-color: #ff7b54;
+  color: #ffffff;
+  font-weight: 700;
+}
+.sp-tb-steps { display: flex; flex-direction: column; }
+.sp-tb-btn {
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  border-left: 3px solid transparent;
+  background: transparent;
+  padding: 13px 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.sp-tb-btn:first-child { border-top: 1px solid var(--hairline); }
+.sp-tb-btn strong { display: block; font-size: 16px; color: var(--ink); margin-bottom: 4px; }
+.sp-tb-btn span { display: block; font-size: 14px; color: var(--ink-2); line-height: 1.45; }
+.sp-tb-btn.active {
+  background: var(--surface);
+  border-left-color: var(--c1);
+}
+
+/* ===== P05 单步追踪器 ===== */
+.sp-tr-line {
+  display: block;
+  padding: 2px 14px 2px 8px;
+  border-left: 3px solid transparent;
+  white-space: pre;
+}
+.sp-tr-line.on { background: rgba(96, 165, 250, 0.18); border-left-color: #60a5fa; color: #fff; }
+.sp-tr-line.on.boom { background: rgba(232, 76, 30, 0.25); border-left-color: #ff6b4a; color: #fff; }
+.sp-tr-line.on.catch { background: rgba(42, 181, 115, 0.22); border-left-color: #2ab573; color: #fff; }
+
+.sp-state-panel {
+  border-top: 2px solid var(--ink);
+  padding-top: 12px;
+}
+.sp-state-panel .badge {
+  display: inline-block;
+  font: 700 12px/1 ui-monospace, Menlo, monospace;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.sp-state-panel p { margin: 0; font-size: 17px; line-height: 1.48; color: var(--ink); }
+
+/* ===== P06 极简表格型异常图鉴 ===== */
+.sp-err-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 28px;
+}
+.sp-err-item {
+  border-top: 2px solid var(--ink);
+  padding-top: 10px;
+}
+.sp-err-item.warn {
+  border-top-color: var(--accent);
+}
+.sp-err-item code.name {
+  display: block;
+  font: 800 17px/1.2 ui-monospace, Menlo, monospace;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.sp-err-item.warn code.name { color: var(--accent); }
+.sp-err-item strong { display: block; font-size: 14.5px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+.sp-err-item pre {
+  margin: 0;
+  background: var(--code-bg);
+  color: #e6edf3;
+  border-radius: 8px;
+  padding: 8px 11px;
+  font: 13px/1.4 ui-monospace, Menlo, monospace;
+}
+.sp-err-item p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+
+/* ===== 通用双栏 ===== */
+.sp-ex-grid {
+  display: grid;
+  grid-template-columns: 1.24fr 0.92fr;
+  gap: 28px;
+  align-items: start;
+}
+.sp-right-stack { display: flex; flex-direction: column; gap: 14px; }
+.sp-notes-block {
+  border-top: 2px solid var(--ink);
+  padding-top: 10px;
+}
+.sp-notes-block h2 { margin: 0 0 8px; font-size: 16px; color: var(--ink); font-weight: 800; }
+.sp-notes-block ul { margin: 0; padding-left: 18px; font-size: 15.5px; line-height: 1.52; color: var(--ink-2); }
+.sp-notes-block li + li { margin-top: 5px; }
+
+/* 无外框透明 SVG 容器，融入纸面！ */
+.sp-svg-clean { margin-bottom: 12px; }
+.sp-svg-clean svg { width: 100%; height: auto; display: block; }
+
+/* ===== P12 文件模式实验室 ===== */
+.sp-fmode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 28px;
+  align-items: stretch;
+}
+.sp-fmode-btns { display: flex; flex-direction: column; }
+.sp-fmode-btn {
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  border-left: 3px solid transparent;
+  background: transparent;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.sp-fmode-btn:first-child { border-top: 1px solid var(--hairline); }
+.sp-fmode-btn:hover { background: rgba(17, 19, 21, 0.03); }
+.sp-fmode-btn.active { background: var(--surface); border-left-color: var(--c2); }
+.sp-fmode-btn code {
+  display: block;
+  font: 700 14.5px/1.2 ui-monospace, Menlo, monospace;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.sp-fmode-btn span { font-size: 13.5px; color: var(--muted); }
+.sp-notepad {
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(17, 19, 21, 0.06);
+}
+.sp-notepad-bar {
+  background: #171a20;
+  color: #f6f4ef;
+  padding: 9px 16px;
+  font: 600 13.5px/1.2 ui-monospace, Menlo, monospace;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sp-notepad-tag {
+  font-size: 12px;
+  padding: 2px 9px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+}
+.sp-notepad-tag.wiped { background: #b91c1c; color: #fff; }
+.sp-notepad-tag.appended { background: #0f766e; color: #fff; }
+.sp-notepad-body {
+  padding: 14px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sp-note-line {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #f6f4ef;
+  font: 15px/1.35 ui-monospace, Menlo, monospace;
+}
+.sp-note-line.fresh { background: #e6f6f3; color: #0b5d54; font-weight: 700; }
+.sp-note-line.err { background: #fbeceb; color: #991b1b; font-weight: 700; }
+.sp-notepad-msg {
+  padding: 10px 16px;
+  background: #faf9f6;
+  border-top: 1px solid var(--hairline);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* ===== P15 三雷区 / P19 四种导入 ===== */
+.sp-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.sp-pit-col {
+  border-top: 2.5px solid var(--ink);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sp-pit-num { font: 800 12px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.14em; color: var(--accent); }
+.sp-pit-col h2 { margin: 0; font-size: 18px; color: var(--ink); font-weight: 800; }
+.sp-pit-col p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.sp-pit-fix {
+  margin-top: auto;
+  background: var(--code-bg);
+  color: #d8efe4;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.sp-pit-fix b { display: block; font-size: 11.5px; letter-spacing: 0.1em; color: #6ee7b7; margin-bottom: 5px; }
+.sp-pit-fix code { font: 13px/1.42 ui-monospace, Menlo, monospace; white-space: pre-wrap; display: block; }
+
+.sp-4col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 32px;
+}
+.sp-imp-item {
+  border-top: 2px solid var(--ink);
+  padding-top: 10px;
+}
+.sp-imp-item.ban { border-top-color: var(--err); }
+.sp-imp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.sp-imp-head strong { font-size: 16.5px; color: var(--ink); }
+.sp-imp-tag {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--c3);
+}
+.sp-imp-item.ban .sp-imp-tag { color: var(--err); }
+.sp-imp-item pre {
+  margin: 0 0 7px;
+  background: var(--code-bg);
+  color: #e6edf3;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font: 14px/1.38 ui-monospace, Menlo, monospace;
+}
+.sp-imp-item p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.45; }
+
+/* ===== P22 四题互动快检 ===== */
+.sp-quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 28px;
+}
+.sp-q-card {
+  border-top: 2px solid var(--ink);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.sp-q-card h2 { margin: 0; font-size: 15.5px; color: var(--ink); font-weight: 750; }
+.sp-q-opts { display: flex; flex-direction: column; gap: 6px; }
+.sp-q-opt {
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface);
+  border-radius: 7px;
+  padding: 6px 12px;
+  font: 600 13.5px/1.3 ui-monospace, Menlo, monospace;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  transition: all 0.14s ease;
+}
+.sp-q-opt:hover { border-color: var(--ink); }
+.sp-q-opt.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.sp-q-opt.no { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+.sp-q-msg { font-size: 13px; min-height: 18px; font-weight: 600; color: var(--muted); }
+.sp-q-msg.ok { color: var(--ok); }
+.sp-q-msg.no { color: var(--err); }
+
+/* ===== 微练页 ===== */
+.sp-lab-grid {
+  display: grid;
+  grid-template-columns: 1.24fr 0.86fr;
+  gap: 28px;
+  align-items: start;
+}
+.sp-lab-left { display: flex; flex-direction: column; gap: 10px; }
+.sp-lab-default[hidden] { display: none; }
+.sp-lab-default { display: flex; flex-direction: column; gap: 10px; }
+.sp-lab-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: st;
+}
+.sp-lab-steps li {
+  counter-increment: st;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  font-size: 15.5px;
+  line-height: 1.44;
+  color: var(--ink-2);
+}
+.sp-lab-steps li + li { margin-top: 6px; }
+.sp-lab-steps li::before {
+  content: "0" counter(st);
+  font: 800 12.5px/1.7 ui-monospace, Menlo, monospace;
+  color: var(--accent);
+}
+.sp-lab-actions { display: flex; gap: 10px; align-items: center; }
+.sp-fill-btn {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 15px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sp-fill-btn[aria-expanded="true"] { background: var(--ink); }
+.sp-ref-btn {
+  border: 1px solid var(--hairline-strong);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sp-fill-box[hidden] { display: none; }
+.sp-fill-box { border-top: 3px solid var(--accent); }
+.sp-fill-head {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  padding: 5px 0 6px;
+}
+.sp-lab-right {
+  border-left: 1px solid var(--hairline-strong);
+  padding-left: 24px;
+}
+.sp-lab-right h2 { margin: 0 0 10px; font-size: 15px; letter-spacing: 0.06em; color: var(--muted); font-weight: 800; }
+.sp-lab-right ul { margin: 0; padding-left: 18px; font-size: 15.5px; line-height: 1.56; color: var(--ink); }
+.sp-lab-right li + li { margin-top: 7px; }
+
+/* ===== P24 终极口袋速查卡 ===== */
+.sp-cheat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 20px;
+}
+.sp-cheat-card {
+  background: var(--code-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 24px rgba(17, 19, 21, 0.12);
+}
+.sp-cheat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f6f4ef;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.sp-copy-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: #cbd5e1;
+  border-radius: 5px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sp-copy-btn:hover { border-color: #fff; color: #fff; }
+.sp-copy-btn.copied { background: #12714a; border-color: #12714a; color: #fff; }
+.sp-cheat-card .sp-code { border-radius: 0; box-shadow: none; flex: 1; }
+
+/* ===== 右下角极简浮标（目录 + 详解） ===== */
+.sp-fab-dock {
+  position: fixed;
+  right: 22px;
+  bottom: 12px;
+  z-index: 45;
+  display: flex;
+  gap: 8px;
+}
+.sp-fab {
+  border: 1px solid rgba(17, 19, 21, 0.16);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(17, 19, 21, 0.08);
+}
+.sp-fab:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* 侧边抽屉（目录 / 详解共用精致面板） */
+.sp-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 19, 21, 0.36);
+  backdrop-filter: blur(2px);
+  z-index: 55;
+}
+.sp-backdrop[hidden] { display: none; }
+.sp-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(420px, 92vw);
+  height: 100%;
+  background: var(--paper);
+  box-shadow: -12px 0 36px rgba(17, 19, 21, 0.18);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+}
+.sp-drawer[hidden] { display: none; }
+.sp-drawer header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--hairline);
+}
+.sp-drawer header h2 { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); }
+.sp-drawer header button {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sp-drawer-body {
+  padding: 18px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sp-note-card {
+  border-top: 2px solid var(--ink);
+  padding-top: 10px;
+}
+.sp-note-card strong { display: block; font-size: 12.5px; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 5px; }
+.sp-note-card p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+
+.sp-toc-group h3 {
+  margin: 4px 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.sp-toc-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: transparent;
+  padding: 8px 4px;
+  text-align: left;
+  font-size: 14.5px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.sp-toc-btn:hover { color: var(--accent); }
+.sp-toc-btn.now { font-weight: 800; color: var(--accent); }
+.sp-toc-btn span { font: 600 12px ui-monospace, Menlo, monospace; color: var(--muted); }
+
+dialog {
+  padding: 0;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 12px;
+  width: min(860px, 92vw);
+  max-height: 86vh;
+  background: var(--paper);
+}
+dialog::backdrop { background: rgba(17, 19, 21, 0.65); }
+dialog header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--hairline);
+}
+dialog header h2 { margin: 0; font-size: 17px; color: var(--ink); }
+dialog header button {
+  border: 1px solid var(--hairline-strong);
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+dialog .sp-code { border-radius: 0; max-height: 68vh; box-shadow: none; }
+
+@media print {
+  .sp-fab-dock, .sp-drawer, .sp-backdrop, .sp-fill-btn, .sp-ref-btn, .sp-copy-btn, dialog { display: none !important; }
+}
+</style></head>
+<body class="legacy-deck"><div class="viewport"><main class="deck"><section class="slide active layout-sp01" id="sp01_cover" data-ch="0" data-page-type="cover" data-layout="sp01" data-lesson="1">
+<header><span>PYTHON / 编程实践</span><span>第 1 小节 · 课程定位</span></header>
+<h1>异常、文件与模块</h1><div class="sp-kicker"><span><i class="ch-dot"></i>PYTHON HANDBOOK · 全景</span><span>01 / 24</span></div><div class="sp-stage"><div class="sp-cover-main"><div><p class="sp-cover-lead-big">输入错了能继续，关掉窗口能找回记录，换一个程序还能用原来的函数。</p><div class="sp-trio"><button type="button" class="sp-trio-card k1" data-jump-slide="3"><span class="num">01 · EXCEPTIONS</span><strong>异常捕获</strong><p>分清格式错误和除零错误。</p><span class="kw">try / except / ValueError</span></button><button type="button" class="sp-trio-card k2" data-jump-slide="10"><span class="num">02 · FILE I/O</span><strong>文件读写</strong><p>读写文本，保存并读回 JSON 清单。</p><span class="kw">with open / r·w·a / json</span></button><button type="button" class="sp-trio-card k3" data-jump-slide="17"><span class="num">03 · MODULES</span><strong>模块与包</strong><p>分清模块与库，亲手拆文件并守住入口开关。</p><span class="kw">import / from / __main__</span></button></div></div>
+<div class="sp-cover-graphic">
+<svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <marker id="cov-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L10 5L0 9z" fill="#e84c1e"/>
+    </marker>
+  </defs>
+  <circle cx="180" cy="160" r="118" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <path d="M 180 42 A 118 118 0 0 1 286 212" fill="none" stroke="#e84c1e" stroke-width="2.5" marker-end="url(#cov-arr)"/>
+  <path d="M 274 228 A 118 118 0 0 1 82 224" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" marker-end="url(#cov-arr)"/>
+  <path d="M 74 206 A 118 118 0 0 1 168 44" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" marker-end="url(#cov-arr)"/>
+
+  <circle cx="180" cy="48" r="42" fill="#171a21" stroke="#e84c1e" stroke-width="2.5"/>
+  <text x="180" y="45" text-anchor="middle" fill="#ff8c61" font-size="11" font-weight="700" font-family="ui-monospace,Menlo,monospace">01</text>
+  <text x="180" y="63" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">异常</text>
+
+  <circle cx="280" cy="220" r="42" fill="#171a21" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+  <text x="280" y="217" text-anchor="middle" fill="#4fd1c5" font-size="11" font-weight="700" font-family="ui-monospace,Menlo,monospace">02</text>
+  <text x="280" y="235" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">文件</text>
+
+  <circle cx="80" cy="220" r="42" fill="#171a21" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+  <text x="80" y="217" text-anchor="middle" fill="#8da2fb" font-size="11" font-weight="700" font-family="ui-monospace,Menlo,monospace">03</text>
+  <text x="80" y="235" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">模块</text>
+
+  <text x="180" y="156" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="11" letter-spacing="2" font-family="ui-monospace,Menlo,monospace">PYTHON</text>
+  <text x="180" y="177" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">实用程序</text>
+</svg>
+</div>
+</div></div><div class="sp-prompt"><strong>NOTE</strong><span>点击三个章节中的任意一章。右下角的目录可以随时切换主题。</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>观察</strong><p>输入错了能继续，关掉窗口能找回记录，换一个程序还能用原来的函数。</p></div><div class="sp-note-card"><strong>复习</strong><p>点击三个章节中的任意一章。右下角的目录可以随时切换主题。</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_why" data-ch="0" data-page-type="intro" data-layout="sp01" data-lesson="1">
+<header><span>PYTHON / 编程实践</span><span>第 1 小节 · 定位</span></header>
+<h1>借书登记遇到的三个问题</h1><div class="sp-kicker"><span><i class="ch-dot"></i>PYTHON HANDBOOK · 全景</span><span>02 / 24</span></div><p class="sp-lead">借书人输错编号、值班员重启程序、两个文件需要同一个函数。分别从哪里改起？</p><div class="sp-stage"><div data-sp-why><div class="sp-seg-bar"><button type="button" class="sp-seg-btn active">01 · 用户乱输直接闪退</button><button type="button" class="sp-seg-btn">02 · 关掉程序数据清零</button><button type="button" class="sp-seg-btn">03 · 500 行代码挤在一起</button></div><div class="sp-cmp-grid" data-why-panel><div class="sp-cmp-col"><p class="sp-col-label bad">没学之前 · 直接翻车</p><pre class="sp-code compact"><code><span class="sp-code-line">age = <span class="tok-b">int</span>(<span class="tok-b">input</span>(<span class="tok-s">&quot;年龄：&quot;</span>))</span><span class="sp-code-line"><span class="tok-c"># 输入 abc → 程序直接红字崩溃</span></span></code></pre><div class="sp-out err"><h3>Result</h3><pre>ValueError: invalid literal for int() with base 10: &#x27;abc&#x27;</pre></div></div><div class="sp-cmp-col right"><p class="sp-col-label good">装上拼图 · 优雅化解</p><pre class="sp-code compact"><code><span class="sp-code-line"><span class="tok-k">try</span>:</span><span class="sp-code-line">    age = <span class="tok-b">int</span>(<span class="tok-b">input</span>(<span class="tok-s">&quot;年龄：&quot;</span>))</span><span class="sp-code-line"><span class="tok-k">except</span> <span class="tok-b">ValueError</span>:</span><span class="sp-code-line">    <span class="tok-b">print</span>(<span class="tok-s">&quot;请输入整数，程序继续运行！&quot;</span>)</span></code></pre><div class="sp-out"><h3>Result</h3><pre>请输入整数，程序继续运行！</pre></div></div></div><div class="sp-cmp-grid" data-why-panel hidden><div class="sp-cmp-col"><p class="sp-col-label bad">没学之前 · 直接翻车</p><pre class="sp-code compact"><code><span class="sp-code-line">records = [<span class="tok-s">&quot;西游记&quot;</span>, <span class="tok-s">&quot;三国演义&quot;</span>]</span><span class="sp-code-line"><span class="tok-c"># 关闭 PyCharm → 内存清空，数据丢失</span></span></code></pre><div class="sp-out err"><h3>Result</h3><pre>重新打开运行 → records = []</pre></div></div><div class="sp-cmp-col right"><p class="sp-col-label good">装上拼图 · 优雅化解</p><pre class="sp-code compact"><code><span class="sp-code-line"><span class="tok-k">with</span> <span class="tok-b">open</span>(<span class="tok-s">&quot;data.json&quot;</span>, <span class="tok-s">&quot;w&quot;</span>, encoding=<span class="tok-s">&quot;utf-8&quot;</span>) <span class="tok-k">as</span> f:</span><span class="sp-code-line">    json.dump(records, f, ensure_ascii=<span class="tok-k">False</span>)</span><span class="sp-code-line"><span class="tok-c"># 重开用 json.load(f) 原样读回</span></span></code></pre><div class="sp-out"><h3>Result</h3><pre>重新打开运行 → 读回 [&quot;西游记&quot;, &quot;三国演义&quot;]</pre></div></div></div><div class="sp-cmp-grid" data-why-panel hidden><div class="sp-cmp-col"><p class="sp-col-label bad">没学之前 · 直接翻车</p><pre class="sp-code compact"><code><span class="sp-code-line"><span class="tok-c"># all_in_one.py (520 行)</span></span><span class="sp-code-line"><span class="tok-c"># 菜单、规则、存盘混杂，改一行牵一片</span></span></code></pre><div class="sp-out err"><h3>Result</h3><pre>维护困难，无法跨项目复用</pre></div></div><div class="sp-cmp-col right"><p class="sp-col-label good">装上拼图 · 优雅化解</p><pre class="sp-code compact"><code><span class="sp-code-line"><span class="tok-c"># loans.py 管规则 · storage.py 管存盘 · main.py 管菜单</span></span><span class="sp-code-line"><span class="tok-k">from</span> loans <span class="tok-k">import</span> borrow_book</span><span class="sp-code-line"><span class="tok-k">from</span> storage <span class="tok-k">import</span> save_records</span></code></pre><div class="sp-out"><h3>Result</h3><pre>每个文件约 50 行，职责清晰，随时复用</pre></div></div></div></div></div><div class="sp-prompt"><strong>THINK</strong><span>切换三个场景。先说出你希望程序下一步做什么。</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>避坑</strong><p>不要死背语法表，每次写代码先问自己“这里会不会输错？关了要不要记住？能不能拆给别的程序复用？”。</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c1_cover" data-ch="1" data-theme="crimson" data-page-type="cover" data-layout="sp01" data-lesson="1">
+<header><span>PYTHON / 编程实践</span><span>第 1 小节 · 课程定位</span></header>
+<h1>输入错了，程序怎样继续运行？</h1><div class="sp-kicker"><span><i class="ch-dot"></i>01 · 异常捕获 / EXCEPTIONS</span><span>03 / 24</span></div><div class="sp-stage"><div class="sp-ch-wrap"><div class="sp-ch-top"><div class="sp-ch-num">01</div><p class="sp-lead">从一次编号输入开始，沿报错找到转换失败的那一行。</p></div><div class="sp-route-grid"><div class="sp-route-item"><b>STEP 01</b><strong>看异常类型</strong><span>无法转换还是除数为零</span></div><div class="sp-route-item"><b>STEP 02</b><strong>定位代码行</strong><span>回到失败的表达式</span></div><div class="sp-route-item"><b>STEP 03</b><strong>选择处理方式</strong><span>只捕获预期的异常</span></div><div class="sp-route-item"><b>STEP 04</b><strong>再次输入</strong><span>成功后退出循环</span></div><div class="sp-route-item"><b>STEP 05</b><strong>分账练习</strong><span>分别测试三条路径</span></div></div></div></div><div class="sp-prompt"><strong>NOTE</strong><span>输入 abc 和 0。两个错误发生在同一行吗？</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>本章核心考点</strong><p>ValueError、ZeroDivisionError、try/except 结构、配合 while True 做防崩输入。</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c1_traceback" data-ch="1" data-page-type="concept" data-layout="sp01" data-lesson="1">
+<header><span>PYTHON / 编程实践</span><span>第 1 小节 · 观察与归纳</span></header>
+<h1>读报错，先找异常类型和行号</h1><div class="sp-kicker"><span><i class="ch-dot"></i>01 · 异常捕获 / EXCEPTIONS</span><span>04 / 24</span></div><p class="sp-lead">从最后一行找异常类型。再看与你的文件对应的行号和语句，检查这一行实际拿到了什么值。</p><div class="sp-stage"><div class="sp-tb-grid" data-sp-tb><div class="sp-tb-term"><span class="sp-tb-line">Traceback (most recent call last):</span><span class="sp-tb-line" data-tb-line="3">  File "age_calc.py", line 2, in &lt;module&gt;</span><span class="sp-tb-line" data-tb-line="2">    age = int(text)</span><span class="sp-tb-line lit" data-tb-line="1">ValueError: invalid literal for int() with base 10: 'abc'</span></div><div class="sp-tb-steps"><button type="button" class="sp-tb-btn active" data-tb-step="1"><strong>01  先看最后一行：错误类型与原因</strong><span>冒号前是异常名 <code class="sp-inline">ValueError</code>，冒号后直接点出 <code class="sp-inline">'abc'</code> 无法转为整数。</span></button><button type="button" class="sp-tb-btn" data-tb-step="2"><strong>02  再看倒数第二行：出错代码</strong><span>直接贴出闯祸的那一句：<code class="sp-inline">age = int(text)</code>。</span></button><button type="button" class="sp-tb-btn" data-tb-step="3"><strong>03  最后看行号：精准定位文件</strong><span>锁定在 <code class="sp-inline">age_calc.py</code> 第 2 行，在 PyCharm 里点击行号即可直达。</span></button></div></div></div><div class="sp-prompt"><strong>THINK</strong><span>依次点开三处标注，找出转换失败的那一行。</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>常见误区</strong><p>很多人从第一行 Traceback 英文慢慢查字典，其实真正有用的信息全在最后两行！</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c1_tryflow" data-ch="1" data-page-type="example" data-layout="sp01" data-lesson="1">
+<header><span>PYTHON / 编程实践</span><span>第 1 小节 · 示范</span></header>
+<h1>同一段 try，三种输入走哪条路？</h1><div class="sp-kicker"><span><i class="ch-dot"></i>01 · 异常捕获 / EXCEPTIONS</span><span>05 / 24</span></div><p class="sp-lead">切换输入，再点击运行。转换成功后才能做除法，不能转成整数时会进入处理 ValueError 的分支。</p><div class="sp-stage"><div data-sp-tryflow><div class="sp-seg-bar"><button type="button" class="sp-seg-btn" data-tf-input="4">输入 "4"（正常）</button><button type="button" class="sp-seg-btn active" data-tf-input="abc">输入 "abc"（接住 ValueError）</button><button type="button" class="sp-seg-btn" data-tf-input="0">输入 "0"（穿透报错）</button><div class="sp-action-group"><button type="button" class="sp-run-btn" data-tf-next>单步执行</button><button type="button" class="sp-reset-btn" data-tf-reset>重置</button></div></div><div class="sp-ex-grid"><pre class="sp-code" data-tf-code></pre><div class="sp-right-stack"><div class="sp-state-panel" data-tf-state></div><div class="sp-out" data-tf-out></div></div></div></div></div><div class="sp-prompt"><strong>THINK</strong><span>输入 0 可以转成整数。它会在哪一步失败？</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>关键细节</strong><p>一个 try 后面可以挂多个 except，分别处理不同错误，比如同时写 except ValueError 和 except ZeroDivisionError。</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c1_types" data-ch="1" data-page-type="concept" data-layout="sp01" data-lesson="1">
+<header><span>PYTHON / 编程实践</span><span>第 1 小节 · 观察与归纳</span></header>
+<h1>五种异常，各从哪一行查起？</h1><div class="sp-kicker"><span><i class="ch-dot"></i>01 · 异常捕获 / EXCEPTIONS</span><span>06 / 24</span></div><p class="sp-lead">先确定出错的操作，再决定能处理哪一种异常。索引越界、键不存在、文件找不到，修复位置各不相同。</p><div class="sp-stage"><div class="sp-err-grid"><div class="sp-err-item"><code class="name">ValueError</code><strong>值不合法（最常见）</strong><pre>int(&quot;abc&quot;)
+# 字母无法转整数</pre></div><div class="sp-err-item"><code class="name">ZeroDivisionError</code><strong>除数为 0</strong><pre>100 / 0
+# 不允许除以 0</pre></div><div class="sp-err-item"><code class="name">IndexError</code><strong>序列下标越界</strong><pre>nums = [10, 20]
+nums[5]  # 只有 0 和 1</pre></div><div class="sp-err-item"><code class="name">KeyError</code><strong>字典缺少该键</strong><pre>stu = {&quot;name&quot;: &quot;小林&quot;}
+stu[&quot;age&quot;]  # 建议用 .get()</pre></div><div class="sp-err-item"><code class="name">FileNotFoundError</code><strong>要读的文件不存在</strong><pre>open(&quot;不存在.txt&quot;, &quot;r&quot;)
+# 第 2 章重点处理</pre></div><div class="sp-err-item warn"><code class="name">拒绝裸 except:</code><strong>务必指定具体异常名</strong><p>写裸 <code class="sp-inline">except:</code> 会把拼写错（NameError）一起悄悄吞掉，让 Bug 彻底隐身。请精准写 <code class="sp-inline">except ValueError:</code>。</p></div></div></div><div class="sp-prompt"><strong>THINK</strong><span>变量拼错导致 NameError。如果所有异常都只提示“重新输入”，还能找到拼写错误吗？</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>为什么拒绝裸 except</strong><p>裸 <code class="sp-inline">except:</code> 会连键盘中断和拼写错误一起吞掉，让你误以为程序没报错却结果不对。</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c1_loop" data-ch="1" data-page-type="example" data-layout="sp01" data-lesson="1">
+<header><span>PYTHON / 编程实践</span><span>第 1 小节 · 示范</span></header>
+<h1>输入不合法时，怎样再问一次？</h1><div class="sp-kicker"><span><i class="ch-dot"></i>01 · 异常捕获 / EXCEPTIONS</span><span>07 / 24</span></div><p class="sp-lead">依次输入 abc、-5、18。第一项不能转换，第二项能转换但不符合年龄要求，第三项才让循环结束。</p><div class="sp-stage"><div class="sp-ex-grid"><pre class="sp-code compact"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>inputs = [<span class="tok-s">&quot;abc&quot;</span>, <span class="tok-s">&quot;-5&quot;</span>, <span class="tok-s">&quot;18&quot;</span>]</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span>idx = <span class="tok-n">0</span></span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">3</span><span class="tok-k">while</span> <span class="tok-k">True</span>:</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">4</span>    raw = inputs[idx]</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">5</span>    idx += <span class="tok-n">1</span></span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">6</span>    <span class="tok-k">try</span>:</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">7</span>        age = <span class="tok-b">int</span>(raw)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">8</span>        <span class="tok-k">if</span> age &lt;= <span class="tok-n">0</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">9</span>            <span class="tok-b">print</span>(<span class="tok-s">&quot;年龄必须大于 0，重输！&quot;</span>)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">10</span>            <span class="tok-k">continue</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">11</span>        <span class="tok-k">break</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">12</span>    <span class="tok-k">except</span> <span class="tok-b">ValueError</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">13</span>        <span class="tok-b">print</span>(f&quot;&#x27;{raw}&#x27; 不是整数，请重输！&quot;)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">14</span><span class="tok-b">print</span>(<span class="tok-s">&quot;录入成功，年龄 =&quot;</span>, age)</span></code></pre><div class="sp-right-stack"><div class="sp-notes-block"><h2>把“一次就崩”变成“无限次温柔重试”</h2><ul><li>try 里只放最容易出错的 int() 转换</li><li>转换成功立刻 break 跳出死循环</li><li>失败进 except 打印提示，自动回到下一轮 input()</li></ul></div><div class="sp-out"><h3>Console Output</h3><pre>&#x27;abc&#x27; 不是整数，请重输！
+年龄必须大于 0，重输！
+录入成功，年龄 = 18</pre></div></div></div></div><div class="sp-prompt"><strong>THINK</strong><span>改成键盘输入时，用 raw = input() 替换列表取值，去掉 inputs、idx 和递增语句。</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>核对</strong><p>改成键盘输入时，用 raw = input() 替换列表取值，去掉 inputs、idx 和递增语句。</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c1_fullmap" data-ch="1" data-page-type="concept" data-layout="sp01" data-lesson="1">
+<header><span>PYTHON / 编程实践</span><span>第 1 小节 · 观察与归纳</span></header>
+<h1>成功、出错与收尾各走哪一段？</h1><div class="sp-kicker"><span><i class="ch-dot"></i>01 · 异常捕获 / EXCEPTIONS</span><span>08 / 24</span></div><p class="sp-lead">没有抛出异常且正常走完 try 时，程序进入 else。无论这一次是否出现异常，离开前都会执行 finally。</p><div class="sp-stage">
+<div class="sp-svg-clean">
+<svg viewBox="0 0 1140 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="try except else finally 四段执行流程图">
+  <defs>
+    <marker id="ef-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L10 5L0 9z" fill="#111315"/></marker>
+    <marker id="ef-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L10 5L0 9z" fill="#e84c1e"/></marker>
+  </defs>
+  <!-- try -->
+  <rect x="12" y="76" width="234" height="118" rx="10" fill="#ffffff" stroke="#111315" stroke-width="2.2"/>
+  <text x="32" y="112" fill="#111315" font-size="22" font-weight="800" font-family="ui-monospace,Menlo,monospace">try:</text>
+  <text x="32" y="142" fill="#3f4246" font-size="15.5" font-weight="600">放可能出错的语句</text>
+  <text x="32" y="168" fill="#76746e" font-size="13.5">如 int() 转换 / open() 读档</text>
+
+  <!-- branch up: except -->
+  <path d="M 246 112 C 306 112, 316 62, 378 62" fill="none" stroke="#e84c1e" stroke-width="2.6" marker-end="url(#ef-acc)"/>
+  <text x="312" y="54" text-anchor="middle" fill="#e84c1e" font-size="13.5" font-weight="800">发生异常</text>
+  <rect x="388" y="14" width="320" height="100" rx="10" fill="#ffffff" stroke="#e84c1e" stroke-width="2.4"/>
+  <text x="410" y="49" fill="#e84c1e" font-size="20" font-weight="800" font-family="ui-monospace,Menlo,monospace">except 具体异常:</text>
+  <text x="410" y="78" fill="#111315" font-size="15" font-weight="600">立刻跳转兜底，给出友好提示</text>
+  <text x="410" y="100" fill="#e84c1e" font-size="13" font-weight="700">核心必备 · 日常 90% 场景只写这两段</text>
+
+  <!-- branch down: else -->
+  <path d="M 246 158 C 306 158, 316 206, 378 206" fill="none" stroke="#111315" stroke-width="2" marker-end="url(#ef-ink)"/>
+  <text x="312" y="226" text-anchor="middle" fill="#3f4246" font-size="13.5" font-weight="700">平安无事</text>
+  <rect x="388" y="156" width="320" height="100" rx="10" fill="none" stroke="#76746e" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="410" y="191" fill="#111315" font-size="20" font-weight="800" font-family="ui-monospace,Menlo,monospace">else: （可选）</text>
+  <text x="410" y="220" fill="#3f4246" font-size="15">仅在 try 完全没报错时执行</text>
+  <text x="410" y="242" fill="#76746e" font-size="13">看得懂即可，不必刻意凑齐</text>
+
+  <!-- merge to finally -->
+  <path d="M 708 62 C 772 62, 782 114, 844 118" fill="none" stroke="#111315" stroke-width="2" marker-end="url(#ef-ink)"/>
+  <path d="M 708 206 C 772 206, 782 154, 844 150" fill="none" stroke="#111315" stroke-width="2" marker-end="url(#ef-ink)"/>
+  <text x="778" y="139" text-anchor="middle" fill="#76746e" font-size="13" font-weight="700">无论成败</text>
+
+  <rect x="854" y="74" width="272" height="122" rx="10" fill="#15181e"/>
+  <text x="876" y="110" fill="#ffffff" font-size="20" font-weight="800" font-family="ui-monospace,Menlo,monospace">finally: （可选）</text>
+  <text x="876" y="140" fill="#d4d7dc" font-size="15">最后必然执行的收尾逻辑</text>
+  <text x="876" y="168" fill="#8b909a" font-size="13.5">如释放连接、清理临时状态</text>
+</svg>
+</div>
+</div><div class="sp-prompt"><strong>THINK</strong><span>沿着正常和异常两条路线各走一次，找出共同经过的部分。</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>考试与实战边界</strong><p>重点掌握 try/except；else/finally 达到“看得懂执行顺序”即可，不用强行凑四段。</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c1_lab" data-ch="1" data-page-type="practice" data-layout="sp01" data-lesson="1">
+<header><span>PYTHON / 编程实践</span><span>第 1 小节 · 动手实践</span></header>
+<h1>分账计算器如何处理非数字和零人数？</h1><div class="sp-kicker"><span><i class="ch-dot"></i>01 · 异常捕获 / EXCEPTIONS</span><span>09 / 24</span></div><p class="sp-lead">把 100 元分给 4 人、把金额写成字母、把人数写成 0。让程序分别给出结果和对应提示。 在课堂练习系统交源码和复测记录。</p><div class="sp-stage"><div class="sp-lab-grid"><div class="sp-lab-left"><div class="sp-lab-default" id="skel-sp01_c1_lab"><pre class="sp-code compact"><code><span class="sp-code-line"><span class="tok-k">def</span> <span class="tok-f">split_bill</span>(total_text, people_text):</span><span class="sp-code-line">    <span class="tok-c">#  用 try/except 同时兜住 ValueError 和 ZeroDivisionError</span></span><span class="sp-code-line">    <span class="tok-c">#   正常返回 f&quot;每人 {total / people:.2f} 元&quot;</span></span><span class="sp-code-line">    <span class="tok-k">pass</span></span><span class="sp-code-line"></span><span class="sp-code-line"><span class="tok-b">print</span>(split_bill(<span class="tok-s">&quot;100&quot;</span>, <span class="tok-s">&quot;4&quot;</span>))</span><span class="sp-code-line"><span class="tok-b">print</span>(split_bill(<span class="tok-s">&quot;abc&quot;</span>, <span class="tok-s">&quot;4&quot;</span>))</span><span class="sp-code-line"><span class="tok-b">print</span>(split_bill(<span class="tok-s">&quot;100&quot;</span>, <span class="tok-s">&quot;0&quot;</span>))</span></code></pre><ol class="sp-lab-steps"><li>新建 split_bill.py，补全 try 和两个 except 分支。</li><li>运行三次调用，逐行对照右侧输出。</li></ol></div><div class="sp-fill-box" id="fill-sp01_c1_lab" hidden><div class="sp-fill-head">KEY-LINE SCAFFOLD · 关键行填空提示</div><pre class="sp-code compact"><code><span class="sp-code-line"><span class="tok-k">def</span> <span class="tok-f">split_bill</span>(total_text, people_text):</span><span class="sp-code-line">    <span class="tok-blank">______</span>:</span><span class="sp-code-line">        total = <span class="tok-blank">______</span>(total_text)</span><span class="sp-code-line">        people = <span class="tok-blank">______</span>(people_text)</span><span class="sp-code-line">        <span class="tok-k">return</span> f&quot;每人 {total / people:.2f} 元&quot;</span><span class="sp-code-line">    <span class="tok-k">except</span> <span class="tok-blank">______</span>:</span><span class="sp-code-line">        <span class="tok-k">return</span> <span class="tok-s">&quot;金额和人数必须是数字！&quot;</span></span><span class="sp-code-line">    <span class="tok-k">except</span> <span class="tok-blank">______</span>:</span><span class="sp-code-line">        <span class="tok-k">return</span> <span class="tok-s">&quot;人数不能为 0！&quot;</span></span><span class="sp-code-line"></span><span class="sp-code-line"><span class="tok-b">print</span>(split_bill(<span class="tok-s">&quot;100&quot;</span>, <span class="tok-s">&quot;4&quot;</span>))</span><span class="sp-code-line"><span class="tok-b">print</span>(split_bill(<span class="tok-s">&quot;abc&quot;</span>, <span class="tok-s">&quot;4&quot;</span>))</span><span class="sp-code-line"><span class="tok-b">print</span>(split_bill(<span class="tok-s">&quot;100&quot;</span>, <span class="tok-s">&quot;0&quot;</span>))</span></code></pre></div><div class="sp-lab-actions"><button type="button" class="sp-fill-btn" data-fill-toggle aria-expanded="false" aria-controls="fill-sp01_c1_lab" data-hide-target="skel-sp01_c1_lab">卡住了？看关键行填空</button><button type="button" class="sp-ref-btn" data-reference="ans-sp01_c1_lab" aria-haspopup="dialog" aria-controls="ans-sp01_c1_lab">查看参考代码</button></div><dialog id="ans-sp01_c1_lab" aria-labelledby="ans-sp01_c1_lab-t"><header><h2 id="ans-sp01_c1_lab-t">参考代码 · 新建 split_bill.py</h2><form method="dialog"><button autofocus>关闭</button></form></header><pre class="sp-code compact"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span><span class="tok-k">def</span> <span class="tok-f">split_bill</span>(total_text, people_text):</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span>    <span class="tok-k">try</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span>        total = <span class="tok-b">float</span>(total_text)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>        people = <span class="tok-b">int</span>(people_text)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>        <span class="tok-k">return</span> f&quot;每人 {total / people:.2f} 元&quot;</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">6</span>    <span class="tok-k">except</span> <span class="tok-b">ValueError</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">7</span>        <span class="tok-k">return</span> <span class="tok-s">&quot;金额和人数必须是数字！&quot;</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">8</span>    <span class="tok-k">except</span> <span class="tok-b">ZeroDivisionError</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">9</span>        <span class="tok-k">return</span> <span class="tok-s">&quot;人数不能为 0！&quot;</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">10</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">11</span><span class="tok-b">print</span>(split_bill(<span class="tok-s">&quot;100&quot;</span>, <span class="tok-s">&quot;4&quot;</span>))</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">12</span><span class="tok-b">print</span>(split_bill(<span class="tok-s">&quot;abc&quot;</span>, <span class="tok-s">&quot;4&quot;</span>))</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">13</span><span class="tok-b">print</span>(split_bill(<span class="tok-s">&quot;100&quot;</span>, <span class="tok-s">&quot;0&quot;</span>))</span></code></pre></dialog></div><div class="sp-lab-right"><h2>CHECKLIST · 新建 split_bill.py</h2><ul><li>split_bill(&quot;100&quot;, &quot;4&quot;) → 每人 25.00 元</li><li>split_bill(&quot;abc&quot;, &quot;4&quot;) → 金额和人数必须是数字！</li><li>split_bill(&quot;100&quot;, &quot;0&quot;) → 人数不能为 0！</li></ul></div></div></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>常见错</strong><p>把 <code class="sp-inline">except ZeroDivisionError</code> 拼错字母，PyCharm 有自动补全，敲 Zero 按 Tab 最稳！</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c2_cover" data-ch="2" data-theme="emerald" data-page-type="cover" data-layout="sp01" data-lesson="2">
+<header><span>PYTHON / 编程实践</span><span>第 2 小节 · 课程定位</span></header>
+<h1>重开程序，还能找到上次的记录吗？</h1><div class="sp-kicker"><span><i class="ch-dot"></i>02 · 文件读写 / FILE I/O & JSON</span><span>10 / 24</span></div><div class="sp-stage"><div class="sp-ch-wrap"><div class="sp-ch-top"><div class="sp-ch-num">02</div><p class="sp-lead">上一班已经登记的书，下一班还要接着用。把清单写入文件，下次启动时再读回。</p></div><div class="sp-route-grid"><div class="sp-route-item"><b>STEP 01</b><strong>打开文件</strong><span>指定路径和编码</span></div><div class="sp-route-item"><b>STEP 02</b><strong>选择模式</strong><span>读取、覆盖或追加</span></div><div class="sp-route-item"><b>STEP 03</b><strong>逐行读取</strong><span>检查末尾换行</span></div><div class="sp-route-item"><b>STEP 04</b><strong>保存清单</strong><span>写入并读回 JSON</span></div><div class="sp-route-item"><b>STEP 05</b><strong>待办练习</strong><span>重启后核对两项</span></div></div></div></div><div class="sp-prompt"><strong>NOTE</strong><span>文件关闭后，再次打开它。刚刚写入的文字还在吗？</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>本章核心考点</strong><p>with open 四要素、r/w/a 区别、line.strip()、json.dump 与 json.load、FileNotFoundError 保护。</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c2_with" data-ch="2" data-page-type="example" data-layout="sp01" data-lesson="2">
+<header><span>PYTHON / 编程实践</span><span>第 2 小节 · 示范</span></header>
+<h1>离开 with 代码块，文件会怎样？</h1><div class="sp-kicker"><span><i class="ch-dot"></i>02 · 文件读写 / FILE I/O & JSON</span><span>11 / 24</span></div><p class="sp-lead">用 with 打开文件。离开缩进块时，即使写入过程抛出异常，也会尝试关闭已经打开的文件。</p><div class="sp-stage">
+<div class="sp-svg-clean">
+<svg viewBox="0 0 1152 136" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="with open 四要素解剖图">
+  <rect x="0" y="6" width="1152" height="54" rx="10" fill="#15181e"/>
+  <text x="28" y="41" font-size="22" font-weight="700" font-family="ui-monospace,Menlo,monospace">
+    <tspan fill="#f28b72">with</tspan>
+    <tspan fill="#7dc4e4"> open</tspan><tspan fill="#e7ebf0">(</tspan><tspan fill="#a6da95">"欢迎.txt"</tspan><tspan fill="#e7ebf0">, </tspan><tspan fill="#eed49f">"w"</tspan><tspan fill="#e7ebf0">, </tspan><tspan fill="#a6da95">encoding="utf-8"</tspan><tspan fill="#e7ebf0">) </tspan><tspan fill="#f28b72">as</tspan><tspan fill="#e7ebf0"> f:</tspan>
+  </text>
+
+  <line x1="200" y1="60" x2="140" y2="88" stroke="#111315" stroke-width="1.6"/>
+  <circle cx="200" cy="60" r="3.5" fill="#111315"/>
+  <text x="16" y="108" fill="#111315" font-size="14.5" font-weight="800">01  文件路径</text>
+  <text x="16" y="128" fill="#76746e" font-size="13">要读写的目标文件名</text>
+
+  <line x1="346" y1="60" x2="346" y2="88" stroke="#111315" stroke-width="1.6"/>
+  <circle cx="346" cy="60" r="3.5" fill="#111315"/>
+  <text x="292" y="108" fill="#111315" font-size="14.5" font-weight="800">02  打开模式</text>
+  <text x="292" y="128" fill="#76746e" font-size="13">"r" 读 / "w" 覆写 / "a" 追加</text>
+
+  <line x1="510" y1="60" x2="620" y2="88" stroke="#0f766e" stroke-width="2"/>
+  <circle cx="510" cy="60" r="3.5" fill="#0f766e"/>
+  <text x="580" y="108" fill="#0f766e" font-size="14.5" font-weight="800">03  字符编码（必写）</text>
+  <text x="580" y="128" fill="#3f4246" font-size="13">显式指定 utf-8 防止中文乱码</text>
+
+  <line x1="636" y1="60" x2="900" y2="88" stroke="#e84c1e" stroke-width="2"/>
+  <circle cx="636" cy="60" r="3.5" fill="#e84c1e"/>
+  <text x="872" y="108" fill="#e84c1e" font-size="14.5" font-weight="800">04  自动关门</text>
+  <text x="872" y="128" fill="#3f4246" font-size="13">离开缩进块自动关闭，无需 close()</text>
+</svg>
+</div>
+<div class="sp-cmp-grid"><div class="sp-cmp-col"><p class="sp-col-label bad">旧写法 · 易漏关文件</p><pre class="sp-code compact"><code><span class="sp-code-line">f = <span class="tok-b">open</span>(<span class="tok-s">&quot;欢迎.txt&quot;</span>, <span class="tok-s">&quot;w&quot;</span>, encoding=<span class="tok-s">&quot;utf-8&quot;</span>)</span><span class="sp-code-line">f.write(<span class="tok-s">&quot;你好&quot;</span>)</span><span class="sp-code-line"><span class="tok-c"># 若中途报错，下面这行永远不会执行</span></span><span class="sp-code-line">f.close()</span></code></pre></div><div class="sp-cmp-col right"><p class="sp-col-label good">黄金写法 · 出缩进自动关闭</p><pre class="sp-code compact"><code><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">1</span><span class="tok-k">with</span> <span class="tok-b">open</span>(<span class="tok-s">&quot;欢迎.txt&quot;</span>, <span class="tok-s">&quot;w&quot;</span>, encoding=<span class="tok-s">&quot;utf-8&quot;</span>) <span class="tok-k">as</span> f:</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span>    f.write(<span class="tok-s">&quot;Python 文件读写其实很简单！\n&quot;</span>)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span><span class="tok-k">with</span> <span class="tok-b">open</span>(<span class="tok-s">&quot;欢迎.txt&quot;</span>, <span class="tok-s">&quot;r&quot;</span>, encoding=<span class="tok-s">&quot;utf-8&quot;</span>) <span class="tok-k">as</span> f:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>    <span class="tok-b">print</span>(f.read().strip())</span></code></pre><div class="sp-out"><h3>Console Output</h3><pre>Python 文件读写其实很简单！</pre></div></div></div></div><div class="sp-prompt"><strong>THINK</strong><span>读写同一份中文文本时，两个 open 的 encoding 应怎样设置？</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>特别提醒</strong><p>Windows 默认编码常是 GBK，写任何中文文件都必须显式加上 <code class="sp-inline">encoding=&quot;utf-8&quot;</code>！</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c2_modes" data-ch="2" data-page-type="concept" data-layout="sp01" data-lesson="2">
+<header><span>PYTHON / 编程实践</span><span>第 2 小节 · 观察与归纳</span></header>
+<h1>读取、覆盖和追加会留下什么？</h1><div class="sp-kicker"><span><i class="ch-dot"></i>02 · 文件读写 / FILE I/O & JSON</span><span>12 / 24</span></div><p class="sp-lead">假设笔记中已经有一行文字。切换不同模式，观察模拟文件里的旧内容保留了多少。</p><div class="sp-stage"><div class="sp-fmode-grid" data-sp-fmode><div class="sp-fmode-btns"><button type="button" class="sp-fmode-btn" data-fm-act="w"><code>open("笔记.txt", "w", encoding="utf-8")</code><span>清空旧内容，整份重写「交 Python 实训作业」</span></button><button type="button" class="sp-fmode-btn" data-fm-act="a"><code>open("笔记.txt", "a", encoding="utf-8")</code><span>保留旧内容，在末尾追加一行新记录</span></button><button type="button" class="sp-fmode-btn" data-fm-act="r"><code>open("笔记.txt", "r", encoding="utf-8")</code><span>只读打开（不修改；文件不存在会报错）</span></button><button type="button" class="sp-fmode-btn" data-fm-act="del"><code>删除硬盘中的 笔记.txt</code><span>删档后再分别试 "r" 与 "w"，对比差异</span></button><button type="button" class="sp-fmode-btn" data-fm-act="reset"><code>恢复初始 笔记.txt</code><span>重置回仅含「第 1 条：买牛奶」</span></button></div><div class="sp-notepad"><div class="sp-notepad-bar"><span>笔记.txt  ·  实时硬盘预览</span><span class="sp-notepad-tag" data-fm-tag></span></div><div class="sp-notepad-body" data-fm-body></div><div class="sp-notepad-msg" data-fm-msg></div></div></div></div><div class="sp-prompt"><strong>THINK</strong><span>先覆盖，再追加。要保存一份最新的完整清单，应选哪种模式？</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>避坑警示</strong><p>对重要旧文件千万别随手用 <code class="sp-inline">&quot;w&quot;</code> 打开——哪怕你一行没写，打开瞬间旧内容就已经被清空了！</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c2_read" data-ch="2" data-page-type="example" data-layout="sp01" data-lesson="2">
+<header><span>PYTHON / 编程实践</span><span>第 2 小节 · 示范</span></header>
+<h1>逐行读取，书名后为什么多了换行？</h1><div class="sp-kicker"><span><i class="ch-dot"></i>02 · 文件读写 / FILE I/O & JSON</span><span>13 / 24</span></div><p class="sp-lead">逐行读取时，行尾可能保留换行符。这里用 strip() 同时清除两端空白。若空格有用，只去掉行尾的换行符。</p><div class="sp-stage"><div class="sp-ex-grid"><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span><span class="tok-k">with</span> <span class="tok-b">open</span>(<span class="tok-s">&quot;书单.txt&quot;</span>, <span class="tok-s">&quot;w&quot;</span>, encoding=<span class="tok-s">&quot;utf-8&quot;</span>) <span class="tok-k">as</span> f:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span>    f.write(<span class="tok-s">&quot;西游记\n三国演义\n水浒传\n&quot;</span>)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span><span class="tok-k">with</span> <span class="tok-b">open</span>(<span class="tok-s">&quot;书单.txt&quot;</span>, <span class="tok-s">&quot;r&quot;</span>, encoding=<span class="tok-s">&quot;utf-8&quot;</span>) <span class="tok-k">as</span> f:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>    <span class="tok-k">for</span> idx, line <span class="tok-k">in</span> <span class="tok-b">enumerate</span>(f, start=<span class="tok-n">1</span>):</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">6</span>        clean = line.strip()</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">7</span>        <span class="tok-b">print</span>(f&quot;{idx}. 《{clean}》&quot;)</span></code></pre><div class="sp-right-stack"><div class="sp-notes-block"><h2>三种读法如何选</h2><ul><li><strong><code class="sp-inline">for line in f:</code>（首选）</strong>：逐行读省内存，配合 <code class="sp-inline">line.strip()</code> 去尾部换行</li><li><strong><code class="sp-inline">f.read()</code></strong>：一次读成整段字符串（小文本全文读取）</li><li><strong><code class="sp-inline">f.readlines()</code></strong>：一次读成列表，每项末尾保留 <code class="sp-inline">\n</code></li></ul></div><div class="sp-out"><h3>Console Output</h3><pre>1. 《西游记》
+2. 《三国演义》
+3. 《水浒传》</pre></div></div></div></div><div class="sp-prompt"><strong>THINK</strong><span>去掉第 6 行的 strip()，再看右书名号跑到了哪一行。</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>三种读法速查</strong><p>read() → 整个字符串；readlines() → 带 <code class="sp-inline">\n</code> 的列表；for line in f → 省内存逐行拿。</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c2_json" data-ch="2" data-page-type="example" data-layout="sp01" data-lesson="2">
+<header><span>PYTHON / 编程实践</span><span>第 2 小节 · 示范</span></header>
+<h1>把清单写进 JSON，再读回来</h1><div class="sp-kicker"><span><i class="ch-dot"></i>02 · 文件读写 / FILE I/O & JSON</span><span>14 / 24</span></div><p class="sp-lead">把成绩表写成 JSON 文本。再用 load 读回来，检查姓名和分数能否按原来的键取出。</p><div class="sp-stage">
+<div class="sp-svg-clean">
+<svg viewBox="0 0 1152 124" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Python 列表字典与硬盘 JSON 双向转换图">
+  <defs>
+    <marker id="jb-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L10 5L0 9z" fill="#0f766e"/></marker>
+    <marker id="jb-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L10 5L0 9z" fill="#111315"/></marker>
+  </defs>
+  <rect x="0" y="10" width="356" height="104" rx="10" fill="#ffffff" stroke="#111315" stroke-width="2"/>
+  <text x="20" y="38" fill="#76746e" font-size="12" font-weight="800" letter-spacing="1.2">MEMORY · PYTHON</text>
+  <text x="20" y="68" fill="#111315" font-size="14" font-weight="700" font-family="ui-monospace,Menlo,monospace">[{"name":"小林","score":92,"pass":True}]</text>
+  <text x="20" y="96" fill="#76746e" font-size="13.5">数字可直接运算 · 布尔值大写 True</text>
+
+  <path d="M 370 40 L 774 40" stroke="#0f766e" stroke-width="2.4" marker-end="url(#jb-1)"/>
+  <text x="572" y="29" text-anchor="middle" fill="#0f766e" font-size="13.5" font-weight="800" font-family="ui-monospace,Menlo,monospace">写入：json.dump(data, f, ensure_ascii=False)</text>
+
+  <path d="M 774 86 L 376 86" stroke="#111315" stroke-width="2.4" marker-end="url(#jb-2)"/>
+  <text x="572" y="110" text-anchor="middle" fill="#111315" font-size="13.5" font-weight="700" font-family="ui-monospace,Menlo,monospace">读回：data = json.load(f)（类型原样还原）</text>
+
+  <rect x="790" y="10" width="362" height="104" rx="10" fill="#15181e"/>
+  <text x="810" y="38" fill="#4fd1c5" font-size="12" font-weight="800" letter-spacing="1.2">DISK · 成绩.JSON</text>
+  <text x="810" y="68" fill="#f6f4ef" font-size="14" font-family="ui-monospace,Menlo,monospace">[{"name":"小林","score":92,"pass":true}]</text>
+  <text x="810" y="96" fill="#9ca3af" font-size="13.5">双引号 + 小写 true · 关机永久保留</text>
+</svg>
+</div>
+<div class="sp-ex-grid"><pre class="sp-code compact"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span><span class="tok-k">import</span> json</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span>scores = [{<span class="tok-s">&quot;name&quot;</span>: <span class="tok-s">&quot;小林&quot;</span>, <span class="tok-s">&quot;score&quot;</span>: <span class="tok-n">92</span>, <span class="tok-s">&quot;pass&quot;</span>: <span class="tok-k">True</span>}]</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span><span class="tok-k">with</span> <span class="tok-b">open</span>(<span class="tok-s">&quot;成绩.json&quot;</span>, <span class="tok-s">&quot;w&quot;</span>, encoding=<span class="tok-s">&quot;utf-8&quot;</span>) <span class="tok-k">as</span> f:</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">6</span>    json.dump(scores, f, ensure_ascii=<span class="tok-k">False</span>, indent=<span class="tok-n">2</span>)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">7</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">8</span><span class="tok-k">with</span> <span class="tok-b">open</span>(<span class="tok-s">&quot;成绩.json&quot;</span>, <span class="tok-s">&quot;r&quot;</span>, encoding=<span class="tok-s">&quot;utf-8&quot;</span>) <span class="tok-k">as</span> f:</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">9</span>    loaded = json.load(f)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">10</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">11</span>first = loaded[<span class="tok-n">0</span>]</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">12</span><span class="tok-b">print</span>(<span class="tok-b">type</span>(loaded).__name__, first[<span class="tok-s">&quot;name&quot;</span>], first[<span class="tok-s">&quot;score&quot;</span>] + <span class="tok-n">8</span>)</span></code></pre><div class="sp-right-stack"><div class="sp-out"><h3>Console Output</h3><pre>list 小林 100</pre></div><div class="sp-notes-block"><h2>四兄弟秒分口诀</h2><ul><li><strong>无 s 管文件</strong>：<code class="sp-inline">json.dump</code> 写 / <code class="sp-inline">json.load</code> 读</li><li><strong>带 s 管字符串</strong>：<code class="sp-inline">json.dumps</code> / <code class="sp-inline">json.loads</code></li></ul></div></div></div></div><div class="sp-prompt"><strong>THINK</strong><span>dump 和 load 操作文件。dumps 和 loads 在这里处理字符串。</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><p>为什么 loaded[0][&quot;score&quot;] + 8 能直接算出 100？因为 json.load 自动把数字还原成了 int，而不是字符串！</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c2_pitfalls" data-ch="2" data-page-type="concept" data-layout="sp01" data-lesson="2">
+<header><span>PYTHON / 编程实践</span><span>第 2 小节 · 观察与归纳</span></header>
+<h1>读取失败时，先查路径、编码和内容</h1><div class="sp-kicker"><span><i class="ch-dot"></i>02 · 文件读写 / FILE I/O & JSON</span><span>15 / 24</span></div><p class="sp-lead">读不出数据时，先看文件是否存在，再查编码，最后检查内容能否按约定格式解析。</p><div class="sp-stage"><div class="sp-3col"><div class="sp-pit-col"><span class="sp-pit-num">PITFALL 01</span><h2>中文乱码或 \u897f</h2><p>Windows 默认编码常为 GBK；不指定编码或未关闭 ASCII 转义，打开文件全是乱码。</p><div class="sp-pit-fix"><b>FIX</b><code>open(path, &quot;w&quot;, encoding=&quot;utf-8&quot;)
+json.dump(data, f, ensure_ascii=False)</code></div></div><div class="sp-pit-col"><span class="sp-pit-num">PITFALL 02</span><h2>文件在旁边却找不到</h2><p>相对路径 "data.json" 会随运行目录漂移，换个入口启动就触发 FileNotFoundError。</p><div class="sp-pit-fix"><b>FIX</b><code>from pathlib import Path
+DATA = Path(__file__).with_name(&quot;data.json&quot;)</code></div></div><div class="sp-pit-col"><span class="sp-pit-num">PITFALL 03</span><h2>首次运行无存档闪退</h2><p>新电脑第一次启动时还没有存档文件，直接用 "r" 打开会立刻红字退出。</p><div class="sp-pit-fix"><b>FIX</b><code>try:
+    with open(DATA, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+        return json.load(f)
+except FileNotFoundError:
+    return []</code></div></div></div></div><div class="sp-prompt"><strong>THINK</strong><span>首次使用没有文件，和已有文件损坏，可以都直接覆盖吗？</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>雷区 1 解药</strong><p>open 一律写 <code class="sp-inline">encoding=&quot;utf-8&quot;</code>，json.dump 一律写 <code class="sp-inline">ensure_ascii=False</code>。</p></div><div class="sp-note-card"><strong>雷区 2 解药</strong><p>用 <code class="sp-inline">from pathlib import Path; DATA = Path(__file__).with_name(&quot;数据.json&quot;)</code> 锁死代码所在文件夹，换哪运行都能找到文件！</p></div><div class="sp-note-card"><strong>雷区 3 解药</strong><p>读取文件包一层 <code class="sp-inline">try / except FileNotFoundError: return []</code>。</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c2_lab" data-ch="2" data-page-type="practice" data-layout="sp01" data-lesson="2">
+<header><span>PYTHON / 编程实践</span><span>第 2 小节 · 动手实践</span></header>
+<h1>保存两项待办，再从文件读回</h1><div class="sp-kicker"><span><i class="ch-dot"></i>02 · 文件读写 / FILE I/O & JSON</span><span>16 / 24</span></div><p class="sp-lead">先保存两项待办。再用同一个函数，分别读取不存在的文件和刚保存的文件。 在课堂练习系统交源码和复测记录。</p><div class="sp-stage"><div class="sp-lab-grid"><div class="sp-lab-left"><div class="sp-lab-default" id="skel-sp01_c2_lab"><pre class="sp-code compact"><code><span class="sp-code-line"><span class="tok-k">import</span> json</span><span class="sp-code-line"></span><span class="sp-code-line"><span class="tok-c">#  1. 把 todos 列表写入 todo.json（中文可读、缩进 2）</span></span><span class="sp-code-line">todos = [<span class="tok-s">&quot;复习异常捕获&quot;</span>, <span class="tok-s">&quot;练习 JSON 读写&quot;</span>]</span><span class="sp-code-line"></span><span class="sp-code-line"><span class="tok-c">#  2. 写一个安全读取函数，文件不存在时返回 []</span></span><span class="sp-code-line"><span class="tok-k">def</span> <span class="tok-f">load_todos</span>(path):</span><span class="sp-code-line">    <span class="tok-k">pass</span></span><span class="sp-code-line"></span><span class="sp-code-line"><span class="tok-b">print</span>(<span class="tok-s">&quot;无文件测试：&quot;</span>, load_todos(<span class="tok-s">&quot;没有这个文件.json&quot;</span>))</span><span class="sp-code-line"><span class="tok-b">print</span>(<span class="tok-s">&quot;读回待办：&quot;</span>, load_todos(<span class="tok-s">&quot;todo.json&quot;</span>))</span></code></pre><ol class="sp-lab-steps"><li>新建 todo_demo.py，补全写入和读取。</li><li>打开 todo.json 核对两项中文待办，再核对两行输出。</li></ol></div><div class="sp-fill-box" id="fill-sp01_c2_lab" hidden><div class="sp-fill-head">KEY-LINE SCAFFOLD · 关键行填空提示</div><pre class="sp-code compact"><code><span class="sp-code-line"><span class="tok-k">import</span> json</span><span class="sp-code-line"></span><span class="sp-code-line">todos = [<span class="tok-s">&quot;复习异常捕获&quot;</span>, <span class="tok-s">&quot;练习 JSON 读写&quot;</span>]</span><span class="sp-code-line"><span class="tok-k">with</span> <span class="tok-b">open</span>(<span class="tok-s">&quot;todo.json&quot;</span>, <span class="tok-s">&quot;<span class="tok-blank">______</span>&quot;</span>, encoding=<span class="tok-s">&quot;utf-8&quot;</span>) <span class="tok-k">as</span> f:</span><span class="sp-code-line">    json.<span class="tok-blank">______</span>(todos, f, ensure_ascii=<span class="tok-k">False</span>, indent=<span class="tok-n">2</span>)</span><span class="sp-code-line"></span><span class="sp-code-line"><span class="tok-k">def</span> <span class="tok-f">load_todos</span>(path):</span><span class="sp-code-line">    <span class="tok-k">try</span>:</span><span class="sp-code-line">        <span class="tok-k">with</span> <span class="tok-b">open</span>(path, <span class="tok-s">&quot;<span class="tok-blank">______</span>&quot;</span>, encoding=<span class="tok-s">&quot;utf-8&quot;</span>) <span class="tok-k">as</span> f:</span><span class="sp-code-line">            <span class="tok-k">return</span> json.<span class="tok-blank">______</span>(f)</span><span class="sp-code-line">    <span class="tok-k">except</span> <span class="tok-blank">______</span>:</span><span class="sp-code-line">        <span class="tok-k">return</span> []</span><span class="sp-code-line"></span><span class="sp-code-line"><span class="tok-b">print</span>(<span class="tok-s">&quot;无文件测试：&quot;</span>, load_todos(<span class="tok-s">&quot;没有这个文件.json&quot;</span>))</span><span class="sp-code-line"><span class="tok-b">print</span>(<span class="tok-s">&quot;读回待办：&quot;</span>, load_todos(<span class="tok-s">&quot;todo.json&quot;</span>))</span></code></pre></div><div class="sp-lab-actions"><button type="button" class="sp-fill-btn" data-fill-toggle aria-expanded="false" aria-controls="fill-sp01_c2_lab" data-hide-target="skel-sp01_c2_lab">卡住了？看关键行填空</button><button type="button" class="sp-ref-btn" data-reference="ans-sp01_c2_lab" aria-haspopup="dialog" aria-controls="ans-sp01_c2_lab">查看参考代码</button></div><dialog id="ans-sp01_c2_lab" aria-labelledby="ans-sp01_c2_lab-t"><header><h2 id="ans-sp01_c2_lab-t">参考代码 · 新建 todo_demo.py</h2><form method="dialog"><button autofocus>关闭</button></form></header><pre class="sp-code compact"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span><span class="tok-k">import</span> json</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span>todos = [<span class="tok-s">&quot;复习异常捕获&quot;</span>, <span class="tok-s">&quot;练习 JSON 读写&quot;</span>]</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span><span class="tok-k">with</span> <span class="tok-b">open</span>(<span class="tok-s">&quot;todo.json&quot;</span>, <span class="tok-s">&quot;w&quot;</span>, encoding=<span class="tok-s">&quot;utf-8&quot;</span>) <span class="tok-k">as</span> f:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>    json.dump(todos, f, ensure_ascii=<span class="tok-k">False</span>, indent=<span class="tok-n">2</span>)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">6</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">7</span><span class="tok-k">def</span> <span class="tok-f">load_todos</span>(path):</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">8</span>    <span class="tok-k">try</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">9</span>        <span class="tok-k">with</span> <span class="tok-b">open</span>(path, <span class="tok-s">&quot;r&quot;</span>, encoding=<span class="tok-s">&quot;utf-8&quot;</span>) <span class="tok-k">as</span> f:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">10</span>            <span class="tok-k">return</span> json.load(f)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">11</span>    <span class="tok-k">except</span> <span class="tok-b">FileNotFoundError</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">12</span>        <span class="tok-k">return</span> []</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">13</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">14</span><span class="tok-b">print</span>(<span class="tok-s">&quot;无文件测试：&quot;</span>, load_todos(<span class="tok-s">&quot;没有这个文件.json&quot;</span>))</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">15</span><span class="tok-b">print</span>(<span class="tok-s">&quot;读回待办：&quot;</span>, load_todos(<span class="tok-s">&quot;todo.json&quot;</span>))</span></code></pre></dialog></div><div class="sp-lab-right"><h2>CHECKLIST · 新建 todo_demo.py</h2><ul><li>无文件测试： []</li><li>读回待办： [&#x27;复习异常捕获&#x27;, &#x27;练习 JSON 读写&#x27;]</li><li>目录中生成 todo.json，双击打开能直接看懂中文</li></ul></div></div></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>常见错</strong><p>写成了 <code class="sp-inline">json.dumps</code>（带 s 只返回字符串，不会往文件写内容，打开文件是空的！）。</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c3_cover" data-ch="3" data-theme="indigo" data-page-type="cover" data-layout="sp01" data-lesson="3">
+<header><span>PYTHON / 编程实践</span><span>第 3 小节 · 课程定位</span></header>
+<h1>两个程序如何共用一个函数？</h1><div class="sp-kicker"><span><i class="ch-dot"></i>03 · 模块与包 / MODULES</span><span>17 / 24</span></div><div class="sp-stage"><div class="sp-ch-wrap"><div class="sp-ch-top"><div class="sp-ch-num">03</div><p class="sp-lead">两个程序需要同一套评分规则。把规则写在一个模块里，修改分数线时只需维护一份。</p></div><div class="sp-route-grid"><div class="sp-route-item"><b>STEP 01</b><strong>区分来源</strong><span>自写模块和常用库</span></div><div class="sp-route-item"><b>STEP 02</b><strong>选择导入方式</strong><span>读懂函数名前缀</span></div><div class="sp-route-item"><b>STEP 03</b><strong>拆分文件</strong><span>工具与主程序</span></div><div class="sp-route-item"><b>STEP 04</b><strong>识别入口</strong><span>直接运行或导入</span></div><div class="sp-route-item"><b>STEP 05</b><strong>成绩练习</strong><span>分别运行两个文件</span></div></div></div></div><div class="sp-prompt"><strong>NOTE</strong><span>先运行工具文件，再运行主程序。自测文字在哪一次出现？</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>本章核心考点</strong><p>import 与 from...import 写法、禁止 import *、禁止文件重名覆盖官方库、<code class="sp-inline">if __name__ == &quot;__main__&quot;:</code> 作用。</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c3_hierarchy" data-ch="3" data-page-type="concept" data-layout="sp01" data-lesson="3">
+<header><span>PYTHON / 编程实践</span><span>第 3 小节 · 观察与归纳</span></header>
+<h1>模块、包和库之间有什么关系？</h1><div class="sp-kicker"><span><i class="ch-dot"></i>03 · 模块与包 / MODULES</span><span>18 / 24</span></div><p class="sp-lead">模块和包描述代码怎样组织。标准库和第三方库说明代码从哪里来。</p><div class="sp-stage">
+<div class="sp-svg-clean">
+<svg viewBox="0 0 1152 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="模块、包、标准库、第三方库层级关系图">
+  <!-- Left: 包 含 模块 -->
+  <rect x="0" y="8" width="546" height="304" rx="12" fill="#ffffff" stroke="#111315" stroke-width="2"/>
+  <text x="26" y="42" fill="#76746e" font-size="12" font-weight="800" letter-spacing="1.4">BY STRUCTURE · 按文件组织形态</text>
+  <text x="26" y="72" fill="#111315" font-size="22" font-weight="800">模块（单文件） ⊂ 包（文件夹）</text>
+
+  <rect x="26" y="92" width="494" height="198" rx="10" fill="#f6f4ef" stroke="#111315" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="44" y="122" fill="#2845b8" font-size="16" font-weight="800">包 Package = 装了多个 .py 的文件夹</text>
+  <text x="44" y="144" fill="#76746e" font-size="13.5">例如 school_app/ 或 pygame/</text>
+
+  <rect x="44" y="162" width="218" height="108" rx="8" fill="#ffffff" stroke="#111315" stroke-width="1.8"/>
+  <text x="60" y="190" fill="#111315" font-size="16" font-weight="800" font-family="ui-monospace,Menlo,monospace">loans.py</text>
+  <text x="60" y="216" fill="#3f4246" font-size="14">单个 .py 就是模块</text>
+  <text x="60" y="246" fill="#2845b8" font-size="13" font-family="ui-monospace,Menlo,monospace">from loans import Loan</text>
+
+  <rect x="284" y="162" width="218" height="108" rx="8" fill="#ffffff" stroke="#111315" stroke-width="1.8"/>
+  <text x="300" y="190" fill="#111315" font-size="16" font-weight="800" font-family="ui-monospace,Menlo,monospace">storage.py</text>
+  <text x="300" y="216" fill="#3f4246" font-size="14">每个模块管一类职责</text>
+  <text x="300" y="246" fill="#2845b8" font-size="13" font-family="ui-monospace,Menlo,monospace">import storage</text>
+
+  <!-- Right: 来源分 标准库 vs 第三方库 -->
+  <rect x="582" y="8" width="570" height="142" rx="12" fill="#15181e"/>
+  <text x="608" y="38" fill="#4fd1c5" font-size="12" font-weight="800" letter-spacing="1.4">STANDARD LIBRARY · 装 PYTHON 就自带</text>
+  <text x="608" y="68" fill="#ffffff" font-size="21" font-weight="800">标准库：直接 import，离线零安装</text>
+  <text x="608" y="106" fill="#e7ebf0" font-size="16" font-weight="700" font-family="ui-monospace,Menlo,monospace">random  ·  math  ·  json  ·  datetime  ·  pathlib</text>
+
+  <rect x="582" y="170" width="570" height="142" rx="12" fill="#ffffff" stroke="#e84c1e" stroke-width="2"/>
+  <text x="608" y="200" fill="#e84c1e" font-size="12" font-weight="800" letter-spacing="1.4">THIRD-PARTY · 需先 PIP INSTALL</text>
+  <text x="608" y="230" fill="#111315" font-size="21" font-weight="800">第三方库：全球开发者开源工具</text>
+  <text x="608" y="268" fill="#3f4246" font-size="16" font-weight="700" font-family="ui-monospace,Menlo,monospace">pygame（游戏） ·  requests（网络） ·  pandas（数据）</text>
+</svg>
+</div>
+</div><div class="sp-prompt"><strong>THINK</strong><span>回忆 json、random 和 pygame，哪一个需要另外安装？</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>常用标准库五剑客</strong><p>random（随机）、math（数学）、json（存数据）、datetime（日期时间）、pathlib（文件路径）。</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c3_styles" data-ch="3" data-page-type="concept" data-layout="sp01" data-lesson="3">
+<header><span>PYTHON / 编程实践</span><span>第 3 小节 · 观察与归纳</span></header>
+<h1>导入方式决定了调用时怎么写</h1><div class="sp-kicker"><span><i class="ch-dot"></i>03 · 模块与包 / MODULES</span><span>19 / 24</span></div><p class="sp-lead">先读导入语句，再看调用处。保留模块名能看出函数来自哪里，给模块起别名可以简化写法。</p><div class="sp-stage"><div class="sp-4col"><div class="sp-imp-item"><div class="sp-imp-head"><strong>01  导入整个模块</strong><span class="sp-imp-tag">RECOMMENDED · 最稳妥</span></div><pre>import math
+print(math.sqrt(9))  # 3.0</pre><p>调用带前缀 math.，出处一目了然，永远不会与自定义函数重名。</p></div><div class="sp-imp-item"><div class="sp-imp-head"><strong>02  按需导入 1~2 个函数</strong><span class="sp-imp-tag">CLEAN · 项目常用</span></div><pre>from loans import borrow_book, return_book
+borrow_book(records, &quot;小林&quot;, &quot;西游记&quot;)</pre><p>适合高频调用自己拆分出来的项目函数，写法简洁清晰。</p></div><div class="sp-imp-item"><div class="sp-imp-head"><strong>03  起一个短别名</strong><span class="sp-imp-tag">CONVENIENT · 省字顺手</span></div><pre>import datetime as dt
+print(dt.date.today())</pre><p>数据分析界通用惯例：import numpy as np、import pandas as pd。</p></div><div class="sp-imp-item ban"><div class="sp-imp-head"><strong>04  通配符全部倒入</strong><span class="sp-imp-tag">AVOID · 正式项目禁用</span></div><pre>from math import *   # 不推荐</pre><p>极易悄悄覆盖已有变量名，报错时根本无法追溯函数来源。</p></div></div></div><div class="sp-prompt"><strong>THINK</strong><span>两个模块都有 run 函数，怎样在同一段程序里分别调用？</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>命名空间好处</strong><p><code class="sp-inline">math.sqrt()</code> 一眼看出函数来自 math 库，绝对不会和你自己写的函数撞名。</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c3_custom" data-ch="3" data-page-type="example" data-layout="sp01" data-lesson="3">
+<header><span>PYTHON / 编程实践</span><span>第 3 小节 · 示范</span></header>
+<h1>把计算平均分的函数单独保存</h1><div class="sp-kicker"><span><i class="ch-dot"></i>03 · 模块与包 / MODULES</span><span>20 / 24</span></div><p class="sp-lead">把计算平均分的函数放进 tools.py，在同一目录的主程序中导入。先看两份文件的分工，再核对下方的单文件示范。</p><div class="sp-stage">
+<div class="sp-svg-clean">
+<svg viewBox="0 0 1152 148" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="双文件模块拆分与查找顺序图">
+  <defs><marker id="tf-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L10 5L0 9z" fill="#111315"/></marker></defs>
+  <rect x="0" y="6" width="336" height="136" rx="10" fill="#15181e"/>
+  <text x="20" y="32" fill="#4fd1c5" font-size="13" font-weight="800" font-family="ui-monospace,Menlo,monospace">tools.py  · 工具模块</text>
+  <text x="20" y="66" fill="#f28b72" font-size="14.5" font-family="ui-monospace,Menlo,monospace">def <tspan fill="#eed49f">calc_avg</tspan><tspan fill="#e7ebf0">(nums):</tspan></text>
+  <text x="20" y="92" fill="#f28b72" font-size="14.5" font-family="ui-monospace,Menlo,monospace">    return <tspan fill="#7dc4e4">sum</tspan><tspan fill="#e7ebf0">(nums) / </tspan><tspan fill="#7dc4e4">len</tspan><tspan fill="#e7ebf0">(nums)</tspan></text>
+  <text x="20" y="124" fill="#8b909a" font-size="13">纯规则函数，可被任意程序复用</text>
+
+  <path d="M 346 74 L 466 74" stroke="#111315" stroke-width="2.2" marker-end="url(#tf-arr)"/>
+  <text x="406" y="62" text-anchor="middle" fill="#111315" font-size="13" font-weight="800">同目录导入</text>
+
+  <rect x="476" y="6" width="346" height="136" rx="10" fill="#15181e"/>
+  <text x="496" y="32" fill="#8da2fb" font-size="13" font-weight="800" font-family="ui-monospace,Menlo,monospace">main.py  · 主入口</text>
+  <text x="496" y="66" fill="#f28b72" font-size="14.5" font-family="ui-monospace,Menlo,monospace">from <tspan fill="#e7ebf0">tools </tspan>import <tspan fill="#e7ebf0">calc_avg</tspan></text>
+  <text x="496" y="92" fill="#e7ebf0" font-size="14.5" font-family="ui-monospace,Menlo,monospace">avg = calc_avg([80, 90, 85])</text>
+  <text x="496" y="118" fill="#7dc4e4" font-size="14.5" font-family="ui-monospace,Menlo,monospace">print<tspan fill="#e7ebf0">(f"平均分：{avg:.1f}")</tspan></text>
+
+  <rect x="844" y="6" width="308" height="136" rx="10" fill="#ffffff" stroke="#e84c1e" stroke-width="2"/>
+  <text x="864" y="34" fill="#e84c1e" font-size="13" font-weight="800" letter-spacing="1">LOOKUP ORDER · 查找顺序</text>
+  <text x="864" y="64" fill="#111315" font-size="14.5" font-weight="600">01  先找当前同级文件夹</text>
+  <text x="864" y="90" fill="#3f4246" font-size="14.5">02  再找标准库 → 03 第三方库</text>
+  <text x="864" y="122" fill="#e84c1e" font-size="13.5" font-weight="800">禁区：勿命名为 random.py / json.py</text>
+</svg>
+</div>
+<div class="sp-ex-grid"><pre class="sp-code compact"><code><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">1</span><span class="tok-c"># 演示：把“算平均分”拆成工具函数后，主流程只剩 3 行</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">def</span> <span class="tok-f">calc_avg</span>(nums):</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span>    <span class="tok-k">return</span> <span class="tok-b">sum</span>(nums) / <span class="tok-b">len</span>(nums)</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">4</span></span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">5</span>scores = [<span class="tok-n">80</span>, <span class="tok-n">90</span>, <span class="tok-n">85</span>]</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">6</span>avg = calc_avg(scores)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">7</span><span class="tok-b">print</span>(f&quot;平均分：{avg:.1f}&quot;)</span></code></pre><div class="sp-out"><h3>Console Output</h3><pre>平均分：85.0</pre></div></div></div><div class="sp-prompt"><strong>THINK</strong><span>本地文件名与标准库同名时，可能导入错误的文件。检查工程里有没有 json.py。</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>真实翻车案例</strong><p>学生建了个 <code class="sp-inline">random.py</code> 练猜拳，里面写 <code class="sp-inline">import random</code>，结果导入了自己，报错 <code class="sp-inline">AttributeError: module &#x27;random&#x27; has no attribute &#x27;randint&#x27;</code>！</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c3_main" data-ch="3" data-page-type="concept" data-layout="sp01" data-lesson="3">
+<header><span>PYTHON / 编程实践</span><span>第 3 小节 · 观察与归纳</span></header>
+<h1>直接运行和被导入，哪些行会执行？</h1><div class="sp-kicker"><span><i class="ch-dot"></i>03 · 模块与包 / MODULES</span><span>21 / 24</span></div><p class="sp-lead">同一份 tools.py，既能单独运行，也能由 main.py 导入。切换启动方式，看 __name__ 的取值和输出。</p><div class="sp-stage"><div data-sp-main><div class="sp-seg-bar"><button type="button" class="sp-seg-btn active" data-main-mode="direct">场景 A · 直接右键运行 tools.py</button><button type="button" class="sp-seg-btn" data-main-mode="imported">场景 B · 被 main.py 导入 (import tools)</button></div><div class="sp-ex-grid"><div><div style="margin-bottom:10px"><pre class="sp-code compact"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span><span class="tok-k">def</span> <span class="tok-f">calc_avg</span>(nums):</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span>    <span class="tok-k">return</span> <span class="tok-b">sum</span>(nums) / <span class="tok-b">len</span>(nums)</span></code></pre></div><div data-main-block style="transition:opacity .2s"><pre class="sp-code compact"><code><span class="sp-code-line hl"><span class="tok-k">if</span> __name__ == <span class="tok-s">&quot;__main__&quot;</span>:</span><span class="sp-code-line">    <span class="tok-b">print</span>(<span class="tok-s">&quot;模块自测：平均分 =&quot;</span>, calc_avg([<span class="tok-n">80</span>, <span class="tok-n">90</span>]))</span></code></pre></div></div><div class="sp-right-stack"><div class="sp-notes-block"><h2>当前 Python 赋予的 __name__</h2><div data-main-badge style="padding:8px 12px;border-radius:6px;font:700 14.5px ui-monospace,Menlo,monospace;margin-bottom:8px"></div><p data-main-explain style="margin:0;font-size:15px;line-height:1.5;color:var(--ink-2)"></p></div><div class="sp-out" data-main-out></div></div></div></div></div><div class="sp-prompt"><strong>THINK</strong><span>把自测放进入口判断，比较两次控制台里的文字。</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>实用技巧</strong><p>在 PyCharm 里敲 <code class="sp-inline">main</code> 再按 Tab 键，就能一秒自动补全 <code class="sp-inline">if __name__ == &quot;__main__&quot;:</code>！</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c3_quiz" data-ch="3" data-page-type="concept" data-layout="sp01" data-lesson="3">
+<header><span>PYTHON / 编程实践</span><span>第 3 小节 · 观察与归纳</span></header>
+<h1>四个场景，先写一行再核对</h1><div class="sp-kicker"><span><i class="ch-dot"></i>03 · 模块与包 / MODULES</span><span>22 / 24</span></div><p class="sp-lead">先在编辑器里写出每种场景会用到的关键一行，再点选相应写法核对。</p><div class="sp-stage"><div class="sp-quiz-grid" data-sp-quiz><div class="sp-q-card"><h2>01  防止 int(input()) 输错字母崩溃，该用？</h2><div class="sp-q-opts"><button type="button" class="sp-q-opt" data-correct="1" data-tip="ValueError 精准接住整数转换失败。">try / except ValueError</button><button type="button" class="sp-q-opt" data-correct="0" data-tip="KeyError 是字典查不到键，不是 int() 转换错。">try / except KeyError</button></div><div class="sp-q-msg">点击选项即时核对</div></div><div class="sp-q-card"><h2>02  写中文 JSON 防止乱码，最关键的一对参数是？</h2><div class="sp-q-opts"><button type="button" class="sp-q-opt" data-correct="1" data-tip="前者防文件乱码，后者防中文被转成 \uXXXX。">encoding=&quot;utf-8&quot; + ensure_ascii=False</button><button type="button" class="sp-q-opt" data-correct="0" data-tip="&quot;a&quot; 追加会破坏 JSON 格式，且不管中文编码。">mode=&quot;a&quot; + indent=2</button></div><div class="sp-q-msg">点击选项即时核对</div></div><div class="sp-q-card"><h2>03  同目录建了 helper.py，想在 main.py 调 greet？</h2><div class="sp-q-opts"><button type="button" class="sp-q-opt" data-correct="1" data-tip="同级目录按文件名（不带 .py）直接导入。">from helper import greet</button><button type="button" class="sp-q-opt" data-correct="0" data-tip="导入不加 .py 后缀，且禁用 import *。">from helper.py import *</button></div><div class="sp-q-msg">点击选项即时核对</div></div><div class="sp-q-card"><h2>04  为什么不能把练习文件起名叫 random.py？</h2><div class="sp-q-opts"><button type="button" class="sp-q-opt" data-correct="1" data-tip="同目录优先，import random 会导成自己而报错。">Python 先查当前目录，会遮盖官方 random 库</button><button type="button" class="sp-q-opt" data-correct="0" data-tip="文件名无此限制，核心原因是与标准库撞名。">Python 禁止文件名包含 6 个字母</button></div><div class="sp-q-msg">点击选项即时核对</div></div></div></div><div class="sp-prompt"><strong>THINK</strong><span>把你最不确定的一行放进下一页的成绩程序里实际运行。</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>复习建议</strong><p>哪一题点错了，直接点顶部对应的章节标签跳回去看 30 秒，印象最牢。</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_c3_lab" data-ch="3" data-page-type="practice" data-layout="sp01" data-lesson="3">
+<header><span>PYTHON / 编程实践</span><span>第 3 小节 · 动手实践</span></header>
+<h1>拆分成绩工具和主程序</h1><div class="sp-kicker"><span><i class="ch-dot"></i>03 · 模块与包 / MODULES</span><span>23 / 24</span></div><p class="sp-lead">把评分规则写进 score_tools.py，把输入处理留给 app.py。检查自测信息是否只在直接运行工具文件时出现。 在课堂练习系统交源码和复测记录。</p><div class="sp-stage"><div class="sp-lab-grid"><div class="sp-lab-left"><div class="sp-lab-default" id="skel-sp01_c3_lab"><pre class="sp-code compact"><code><span class="sp-code-line"><span class="tok-c"># 文件 1：score_tools.py</span></span><span class="sp-code-line"><span class="tok-k">def</span> <span class="tok-f">to_grade</span>(score):</span><span class="sp-code-line">    <span class="tok-c">#  &gt;=90 优秀，&gt;=60 及格，否则 不及格</span></span><span class="sp-code-line">    <span class="tok-k">pass</span></span><span class="sp-code-line"></span><span class="sp-code-line"><span class="tok-k">if</span> __name__ == <span class="tok-s">&quot;__main__&quot;</span>:</span><span class="sp-code-line">    <span class="tok-b">print</span>(<span class="tok-s">&quot;模块自测：&quot;</span>, to_grade(<span class="tok-n">88</span>))</span><span class="sp-code-line"></span><span class="sp-code-line"><span class="tok-c"># 文件 2：app.py（与 score_tools.py 放同一文件夹）</span></span><span class="sp-code-line"><span class="tok-c">#  导入 to_grade，用 try/except 读成绩并打印等级</span></span></code></pre><ol class="sp-lab-steps"><li>同目录创建两份文件。先运行工具文件，检查模块自测。</li><li>再分别输入 95 和 abc 运行 app.py，核对两种结果。</li></ol></div><div class="sp-fill-box" id="fill-sp01_c3_lab" hidden><div class="sp-fill-head">KEY-LINE SCAFFOLD · 关键行填空提示</div><pre class="sp-code compact"><code><span class="sp-code-line"><span class="tok-c"># 文件 1：score_tools.py</span></span><span class="sp-code-line"><span class="tok-k">def</span> <span class="tok-f">to_grade</span>(score):</span><span class="sp-code-line">    <span class="tok-k">if</span> score &gt;= <span class="tok-n">90</span>:</span><span class="sp-code-line">        <span class="tok-k">return</span> <span class="tok-s">&quot;优秀&quot;</span></span><span class="sp-code-line">    <span class="tok-k">elif</span> score &gt;= <span class="tok-n">60</span>:</span><span class="sp-code-line">        <span class="tok-k">return</span> <span class="tok-s">&quot;及格&quot;</span></span><span class="sp-code-line">    <span class="tok-k">return</span> <span class="tok-s">&quot;不及格&quot;</span></span><span class="sp-code-line"></span><span class="sp-code-line"><span class="tok-k">if</span> <span class="tok-blank">______</span> == <span class="tok-s">&quot;__main__&quot;</span>:</span><span class="sp-code-line">    <span class="tok-b">print</span>(<span class="tok-s">&quot;模块自测：&quot;</span>, to_grade(<span class="tok-n">88</span>))</span><span class="sp-code-line"></span><span class="sp-code-line"><span class="tok-c"># 文件 2：app.py</span></span><span class="sp-code-line"><span class="tok-k">from</span> <span class="tok-blank">______</span> <span class="tok-k">import</span> <span class="tok-blank">______</span></span><span class="sp-code-line"><span class="tok-k">try</span>:</span><span class="sp-code-line">    s = <span class="tok-b">int</span>(<span class="tok-b">input</span>(<span class="tok-s">&quot;输入成绩：&quot;</span>))</span><span class="sp-code-line">    <span class="tok-b">print</span>(<span class="tok-s">&quot;等级：&quot;</span>, <span class="tok-blank">______</span>(s))</span><span class="sp-code-line"><span class="tok-k">except</span> <span class="tok-blank">______</span>:</span><span class="sp-code-line">    <span class="tok-b">print</span>(<span class="tok-s">&quot;请输入整数成绩！&quot;</span>)</span></code></pre></div><div class="sp-lab-actions"><button type="button" class="sp-fill-btn" data-fill-toggle aria-expanded="false" aria-controls="fill-sp01_c3_lab" data-hide-target="skel-sp01_c3_lab">卡住了？看关键行填空</button><button type="button" class="sp-ref-btn" data-reference="ans-sp01_c3_lab" aria-haspopup="dialog" aria-controls="ans-sp01_c3_lab">查看参考代码</button></div><dialog id="ans-sp01_c3_lab" aria-labelledby="ans-sp01_c3_lab-t"><header><h2 id="ans-sp01_c3_lab-t">参考代码 · 新建 score_tools.py 和 app.py</h2><form method="dialog"><button autofocus>关闭</button></form></header><pre class="sp-code compact"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span><span class="tok-c"># ====== score_tools.py ======</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">def</span> <span class="tok-f">to_grade</span>(score):</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span>    <span class="tok-k">if</span> score &gt;= <span class="tok-n">90</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>        <span class="tok-k">return</span> <span class="tok-s">&quot;优秀&quot;</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>    <span class="tok-k">elif</span> score &gt;= <span class="tok-n">60</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">6</span>        <span class="tok-k">return</span> <span class="tok-s">&quot;及格&quot;</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">7</span>    <span class="tok-k">return</span> <span class="tok-s">&quot;不及格&quot;</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">8</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">9</span><span class="tok-k">if</span> __name__ == <span class="tok-s">&quot;__main__&quot;</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">10</span>    <span class="tok-b">print</span>(<span class="tok-s">&quot;模块自测：&quot;</span>, to_grade(<span class="tok-n">88</span>))</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">11</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">12</span><span class="tok-c"># ====== app.py ======</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">13</span><span class="tok-k">from</span> score_tools <span class="tok-k">import</span> to_grade</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">14</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">15</span><span class="tok-k">try</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">16</span>    s = <span class="tok-b">int</span>(<span class="tok-b">input</span>(<span class="tok-s">&quot;输入成绩：&quot;</span>))</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">17</span>    <span class="tok-b">print</span>(<span class="tok-s">&quot;等级：&quot;</span>, to_grade(s))</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">18</span><span class="tok-k">except</span> <span class="tok-b">ValueError</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">19</span>    <span class="tok-b">print</span>(<span class="tok-s">&quot;请输入整数成绩！&quot;</span>)</span></code></pre></dialog></div><div class="sp-lab-right"><h2>CHECKLIST · 新建 score_tools.py 和 app.py</h2><ul><li>右键运行 score_tools.py → 模块自测： 及格</li><li>右键运行 app.py 输入 95 → 等级： 优秀（不会打印「模块自测」）</li><li>右键运行 app.py 输入 abc → 请输入整数成绩！</li></ul></div></div></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>核对</strong><p>同目录创建两份文件。先运行工具文件，检查模块自测。|再分别输入 95 和 abc 运行 app.py，核对两种结果。</p></div></div>
+
+</section><section class="slide layout-sp01" id="sp01_cheatsheet" data-ch="4" data-page-type="summary" data-layout="sp01" data-lesson="3">
+<header><span>PYTHON / 编程实践</span><span>第 3 小节 · 小结</span></header>
+<h1>速查 · 处理异常、保存数据、复用代码</h1><div class="sp-kicker"><span><i class="ch-dot"></i>QUICK REFERENCE · 口袋速查卡</span><span>24 / 24</span></div><p class="sp-lead">从借书登记要解决的问题出发，选择输入校验、保存、读取或模块入口。复制后，先确认文件名和函数参数。</p><div class="sp-stage"><div class="sp-cheat-grid"><div class="sp-cheat-card"><script type="text/plain">while True:
+    try:
+        num = int(input("请输入整数："))
+        break
+    except ValueError:
+        print("格式不对，请重输！")</script><div class="sp-cheat-head"><span>01  防崩输入循环（输到对为止）</span><button type="button" class="sp-copy-btn" data-copy-code>复制</button></div><pre class="sp-code mini"><code><span class="sp-code-line"><span class="tok-k">while</span> <span class="tok-k">True</span>:</span><span class="sp-code-line">    <span class="tok-k">try</span>:</span><span class="sp-code-line">        num = <span class="tok-b">int</span>(<span class="tok-b">input</span>(<span class="tok-s">&quot;请输入整数：&quot;</span>))</span><span class="sp-code-line">        <span class="tok-k">break</span></span><span class="sp-code-line">    <span class="tok-k">except</span> <span class="tok-b">ValueError</span>:</span><span class="sp-code-line">        <span class="tok-b">print</span>(<span class="tok-s">&quot;格式不对，请重输！&quot;</span>)</span></code></pre></div><div class="sp-cheat-card"><script type="text/plain">import json
+with open("data.json", "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=2)
+
+with open("data.json", "r", encoding="utf-8") as f:
+    data = json.load(f)</script><div class="sp-cheat-head"><span>02  写入与读取 JSON（中文不乱码）</span><button type="button" class="sp-copy-btn" data-copy-code>复制</button></div><pre class="sp-code mini"><code><span class="sp-code-line"><span class="tok-k">import</span> json</span><span class="sp-code-line"><span class="tok-k">with</span> <span class="tok-b">open</span>(<span class="tok-s">&quot;data.json&quot;</span>, <span class="tok-s">&quot;w&quot;</span>, encoding=<span class="tok-s">&quot;utf-8&quot;</span>) <span class="tok-k">as</span> f:</span><span class="sp-code-line">    json.dump(data, f, ensure_ascii=<span class="tok-k">False</span>, indent=<span class="tok-n">2</span>)</span><span class="sp-code-line"></span><span class="sp-code-line"><span class="tok-k">with</span> <span class="tok-b">open</span>(<span class="tok-s">&quot;data.json&quot;</span>, <span class="tok-s">&quot;r&quot;</span>, encoding=<span class="tok-s">&quot;utf-8&quot;</span>) <span class="tok-k">as</span> f:</span><span class="sp-code-line">    data = json.load(f)</span></code></pre></div><div class="sp-cheat-card"><script type="text/plain">import json
+def load_data(path):
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []</script><div class="sp-cheat-head"><span>03  首次无文件安全读档</span><button type="button" class="sp-copy-btn" data-copy-code>复制</button></div><pre class="sp-code mini"><code><span class="sp-code-line"><span class="tok-k">import</span> json</span><span class="sp-code-line"><span class="tok-k">def</span> <span class="tok-f">load_data</span>(path):</span><span class="sp-code-line">    <span class="tok-k">try</span>:</span><span class="sp-code-line">        <span class="tok-k">with</span> <span class="tok-b">open</span>(path, <span class="tok-s">&quot;r&quot;</span>, encoding=<span class="tok-s">&quot;utf-8&quot;</span>) <span class="tok-k">as</span> f:</span><span class="sp-code-line">            <span class="tok-k">return</span> json.load(f)</span><span class="sp-code-line">    <span class="tok-k">except</span> <span class="tok-b">FileNotFoundError</span>:</span><span class="sp-code-line">        <span class="tok-k">return</span> []</span></code></pre></div><div class="sp-cheat-card"><script type="text/plain">from pathlib import Path
+from my_tools import calc_avg
+
+DATA = Path(__file__).with_name("data.json")
+if __name__ == "__main__":
+    print("仅直接运行本文件时执行")</script><div class="sp-cheat-head"><span>04  模块导入与入口保护</span><button type="button" class="sp-copy-btn" data-copy-code>复制</button></div><pre class="sp-code mini"><code><span class="sp-code-line"><span class="tok-k">from</span> pathlib <span class="tok-k">import</span> Path</span><span class="sp-code-line"><span class="tok-k">from</span> my_tools <span class="tok-k">import</span> calc_avg</span><span class="sp-code-line"></span><span class="sp-code-line">DATA = Path(__file__).with_name(<span class="tok-s">&quot;data.json&quot;</span>)</span><span class="sp-code-line"><span class="tok-k">if</span> __name__ == <span class="tok-s">&quot;__main__&quot;</span>:</span><span class="sp-code-line">    <span class="tok-b">print</span>(<span class="tok-s">&quot;仅直接运行本文件时执行&quot;</span>)</span></code></pre></div></div></div><div class="sp-prompt"><strong>NOTE</strong><span>需要时打开目录回看相应示范，再把写法迁移到借书工程。</span></div><div class="sp-drawer-data" hidden><div class="sp-note-card"><strong>收藏提示</strong><p>本文件完全单文件离线运行，发给电脑或平板双击就能看，不依赖任何网络或外部图片。</p></div><div class="sp-note-card"><strong>考前自查 4 问</strong><p>① try/except 怎么写？② with open 为什么要加 encoding=&quot;utf-8&quot;？③ json.dump 和 json.load 谁写谁读？④ 为什么不能把文件命名为 random.py？</p></div></div>
+
+</section></main><div class="sp-fab-dock"><button type="button" class="sp-fab" id="sp-open-toc">目录</button><button type="button" class="sp-fab" id="sp-open-notes">详解</button></div><div id="sp-backdrop" class="sp-backdrop" hidden></div><aside id="sp-drawer" class="sp-drawer" hidden aria-label="目录与详解"><header><h2 id="sp-drawer-title">详解与速查</h2><button type="button" id="sp-drawer-close">关闭</button></header><div id="sp-drawer-body" class="sp-drawer-body"></div></aside></div>
+<nav aria-label="课件导航"><button id="prev" type="button">← 上一页</button><span id="counter" aria-live="polite"></span><button id="next" type="button">下一页 →</button></nav>
+<script>'use strict';
+const slides = [...document.querySelectorAll('.slide')];
+const deck = document.querySelector('.deck');
+const counter = document.querySelector('#counter');
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+function show(index) {
+  current = Math.max(0, Math.min(slides.length - 1, index));
+  slides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === current);
+    slide.setAttribute('aria-hidden', String(i !== current));
+  });
+  counter.textContent = `${current + 1} / ${slides.length}`;
+  prev.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  const url = new URL(location.href);
+  url.searchParams.set('slide', String(current + 1));
+  history.replaceState(null, '', url);
+}
+function resize() {
+  const scale = Math.min(innerWidth / 1280, Math.max(1, innerHeight - 56) / 720);
+  deck.style.transform = `scale(${scale})`;
+}
+prev.addEventListener('click', () => show(current - 1));
+next.addEventListener('click', () => show(current + 1));
+document.addEventListener('keydown', event => {
+  if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (event.target.closest('button') && [' ', 'Enter'].includes(event.key)) return;
+  if (['ArrowRight', 'PageDown', ' ', 'ArrowLeft', 'PageUp', 'Home', 'End'].includes(event.key)) {
+    event.preventDefault();
+    if (['ArrowRight', 'PageDown', ' '].includes(event.key)) show(current + 1);
+    if (['ArrowLeft', 'PageUp'].includes(event.key)) show(current - 1);
+    if (event.key === 'Home') show(0);
+    if (event.key === 'End') show(slides.length - 1);
+  }
+});
+window.addEventListener('resize', resize);
+const requested = Number(new URL(location.href).searchParams.get('slide'));
+show(Number.isInteger(requested) && requested > 0 ? requested - 1 : 0);
+resize();
+// 步进仅展示源稿中声明的执行快照；切页后保留本页演示进度。
+document.querySelectorAll('.stepper').forEach(stepper => {
+  const frames = [...stepper.querySelectorAll('.step-frame')];
+  const previous = stepper.querySelector('[data-step-prev]');
+  const following = stepper.querySelector('[data-step-next]');
+  function step(delta) {
+    const index = Math.max(0, Math.min(frames.length - 1, Number(stepper.dataset.stepIndex) + delta));
+    stepper.dataset.stepIndex = String(index);
+    frames.forEach((frame, i) => { frame.hidden = i !== index; });
+    stepper.querySelector('.step-count').textContent = `${index + 1} / ${frames.length}`;
+    previous.disabled = index === 0;
+    following.disabled = index === frames.length - 1;
+  }
+  previous.addEventListener('click', () => step(-1));
+  following.addEventListener('click', () => step(1));
+  step(0);
+});
+document.querySelectorAll('.programming').forEach(panel => {
+  function highlight(line) {
+    panel.querySelectorAll('[data-code-line]').forEach(row => row.classList.toggle('linked', row.dataset.codeLine === line));
+    panel.querySelectorAll('[data-output-line]').forEach(row => row.classList.toggle('linked', row.dataset.outputLine === line));
+  }
+  panel.addEventListener('pointerover', event => {
+    const row = event.target.closest('[data-code-line], [data-output-line]');
+    if (row) highlight(row.dataset.codeLine || row.dataset.outputLine);
+  });
+  panel.addEventListener('pointerleave', () => highlight(''));
+  panel.addEventListener('focusin', event => {
+    const row = event.target.closest('[data-code-line]');
+    if (row) highlight(row.dataset.codeLine);
+  });
+  panel.addEventListener('focusout', () => highlight(''));
+});
+// 操作图按步骤切换；显示的是标明来源的官方截图，不模拟软件操作。
+document.querySelectorAll('.operation-gallery').forEach(gallery => {
+  const buttons=[...gallery.querySelectorAll('[data-shot-select]')];
+  const frames=[...gallery.querySelectorAll('[data-shot-frame]')];
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    const index=button.dataset.shotSelect;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    frames.forEach(frame=>{frame.hidden=frame.dataset.shotFrame!==index;});
+  }));
+});
+
+
+for (const button of document.querySelectorAll('[data-reference]')) {
+  const dialog = document.getElementById(button.dataset.reference);
+  button.addEventListener('click', () => dialog.showModal());
+  dialog.addEventListener('keydown', event => event.stopPropagation());
+}
+
+(() => {
+  /* ===== 1. 跳转辅助 ===== */
+  function jumpTo(oneBased) {
+    if (typeof show === 'function') show(oneBased - 1);
+  }
+  document.querySelectorAll('[data-jump-slide]').forEach(btn => {
+    btn.addEventListener('click', () => jumpTo(Number(btn.dataset.jumpSlide)));
+  });
+
+  /* ===== 2. 右下角浮标：目录抽屉 & 详解抽屉 ===== */
+  const drawer = document.getElementById('sp-drawer');
+  const backdrop = document.getElementById('sp-backdrop');
+  const drawerTitle = document.getElementById('sp-drawer-title');
+  const drawerBody = document.getElementById('sp-drawer-body');
+  const drawerClose = document.getElementById('sp-drawer-close');
+  const openNotesBtn = document.getElementById('sp-open-notes');
+  const openTocBtn = document.getElementById('sp-open-toc');
+
+  function closeDrawer() {
+    if (!drawer) return;
+    drawer.hidden = true;
+    backdrop.hidden = true;
+  }
+
+  if (openNotesBtn) {
+    openNotesBtn.addEventListener('click', () => {
+      const slide = document.querySelector('.slide.active');
+      const title = slide?.querySelector('h1')?.textContent || '本页详解';
+      const dataEl = slide?.querySelector('.sp-drawer-data');
+      drawerTitle.textContent = title;
+      drawerBody.innerHTML = dataEl ? dataEl.innerHTML : '<p>本页无额外笔记。</p>';
+      drawer.hidden = false;
+      backdrop.hidden = false;
+    });
+  }
+
+  if (openTocBtn) {
+    openTocBtn.addEventListener('click', () => {
+      const allSlides = [...document.querySelectorAll('.slide')];
+      const activeIdx = allSlides.findIndex(s => s.classList.contains('active'));
+      const groups = [
+        { label: '00  全景概览', filter: ch => ch === '0' },
+        { label: '01  异常捕获 · 防崩护甲', filter: ch => ch === '1' },
+        { label: '02  文件读写 · 记忆硬盘', filter: ch => ch === '2' },
+        { label: '03  模块与包 · 积木分工', filter: ch => ch === '3' },
+        { label: '04  终极速查', filter: ch => ch === '4' },
+      ];
+      drawerTitle.textContent = '章节目录 · 点击直达';
+      drawerBody.innerHTML = groups.map(g => {
+        const items = allSlides
+          .map((s, i) => ({ s, i }))
+          .filter(({ s }) => g.filter(s.dataset.ch))
+          .map(({ s, i }) => {
+            const t = s.querySelector('h1')?.textContent || '';
+            return `<button type="button" class="sp-toc-btn${i === activeIdx ? ' now' : ''}" data-toc-idx="${i + 1}"><div>${t}</div><span>${String(i + 1).padStart(2, '0')}</span></button>`;
+          }).join('');
+        return `<div class="sp-toc-group"><h3>${g.label}</h3>${items}</div>`;
+      }).join('');
+      drawerBody.querySelectorAll('[data-toc-idx]').forEach(b => {
+        b.addEventListener('click', () => {
+          jumpTo(Number(b.dataset.tocIdx));
+          closeDrawer();
+        });
+      });
+      drawer.hidden = false;
+      backdrop.hidden = false;
+    });
+  }
+
+  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+  if (backdrop) backdrop.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && drawer && !drawer.hidden) {
+      e.stopPropagation();
+      closeDrawer();
+    }
+  });
+
+  /* ===== 3. P02 三痛点切换 ===== */
+  document.querySelectorAll('[data-sp-why]').forEach(root => {
+    const btns = [...root.querySelectorAll('.sp-seg-btn')];
+    const panels = [...root.querySelectorAll('[data-why-panel]')];
+    function pick(i) {
+      btns.forEach((b, k) => b.classList.toggle('active', k === i));
+      panels.forEach((p, k) => { p.hidden = k !== i; });
+    }
+    btns.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+    pick(0);
+  });
+
+  /* ===== 4. P04 Traceback 三步放大镜 ===== */
+  document.querySelectorAll('[data-sp-tb]').forEach(root => {
+    const lines = [...root.querySelectorAll('[data-tb-line]')];
+    const btns = [...root.querySelectorAll('.sp-tb-btn')];
+    function select(step) {
+      btns.forEach(b => b.classList.toggle('active', b.dataset.tbStep === step));
+      lines.forEach(l => l.classList.toggle('lit', l.dataset.tbLine === step));
+    }
+    btns.forEach(b => b.addEventListener('click', () => select(b.dataset.tbStep)));
+    select('1');
+  });
+
+  /* ===== 5. P05 try/except 异常单步模拟器 ===== */
+  document.querySelectorAll('[data-sp-tryflow]').forEach(root => {
+    const codeBox = root.querySelector('[data-tf-code]');
+    const stateBox = root.querySelector('[data-tf-state]');
+    const outBox = root.querySelector('[data-tf-out]');
+    const nextBtn = root.querySelector('[data-tf-next]');
+    const resetBtn = root.querySelector('[data-tf-reset]');
+    const inputBtns = [...root.querySelectorAll('[data-tf-input]')];
+
+    const LINES = [
+      'def safe_div(text):',
+      '    try:',
+      '        num = int(text)',
+      '        print("每人分到：", 100 // num)',
+      '    except ValueError:',
+      '        print("请输入数字，不要输字母！")',
+    ];
+    const CASES = {
+      '4': [
+        { line: 1, cls: 'on', msg: '进入 try 保护区，准备把字符串 "4" 转为整数。', out: '运行中…', err: false },
+        { line: 2, cls: 'on', msg: 'num = int("4") 转换成功，num = 4。', out: '运行中…', err: false },
+        { line: 3, cls: 'on catch', msg: '算出 25 并打印。try 平安结束，直接跳过 except。', out: '每人分到： 25', err: false },
+      ],
+      'abc': [
+        { line: 1, cls: 'on', msg: '进入 try 保护区，准备转换 "abc"。', out: '运行中…', err: false },
+        { line: 2, cls: 'on boom', msg: 'int("abc") 触发 ValueError，立刻中断 try，第 4 行不再执行。', out: '抛出 ValueError，跳转寻找匹配的 except…', err: true },
+        { line: 4, cls: 'on catch', msg: '命中 except ValueError，异常被精准接住。', out: '已接住异常，程序保持运行', err: false },
+        { line: 5, cls: 'on catch', msg: '输出友好提示，函数安全结束。', out: '请输入数字，不要输字母！', err: false },
+      ],
+      '0': [
+        { line: 1, cls: 'on', msg: '进入 try 保护区，传入字符串 "0"。', out: '运行中…', err: false },
+        { line: 2, cls: 'on', msg: 'int("0") 转换成功，num = 0。', out: '运行中…', err: false },
+        { line: 3, cls: 'on boom', msg: '100 // 0 触发 ZeroDivisionError！', out: '抛出 ZeroDivisionError…', err: true },
+        { line: 4, cls: 'on boom', msg: '下方安全网只捕获 ValueError，接不住除零错误！必须再加一条 except ZeroDivisionError。', out: 'ZeroDivisionError: integer division or modulo by zero', err: true },
+      ],
+    };
+
+    let currentVal = 'abc';
+    let idx = -1;
+
+    function render() {
+      const steps = CASES[currentVal];
+      const cur = idx >= 0 ? steps[idx] : null;
+      inputBtns.forEach(b => b.classList.toggle('active', b.dataset.tfInput === currentVal));
+      codeBox.innerHTML = LINES.map((t, i) => {
+        const cls = cur && cur.line === i ? ' ' + cur.cls : '';
+        return `<span class="sp-tr-line${cls}">${i + 1}  ${t.replace(/</g, '&lt;')}</span>`;
+      }).join('');
+      if (!cur) {
+        stateBox.innerHTML = `<span class="badge">INPUT = "${currentVal}"</span><p>点击右侧「单步执行」，观察代码流向与异常跳转。</p>`;
+        outBox.className = 'sp-out';
+        outBox.innerHTML = '<h3>Console</h3><pre>等待执行…</pre>';
+      } else {
+        stateBox.innerHTML = `<span class="badge">STEP ${idx + 1} / ${steps.length} · INPUT = "${currentVal}"</span><p>${cur.msg}</p>`;
+        outBox.className = 'sp-out' + (cur.err ? ' err' : '');
+        outBox.innerHTML = `<h3>${cur.err ? 'Exception' : 'Console'}</h3><pre>${cur.out}</pre>`;
+      }
+      nextBtn.disabled = idx >= steps.length - 1;
+    }
+
+    inputBtns.forEach(b => b.addEventListener('click', () => { currentVal = b.dataset.tfInput; idx = -1; render(); }));
+    nextBtn.addEventListener('click', () => { if (idx < CASES[currentVal].length - 1) { idx += 1; render(); } });
+    resetBtn.addEventListener('click', () => { idx = -1; render(); });
+    render();
+  });
+
+  /* ===== 6. P12 文件模式实验室 (r / w / a) ===== */
+  document.querySelectorAll('[data-sp-fmode]').forEach(root => {
+    const btns = [...root.querySelectorAll('.sp-fmode-btn')];
+    const tag = root.querySelector('[data-fm-tag]');
+    const body = root.querySelector('[data-fm-body]');
+    const msg = root.querySelector('[data-fm-msg]');
+    let lines = ['第 1 条：买牛奶'];
+    let exists = true;
+
+    function draw(statusText, statusCls, tip, highlightIdx = -1, errText = '') {
+      tag.textContent = statusText;
+      tag.className = 'sp-notepad-tag ' + statusCls;
+      if (errText) {
+        body.innerHTML = `<div class="sp-note-line err">${errText}</div>`;
+      } else if (!exists) {
+        body.innerHTML = '<div class="sp-note-line">（硬盘中当前不存在 笔记.txt）</div>';
+      } else {
+        body.innerHTML = lines.map((l, i) =>
+          `<div class="sp-note-line${i === highlightIdx ? ' fresh' : ''}">${i + 1}. ${l}</div>`
+        ).join('');
+      }
+      msg.textContent = tip;
+    }
+
+    btns.forEach(btn => btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const act = btn.dataset.fmAct;
+      if (act === 'w') {
+        exists = true;
+        lines = ['第 2 条：交 Python 实训作业'];
+        draw('MODE "w" · 已覆盖', 'wiped', '原有「买牛奶」被整份清空覆盖——适合保存最新完整快照。', 0);
+      } else if (act === 'a') {
+        exists = true;
+        lines = [...lines, `第 ${lines.length + 1} 条：交 Python 实训作业`];
+        draw('MODE "a" · 已追加', 'appended', '旧内容完整保留，新记录续写在末尾——适合日志与流水账。', lines.length - 1);
+      } else if (act === 'r') {
+        if (!exists) {
+          draw('ERROR · 找不到文件', 'wiped', '"r" 只读模式不会自动新建文件，缺文件直接抛 FileNotFoundError。', -1, 'FileNotFoundError: No such file: 笔记.txt');
+        } else {
+          draw('MODE "r" · 只读', '', `原样读出当前 ${lines.length} 行内容，文件未被改动。`);
+        }
+      } else if (act === 'del') {
+        exists = false;
+        lines = [];
+        draw('文件已删除', 'wiped', '现在硬盘里没有 笔记.txt 了——再分别试试 "r" 和 "w" 对比行为。');
+      } else {
+        exists = true;
+        lines = ['第 1 条：买牛奶'];
+        draw('初始文件 · 1 行', '', '已恢复初始状态。');
+      }
+    }));
+    draw('初始文件 · 1 行', '', '点击左侧任意模式，观察硬盘里 笔记.txt 的真实变化。');
+  });
+
+  /* ===== 7. P21 __name__ == "__main__" 切换器 ===== */
+  document.querySelectorAll('[data-sp-main]').forEach(root => {
+    const btns = [...root.querySelectorAll('[data-main-mode]')];
+    const badge = root.querySelector('[data-main-badge]');
+    const block = root.querySelector('[data-main-block]');
+    const out = root.querySelector('[data-main-out]');
+    const explain = root.querySelector('[data-main-explain]');
+
+    function setMode(m) {
+      btns.forEach(b => b.classList.toggle('active', b.dataset.mainMode === m));
+      if (m === 'direct') {
+        badge.textContent = '__name__ == "__main__"  →  True（执行自测）';
+        badge.style.background = '#e7f4ee';
+        badge.style.color = '#12714a';
+        block.style.opacity = '1';
+        out.innerHTML = '<h3>Console · python tools.py</h3><pre>模块自测：平均分 = 85.0</pre>';
+        explain.textContent = '右键直接运行 tools.py 时，__name__ 自动等于 "__main__"，底部自测代码顺利执行。';
+      } else {
+        badge.textContent = '__name__ == "tools"  →  False（自动跳过）';
+        badge.style.background = '#eef1fb';
+        badge.style.color = '#2845b8';
+        block.style.opacity = '0.32';
+        out.innerHTML = '<h3>Console · python main.py</h3><pre>主程序结果：90.0</pre>';
+        explain.textContent = '被 main.py 导入时，__name__ 变成模块名 "tools"，自测代码安静跳过，绝不污染主程序输出。';
+      }
+    }
+    btns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mainMode)));
+    setMode('direct');
+  });
+
+  /* ===== 8. P22 四题互动快检 ===== */
+  document.querySelectorAll('[data-sp-quiz]').forEach(root => {
+    root.querySelectorAll('.sp-q-card').forEach(card => {
+      const opts = [...card.querySelectorAll('.sp-q-opt')];
+      const msg = card.querySelector('.sp-q-msg');
+      opts.forEach(opt => opt.addEventListener('click', () => {
+        const right = opt.dataset.correct === '1';
+        opts.forEach(o => o.classList.remove('ok', 'no'));
+        opt.classList.add(right ? 'ok' : 'no');
+        msg.textContent = (right ? '正确 · ' : '再想想 · ') + opt.dataset.tip;
+        msg.className = 'sp-q-msg ' + (right ? 'ok' : 'no');
+      }));
+    });
+  });
+
+  /* ===== 9. 微练页关键行填空切换 ===== */
+  document.querySelectorAll('[data-fill-toggle]').forEach(btn => {
+    const box = document.getElementById(btn.getAttribute('aria-controls'));
+    const def = document.getElementById(btn.dataset.hideTarget);
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      box.hidden = open;
+      if (def) def.hidden = !open;
+      btn.textContent = open ? '卡住了？看关键行填空' : '返回骨架与步骤';
+    });
+  });
+
+  /* ===== 10. P24 口袋速查卡一键复制 ===== */
+  document.querySelectorAll('[data-copy-code]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.sp-cheat-card');
+      const text = card.querySelector('script[type="text/plain"]').textContent;
+      const done = () => {
+        btn.textContent = '已复制';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    });
+  });
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    cb();
+  }
+})();
+</script></body></html>

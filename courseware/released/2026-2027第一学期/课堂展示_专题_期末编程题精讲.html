@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期末编程题精讲</title><style>* {box-sizing:border-box}
+[hidden] {display:none!important}
+:root {--accent:#e84c1e;--rust:#ab3614;--line:rgba(17,19,21,.16);--paper:#f6f4ef}
+body {margin:0;background:#e3e1dc;color:#111315;font:24px/1.52 "PingFang SC","Microsoft YaHei",sans-serif;height:100vh;display:grid;place-items:center;overflow:hidden}
+.deck {position:absolute;left:calc(50% - 640px);top:calc(50% - 385px);width:1280px;height:720px}
+.slide {width:1280px;height:720px;display:none;flex-direction:column;overflow:hidden;padding:28px 64px 70px;background:var(--paper)}
+.slide.active {display:flex}
+.sp-stage {display:flex;flex-direction:column;justify-content:flex-start;flex:1 1 auto;min-height:0;align-items:stretch}
+header,.run,.actions,nav,.index button {display:flex;align-items:center;gap:16px}
+header,.index button,.run {justify-content:space-between}
+header {font-size:17px;color:#515358;border-bottom:1px solid var(--line);padding-bottom:10px}
+h1,h2,p,pre {margin:0}
+h1 {font-size:46px;line-height:1.25;letter-spacing:-.025em;margin:25px 0 12px}
+h2 {font-size:26px;margin-bottom:14px}
+.sp-lead {margin-bottom:30px;font-size:26px;color:#3f4246;line-height:1.48}
+button {font:inherit;font-size:18px;cursor:pointer;color:inherit;background:none;border:1px solid #a09b92;padding:7px 15px;border-radius:5px}
+button:hover,button:focus-visible {background:#e7ddd0;color:#111315}
+button:disabled {opacity:.4;cursor:default}
+.cover {color:white;background:radial-gradient(ellipse at 0% 80%,#e84c1e2c,transparent 65%),#111318;--line:#ffffff38}
+.cover header,.cover .sp-lead {color:#d6d6d6}
+.cover h1 {font-size:56px;margin-top:38px}
+.covergrid {display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.covergrid p {font-size:31px;line-height:2.1;font-variant-numeric:tabular-nums}
+.index button {width:100%;padding:8px 0;border:none;border-bottom:1px solid var(--line);border-radius:0;text-align:left;font-size:21px}
+.index button:hover {padding-left:8px}
+small {font:17px Menlo,monospace;color:#b84724}
+.cover small {color:#ff9169}
+.road {font-size:21px;color:#efd9ce;margin-top:13px}
+.split {display:grid;grid-template-columns:1.25fr 1fr;gap:46px;align-items:start}
+.split>div {min-width:0}
+.question {grid-template-columns:.76fr 1.24fr;gap:60px}
+.question>div+div,.lab>div+div {padding-left:42px;border-left:1px solid var(--line)}
+.question .io {margin:22px 0 35px}
+.io {display:grid;grid-template-columns:1.24fr 1fr;gap:20px;flex:1}
+.io>div {font-size:18px;color:#555}
+.io pre {font:26px/1.36 Menlo,Consolas,monospace;color:#111315;margin:4px 0 14px}
+.io>div+div pre {color:var(--rust);font-weight:700}
+table {border-collapse:collapse;width:100%;text-align:left;font-size:22px}
+th,td {border-bottom:1px solid var(--line);padding:6px 12px}
+th {font-size:18px;color:#555}
+tbody tr {cursor:pointer}
+td button {padding:0;border:0;font-size:22px;font-weight:650;text-decoration:underline;text-underline-offset:5px}
+tr.selected {color:#942f0e;background:#f1dfd4}
+tbody tr:hover {background:#eaded3}
+.explain {margin-top:17px;font-size:22px;color:#3f4246}
+code,pre {font-family:Menlo,Consolas,monospace}
+.sp-code {background:#15181e;color:#f0f1f4;font:21px/1.5 Menlo,Consolas,monospace;padding:18px 0;border-radius:6px}
+.sp-code-line {display:block;padding:1px 12px 1px 6px;min-height:1.5em;border-left:3px solid transparent}
+.sp-code-line.hl {background:rgba(232,76,30,.16);border-left-color:var(--accent)}
+.sp-ln {display:inline-block;width:38px;text-align:right;padding-right:16px;font-size:16px;color:#adb4c1;user-select:none}
+.tok-k {color:#f28b72}.tok-s {color:#a6da95}.tok-b {color:#7dc4e4}.tok-n {color:#b2bafa}.tok-f {color:#eed49f}.tok-blank {color:#ffc09e}
+.guide>div,.checks>div {display:grid;grid-template-columns:56px 1fr;gap:12px;font-size:22px;line-height:1.53;padding:14px 0;border-top:1px solid var(--line)}
+.guide b,.error b,.checks b {color:var(--rust)}
+.guide b {font:600 19px/1.75 Menlo,monospace}
+.run {margin-top:12px}
+.example .sp-code {padding:12px 0;line-height:1.38}
+.example .sp-code-line {min-height:1.32em}
+.example .error {margin-top:12px}
+.error,.submit {border-top:1px solid var(--line);padding-top:15px;margin-top:22px;font-size:21px}
+.error b {margin-right:16px}
+.practice {background:#f3ece1}
+.actions {margin-bottom:15px}
+[data-fill-toggle] {background:#a83815;color:white;border-color:#a83815}
+[data-fill-toggle]:hover {background:#822709;color:white}
+[data-normal] p {margin-bottom:12px;font-size:22px}
+.anchor {color:#5e5149;font-size:19px!important}
+.lab h2 {margin-bottom:8px}
+.lab .sp-code {font-size:19px;line-height:1.4;padding:10px 0}
+.lab .io pre {font-size:23px}
+.checks>div {grid-template-columns:165px 1fr;padding:10px 0;font-size:23px}
+.checks+p {margin:20px 0}
+.sp-stage>button {align-self:flex-start}
+nav {position:fixed;bottom:7px;right:3vw;font-size:16px;gap:12px}
+nav button {background:var(--paper);font-size:16px;padding:6px 14px}
+dialog {width:min(820px,90vw);border:0;background:var(--paper);padding:32px;max-height:90vh;color:inherit}
+dialog::backdrop {background:#11131899}
+dialog form {float:right}
+dialog p {font-size:20px;margin:18px 0}
+#drawer {margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(520px,95vw);font-size:22px}
+@page {size:1280px 720px;margin:0}
+@media print {
+  body,.deck {display:block;position:static;overflow:visible;width:auto;height:auto;transform:none!important}
+  .slide {display:flex;break-after:page;print-color-adjust:exact}
+  nav,dialog,.actions,[data-copy] {display:none!important}
+}
+</style><body><main class="deck"><section class="slide cover" id="overview"><header>期末复习　/　编程部分<span>01 / 30</span></header><h1>期末编程题精讲</h1><p class="sp-lead">先手算，再写代码。每道题用第二组数据检查一次，最后合上提示独立改写。</p><div class="sp-stage"><div class="covergrid"><div><p>容易题 4 × 15 分</p><p>中等题 2 × 10 分</p><p>稍难题 1 × 20 分</p></div><div class="index"><button data-jump="1">整数运算与输出顺序<small>02</small></button><button data-jump="5">条件判断与临界值<small>06</small></button><button data-jump="9">循环累加<small>10</small></button><button data-jump="13">字符串切片<small>14</small></button><button data-jump="17">一行多值与条件统计<small>18</small></button><button data-jump="21">函数定义与调用<small>22</small></button><button data-jump="25">字典计数与查询<small>26</small></button></div></div><p class="road">读题　→　手算样例　→　写程序　→　换数据检查　→　独立改题</p></div><template>例题依据本班课程与生成器卷型编写。点击题型名称可直接进入相应例题。</template></section><section class="slide intro" id="q1"><header>整数运算与输出顺序　/　例题与手算<span>02 / 30</span></header><h1>铅笔装袋</h1><p class="sp-lead">分两行输入铅笔总数和每袋容量，均为正整数。输出整袋数和剩余支数，用一个空格分隔。</p><div class="sp-stage"><div class="split question"><div><h2>样例</h2><div class="io"><div>输入<pre>17
+5</pre></div><div>输出<pre>3 2</pre></div></div><p>把 17 支笔每 5 支圈成一组，数出整组数和剩余支数。</p></div><div><h2>17 = 5 × 3 + 2</h2><table><thead><tr><th>装满的袋数</th><th>已经装入</th><th>还剩</th></tr></thead><tbody><tr><td><button data-trace="每装一袋用掉 5 支。">1</button></td><td>5 支</td><td>12 支</td></tr><tr><td><button data-trace="还够再装一袋。">2</button></td><td>10 支</td><td>7 支</td></tr><tr><td><button data-trace="剩下的 2 支装不满一袋，到这里停止。">3</button></td><td>15 支</td><td>2 支</td></tr></tbody></table><p class="explain" aria-live="polite">剩下的 2 支装不满一袋，到这里停止。</p></div></div></div><template>17 支笔每 5 支装一袋，装满 3 袋，剩 2 支。// 取整商，% 取余数。</template></section><section class="slide example" id="s1"><header>代码讲解<span>03 / 30</span></header><h1>整数运算与输出顺序</h1><p class="sp-lead">先写清每个数的含义，再按题目指定的顺序输出。</p><div class="sp-stage"><div class="split"><div><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>n = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span>k = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">3</span><span class="tok-b">print</span>(n // k, n % k)</span></code></pre><div class="run"><div class="io"><div>输入<pre>17
+5</pre></div><div>输出<pre>3 2</pre></div></div><button data-copy="n = int(input())
+k = int(input())
+print(n // k, n % k)">复制代码</button></div></div><div class="guide"><div><b>1–2</b><span>题目分两行给数。每次 input() 只读一行，分别转成整数。</span></div><div><b>3</b><span>n // k 算整袋数，n % k 算剩余支数。print 用逗号分开两个值，输出时自动留一个空格。</span></div></div></div><p class="error"><b>易错点</b>如果用 /，17 除以 5 得到 3.4。袋数只算装满的部分，应取整商。</p></div><template>如果用 /，17 除以 5 得到 3.4。袋数只算装满的部分，应取整商。
+输入 20 和 5，能整除时剩余量应为 0。 一袋也装不满时，整袋数为 0，剩余量等于总数。</template></section><section class="slide practice" id="b1"><header>整数运算与输出顺序　/　变式练习<span>04 / 30</span></header><h1>先报剩余量</h1><p class="sp-lead">分两行输入铅笔总数和每袋容量，均为正整数。先输出剩余支数，再输出整袋数，中间一个空格。</p><div class="sp-stage"><div class="split lab"><div><h2>B1.py</h2><div class="actions"><button data-fill-toggle aria-expanded="false">关键行填空</button><button data-answer>查看参考代码</button></div><div data-normal><p>袋数和余数都算对了，交换输出顺序后哪一列先出现？</p><p>按样例输入一次，再用复测数据重新运行。逐行核对输出。</p><p class="anchor">填空位置　示例第 3 行　<code>print(______)</code></p></div><div data-fill hidden><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>n = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span>k = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">3</span><span class="tok-b">print</span>(<span class="tok-blank">______</span>)</span></code></pre></div></div><div><h2>样例</h2><div class="io"><div>输入<pre>17
+5</pre></div><div>输出<pre>2 3</pre></div></div><h2>复测</h2><div class="io"><div>输入<pre>20
+5</pre></div><div>输出<pre>0 4</pre></div></div></div></div><p class="submit">两次输出都正确后，将 B1.py 和两次运行结果提交到课堂练习系统。</p><dialog><form method="dialog"><button>关闭</button></form><h2>B1.py　参考代码</h2><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>n = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span>k = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">3</span><span class="tok-b">print</span>(n % k, n // k)</span></code></pre><p>先确定第一个输出值的单位。</p><button data-copy="n = int(input())
+k = int(input())
+print(n % k, n // k)">复制代码</button></dialog></div><template>先确定第一个输出值的单位。 一袋也装不满时，整袋数为 0，剩余量等于总数。</template></section><section class="slide practice" id="c1"><header>整数运算与输出顺序　/　独立练习<span>05 / 30</span></header><h1>分钟换算</h1><p class="sp-lead">输入一个非负整数，表示总分钟数。输出整小时数和剩余分钟数，中间一个空格。</p><div class="sp-stage"><div class="split lab"><div><h2>C1.py</h2><div class="actions"><button data-fill-toggle aria-expanded="false">关键行填空</button><button data-answer>查看参考代码</button></div><div data-normal><p>整整 60 分钟时，表示分钟的那一项该填什么？</p><p>按样例输入一次，再用复测数据重新运行。逐行核对输出。</p><p class="anchor">填空位置　示例第 2 行　<code>print(______)</code></p></div><div data-fill hidden><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>n = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-b">print</span>(<span class="tok-blank">______</span>)</span></code></pre></div></div><div><h2>样例</h2><div class="io"><div>输入<pre>135</pre></div><div>输出<pre>2 15</pre></div></div><h2>复测</h2><div class="io"><div>输入<pre>60</pre></div><div>输出<pre>1 0</pre></div></div></div></div><p class="submit">两次输出都正确后，将 C1.py 和两次运行结果提交到课堂练习系统。</p><dialog><form method="dialog"><button>关闭</button></form><h2>C1.py　参考代码</h2><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>n = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-b">print</span>(n // <span class="tok-n">60</span>, n % <span class="tok-n">60</span>)</span></code></pre><p>一小时有 60 分钟。用同一个总分钟数分别计算小时数和剩余分钟。</p><button data-copy="n = int(input())
+print(n // 60, n % 60)">复制代码</button></dialog></div><template>一小时有 60 分钟。用同一个总分钟数分别计算小时数和剩余分钟。 一袋也装不满时，整袋数为 0，剩余量等于总数。</template></section><section class="slide intro" id="q2"><header>条件判断与临界值　/　例题与手算<span>06 / 30</span></header><h1>达标判断</h1><p class="sp-lead">输入整数分数，至少 60 分输出 YES，否则输出 NO。</p><div class="sp-stage"><div class="split question"><div><h2>样例</h2><div class="io"><div>输入<pre>60</pre></div><div>输出<pre>YES</pre></div></div><p>先给 59、60、61 分别写出判断结果，再核对中间的 60。</p></div><div><h2>60 分属于达标一侧</h2><table><thead><tr><th>分数</th><th>至少 60 分</th><th>输出</th></tr></thead><tbody><tr><td><button data-trace="59 比 60 小，走 else 分支。">59</button></td><td>不满足</td><td>NO</td></tr><tr><td><button data-trace="“至少”包括 60 本身。">60</button></td><td>满足</td><td>YES</td></tr><tr><td><button data-trace="61 大于 60，走 if 分支。">61</button></td><td>满足</td><td>YES</td></tr></tbody></table><p class="explain" aria-live="polite">61 大于 60，走 if 分支。</p></div></div></div><template>当分数为 60 时，60 &gt;= 60 成立，执行缩进在 if 下的那一行。</template></section><section class="slide example" id="s2"><header>代码讲解<span>07 / 30</span></header><h1>条件判断与临界值</h1><p class="sp-lead">把“至少”“超过”“不足”换成比较符号，单独测试恰好相等的数。</p><div class="sp-stage"><div class="split"><div><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>score = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">if</span> score &gt;= <span class="tok-n">60</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span>    <span class="tok-b">print</span>(<span class="tok-s">&quot;YES&quot;</span>)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span><span class="tok-k">else</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>    <span class="tok-b">print</span>(<span class="tok-s">&quot;NO&quot;</span>)</span></code></pre><div class="run"><div class="io"><div>输入<pre>60</pre></div><div>输出<pre>YES</pre></div></div><button data-copy="score = int(input())
+if score &gt;= 60:
+    print(&quot;YES&quot;)
+else:
+    print(&quot;NO&quot;)">复制代码</button></div></div><div class="guide"><div><b>1</b><span>输入是一行整数，读入后用 int 转换。</span></div><div><b>2–3</b><span>“至少”写成 &gt;=。条件成立时，只执行下面缩进的输出语句。</span></div><div><b>4–5</b><span>其余分数都走 else。YES 和 NO 的大小写要与题面一致。</span></div></div></div><p class="error"><b>易错点</b>如果把 &gt;= 写成 &gt;，59 和 61 都能通过。只有恰好输入 60 才能发现错误。</p></div><template>如果把 &gt;= 写成 &gt;，59 和 61 都能通过。只有恰好输入 60 才能发现错误。
+只测 59 和 61 无法区分 &gt; 和 &gt;=。让学生写出 60 的结果。 用刚好达到标准的数复测。</template></section><section class="slide practice" id="b2"><header>条件判断与临界值　/　变式练习<span>08 / 30</span></header><h1>超过标准</h1><p class="sp-lead">输入整数分数，超过 60 分输出 YES，否则输出 NO。</p><div class="sp-stage"><div class="split lab"><div><h2>B2.py</h2><div class="actions"><button data-fill-toggle aria-expanded="false">关键行填空</button><button data-answer>查看参考代码</button></div><div data-normal><p>把“达到”换成“超过”，先手算恰好 60 时的答案。</p><p>按样例输入一次，再用复测数据重新运行。逐行核对输出。</p><p class="anchor">填空位置　示例第 2 行　<code>if ______:</code></p></div><div data-fill hidden><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>score = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">if</span> <span class="tok-blank">______</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span>    <span class="tok-b">print</span>(<span class="tok-s">&quot;YES&quot;</span>)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span><span class="tok-k">else</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>    <span class="tok-b">print</span>(<span class="tok-s">&quot;NO&quot;</span>)</span></code></pre></div></div><div><h2>样例</h2><div class="io"><div>输入<pre>60</pre></div><div>输出<pre>NO</pre></div></div><h2>复测</h2><div class="io"><div>输入<pre>61</pre></div><div>输出<pre>YES</pre></div></div></div></div><p class="submit">两次输出都正确后，将 B2.py 和两次运行结果提交到课堂练习系统。</p><dialog><form method="dialog"><button>关闭</button></form><h2>B2.py　参考代码</h2><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>score = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">if</span> score &gt; <span class="tok-n">60</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span>    <span class="tok-b">print</span>(<span class="tok-s">&quot;YES&quot;</span>)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span><span class="tok-k">else</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>    <span class="tok-b">print</span>(<span class="tok-s">&quot;NO&quot;</span>)</span></code></pre><p>用 60 分判断等号该不该保留。</p><button data-copy="score = int(input())
+if score &gt; 60:
+    print(&quot;YES&quot;)
+else:
+    print(&quot;NO&quot;)">复制代码</button></dialog></div><template>用 60 分判断等号该不该保留。 用刚好达到标准的数复测。</template></section><section class="slide practice" id="c2"><header>条件判断与临界值　/　独立练习<span>09 / 30</span></header><h1>库存提醒</h1><p class="sp-lead">输入非负整数库存量。不足 10 件输出 LOW，否则输出 OK。</p><div class="sp-stage"><div class="split lab"><div><h2>C2.py</h2><div class="actions"><button data-fill-toggle aria-expanded="false">关键行填空</button><button data-answer>查看参考代码</button></div><div data-normal><p>只换库存数 9 和 10，检查提醒在哪一侧消失。</p><p>按样例输入一次，再用复测数据重新运行。逐行核对输出。</p><p class="anchor">填空位置　示例第 2 行　<code>if ______:</code></p></div><div data-fill hidden><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>n = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">if</span> <span class="tok-blank">______</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span>    <span class="tok-b">print</span>(<span class="tok-s">&quot;LOW&quot;</span>)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span><span class="tok-k">else</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>    <span class="tok-b">print</span>(<span class="tok-s">&quot;OK&quot;</span>)</span></code></pre></div></div><div><h2>样例</h2><div class="io"><div>输入<pre>9</pre></div><div>输出<pre>LOW</pre></div></div><h2>复测</h2><div class="io"><div>输入<pre>10</pre></div><div>输出<pre>OK</pre></div></div></div></div><p class="submit">两次输出都正确后，将 C2.py 和两次运行结果提交到课堂练习系统。</p><dialog><form method="dialog"><button>关闭</button></form><h2>C2.py　参考代码</h2><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>n = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">if</span> n &lt; <span class="tok-n">10</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span>    <span class="tok-b">print</span>(<span class="tok-s">&quot;LOW&quot;</span>)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span><span class="tok-k">else</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>    <span class="tok-b">print</span>(<span class="tok-s">&quot;OK&quot;</span>)</span></code></pre><p>先给库存 10 件分组，再决定条件应不应该包含 10。</p><button data-copy="n = int(input())
+if n &lt; 10:
+    print(&quot;LOW&quot;)
+else:
+    print(&quot;OK&quot;)">复制代码</button></dialog></div><template>先给库存 10 件分组，再决定条件应不应该包含 10。 用刚好达到标准的数复测。</template></section><section class="slide intro" id="q3"><header>循环累加　/　例题与手算<span>10 / 30</span></header><h1>连续整数之和</h1><p class="sp-lead">输入正整数 n，输出从 1 到 n 的整数之和，包含 n。</p><div class="sp-stage"><div class="split question"><div><h2>样例</h2><div class="io"><div>输入<pre>3</pre></div><div>输出<pre>6</pre></div></div><p>在纸上依次写出加完 1、2、3 后的总数。</p></div><div><h2>循环中总数的变化</h2><table><thead><tr><th>本轮 i</th><th>计算过程</th><th>新的总数</th></tr></thead><tbody><tr><td><button data-trace="没有加任何数时，总数为 0。">1</button></td><td>0 + 1</td><td>1</td></tr><tr><td><button data-trace="保留上一轮得到的 1，再加 2。">2</button></td><td>1 + 2</td><td>3</td></tr><tr><td><button data-trace="3 也要加进去。循环结束后才输出 6。">3</button></td><td>3 + 3</td><td>6</td></tr></tbody></table><p class="explain" aria-live="polite">3 也要加进去。循环结束后才输出 6。</p></div></div></div><template>n 为 3 时，i 依次是 1、2、3，总数依次是 1、3、6。循环结束后只打印一次。</template></section><section class="slide example" id="s3"><header>代码讲解<span>11 / 30</span></header><h1>循环累加</h1><p class="sp-lead">先列出要遍历的数，再决定每一轮往总数里加什么。</p><div class="sp-stage"><div class="split"><div><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>n = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span>s = <span class="tok-n">0</span></span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">3</span><span class="tok-k">for</span> i <span class="tok-k">in</span> range(<span class="tok-n">1</span>, n + <span class="tok-n">1</span>):</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">4</span>    s += i</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span><span class="tok-b">print</span>(s)</span></code></pre><div class="run"><div class="io"><div>输入<pre>3</pre></div><div>输出<pre>6</pre></div></div><button data-copy="n = int(input())
+s = 0
+for i in range(1, n + 1):
+    s += i
+print(s)">复制代码</button></div></div><div class="guide"><div><b>1–2</b><span>读入上限 n。循环开始前，把总数 s 设为 0。</span></div><div><b>3–4</b><span>range 不取右端点。写 n + 1 才能取到 n。每一轮把 i 加到已有的 s 上。</span></div><div><b>5</b><span>print 与 for 左侧对齐，最终只输出一次。</span></div></div></div><p class="error"><b>易错点</b>如果把 print 缩进循环，输入 3 会分三行打印 1、3、6。题目只要最后的 6。</p></div><template>如果把 print 缩进循环，输入 3 会分三行打印 1、3、6。题目只要最后的 6。
+输入 1 可检查最后一项；输入 3 可区分求和与平方和。 如果没有符合条件的数，总数应保留初值 0。</template></section><section class="slide practice" id="b3"><header>循环累加　/　变式练习<span>12 / 30</span></header><h1>平方和</h1><p class="sp-lead">输入正整数 n，输出从 1 到 n 每个整数的平方之和。</p><div class="sp-stage"><div class="split lab"><div><h2>B3.py</h2><div class="actions"><button data-fill-toggle aria-expanded="false">关键行填空</button><button data-answer>查看参考代码</button></div><div data-normal><p>每轮加进去的是当前数，还是当前数的平方？</p><p>按样例输入一次，再用复测数据重新运行。逐行核对输出。</p><p class="anchor">填空位置　示例第 4 行　<code>s += ______</code></p></div><div data-fill hidden><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>n = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span>s = <span class="tok-n">0</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span><span class="tok-k">for</span> i <span class="tok-k">in</span> range(<span class="tok-n">1</span>, n + <span class="tok-n">1</span>):</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">4</span>    s += <span class="tok-blank">______</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span><span class="tok-b">print</span>(s)</span></code></pre></div></div><div><h2>样例</h2><div class="io"><div>输入<pre>3</pre></div><div>输出<pre>14</pre></div></div><h2>复测</h2><div class="io"><div>输入<pre>2</pre></div><div>输出<pre>5</pre></div></div></div></div><p class="submit">两次输出都正确后，将 B3.py 和两次运行结果提交到课堂练习系统。</p><dialog><form method="dialog"><button>关闭</button></form><h2>B3.py　参考代码</h2><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>n = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span>s = <span class="tok-n">0</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span><span class="tok-k">for</span> i <span class="tok-k">in</span> range(<span class="tok-n">1</span>, n + <span class="tok-n">1</span>):</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">4</span>    s += i * i</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span><span class="tok-b">print</span>(s)</span></code></pre><p>每一轮先算当前数的平方，再加到总数里。</p><button data-copy="n = int(input())
+s = 0
+for i in range(1, n + 1):
+    s += i * i
+print(s)">复制代码</button></dialog></div><template>每一轮先算当前数的平方，再加到总数里。 如果没有符合条件的数，总数应保留初值 0。</template></section><section class="slide practice" id="c3"><header>循环累加　/　独立练习<span>13 / 30</span></header><h1>偶数之和</h1><p class="sp-lead">输入正整数 n，输出 1 到 n 之间所有偶数的和，包含偶数 n。没有偶数时输出 0。</p><div class="sp-stage"><div class="split lab"><div><h2>C3.py</h2><div class="actions"><button data-fill-toggle aria-expanded="false">关键行填空</button><button data-answer>查看参考代码</button></div><div data-normal><p>从 1 开始数到 1，没有偶数，合计应该是多少？</p><p>按样例输入一次，再用复测数据重新运行。逐行核对输出。</p><p class="anchor">填空位置　示例第 3 行　<code>for i in ______:</code></p></div><div data-fill hidden><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>n = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span>s = <span class="tok-n">0</span></span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">3</span><span class="tok-k">for</span> i <span class="tok-k">in</span> <span class="tok-blank">______</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>    s += i</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span><span class="tok-b">print</span>(s)</span></code></pre></div></div><div><h2>样例</h2><div class="io"><div>输入<pre>6</pre></div><div>输出<pre>12</pre></div></div><h2>复测</h2><div class="io"><div>输入<pre>1</pre></div><div>输出<pre>0</pre></div></div></div></div><p class="submit">两次输出都正确后，将 C3.py 和两次运行结果提交到课堂练习系统。</p><dialog><form method="dialog"><button>关闭</button></form><h2>C3.py　参考代码</h2><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>n = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span>s = <span class="tok-n">0</span></span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">3</span><span class="tok-k">for</span> i <span class="tok-k">in</span> range(<span class="tok-n">2</span>, n + <span class="tok-n">1</span>, <span class="tok-n">2</span>):</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>    s += i</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span><span class="tok-b">print</span>(s)</span></code></pre><p>先写出 2、4、6 的共同规律，再确定起点、终点和步长。</p><button data-copy="n = int(input())
+s = 0
+for i in range(2, n + 1, 2):
+    s += i
+print(s)">复制代码</button></dialog></div><template>先写出 2、4、6 的共同规律，再确定起点、终点和步长。 如果没有符合条件的数，总数应保留初值 0。</template></section><section class="slide intro" id="q4"><header>字符串切片　/　例题与手算<span>14 / 30</span></header><h1>提取前缀</h1><p class="sp-lead">输入一行至少含 2 个字符的编号，输出开头两个字符。</p><div class="sp-stage"><div class="split question"><div><h2>样例</h2><div class="io"><div>输入<pre>ABCDE</pre></div><div>输出<pre>AB</pre></div></div><p>给 A 到 E 标上位置，从 0 开始。圈出要保留的两个字符。</p></div><div><h2>切片的起点和终点</h2><table><thead><tr><th>字符</th><th>位置</th><th>是否取出</th></tr></thead><tbody><tr><td><button data-trace="位置从 0 开始。">A</button></td><td>0</td><td>取出</td></tr><tr><td><button data-trace="取完位置 1，已经得到两个字符。">B</button></td><td>1</td><td>取出</td></tr><tr><td><button data-trace="右端点 2 表示到这里停止，C 不在结果中。">C</button></td><td>2</td><td>停止</td></tr><tr><td><button data-trace="切片已结束，D 不进入结果。">D</button></td><td>3</td><td>跳过</td></tr><tr><td><button data-trace="最后一个字符还可以用位置 -1 访问。">E</button></td><td>4</td><td>跳过</td></tr></tbody></table><p class="explain" aria-live="polite">最后一个字符还可以用位置 -1 访问。</p></div></div></div><template>用 ABCDE 对照位置 0、1、2、3、4。[:2] 取位置 0 和 1，[-2:] 从倒数第二位取到末尾。</template></section><section class="slide example" id="s4"><header>代码讲解<span>15 / 30</span></header><h1>字符串切片</h1><p class="sp-lead">编号可能以 0 开头，读入后保留为字符串。切片的右端位置不取。</p><div class="sp-stage"><div class="split"><div><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>s = <span class="tok-b">input</span>()</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-b">print</span>(s[:<span class="tok-n">2</span>])</span></code></pre><div class="run"><div class="io"><div>输入<pre>ABCDE</pre></div><div>输出<pre>AB</pre></div></div><button data-copy="s = input()
+print(s[:2])">复制代码</button></div></div><div class="guide"><div><b>1</b><span>用 input() 直接读成字符串，编号开头的 0 才能保留。</span></div><div><b>2</b><span>方括号中的冒号表示切片。省略起点就从头开始，右端点 2 不取，结果是 AB。</span></div></div></div><p class="error"><b>易错点</b>若先把 00123 转成整数，开头的两个 0 会丢失。再转回字符串也只能得到 123。</p></div><template>若先把 00123 转成整数，开头的两个 0 会丢失。再转回字符串也只能得到 123。
+用 00123 检查学生是否把编号转成了整数。 用开头带 0 的编号复测。</template></section><section class="slide practice" id="b4"><header>字符串切片　/　变式练习<span>16 / 30</span></header><h1>提取后缀</h1><p class="sp-lead">输入一行至少含 2 个字符的编号，输出末尾两个字符。</p><div class="sp-stage"><div class="split lab"><div><h2>B4.py</h2><div class="actions"><button data-fill-toggle aria-expanded="false">关键行填空</button><button data-answer>查看参考代码</button></div><div data-normal><p>比较 ABCDE 和 A03 的末两位，检查开头的 0 还在不在。</p><p>按样例输入一次，再用复测数据重新运行。逐行核对输出。</p><p class="anchor">填空位置　示例第 2 行　<code>print(______)</code></p></div><div data-fill hidden><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>s = <span class="tok-b">input</span>()</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-b">print</span>(<span class="tok-blank">______</span>)</span></code></pre></div></div><div><h2>样例</h2><div class="io"><div>输入<pre>ABCDE</pre></div><div>输出<pre>DE</pre></div></div><h2>复测</h2><div class="io"><div>输入<pre>A03</pre></div><div>输出<pre>03</pre></div></div></div></div><p class="submit">两次输出都正确后，将 B4.py 和两次运行结果提交到课堂练习系统。</p><dialog><form method="dialog"><button>关闭</button></form><h2>B4.py　参考代码</h2><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>s = <span class="tok-b">input</span>()</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-b">print</span>(s[-<span class="tok-n">2</span>:])</span></code></pre><p>先在纸上标出倒数第二个字符的位置。</p><button data-copy="s = input()
+print(s[-2:])">复制代码</button></dialog></div><template>先在纸上标出倒数第二个字符的位置。 用开头带 0 的编号复测。</template></section><section class="slide practice" id="c4"><header>字符串切片　/　独立练习<span>17 / 30</span></header><h1>拼接首尾</h1><p class="sp-lead">输入一行至少含 2 个字符的编号，把首字符和末字符连在一起输出，中间无空格。</p><div class="sp-stage"><div class="split lab"><div><h2>C4.py</h2><div class="actions"><button data-fill-toggle aria-expanded="false">关键行填空</button><button data-answer>查看参考代码</button></div><div data-normal><p>把输入缩短到两个字符，核对首尾顺序。</p><p>按样例输入一次，再用复测数据重新运行。逐行核对输出。</p><p class="anchor">填空位置　示例第 2 行　<code>print(______)</code></p></div><div data-fill hidden><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>s = <span class="tok-b">input</span>()</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-b">print</span>(<span class="tok-blank">______</span>)</span></code></pre></div></div><div><h2>样例</h2><div class="io"><div>输入<pre>A736Z</pre></div><div>输出<pre>AZ</pre></div></div><h2>复测</h2><div class="io"><div>输入<pre>01</pre></div><div>输出<pre>01</pre></div></div></div></div><p class="submit">两次输出都正确后，将 C4.py 和两次运行结果提交到课堂练习系统。</p><dialog><form method="dialog"><button>关闭</button></form><h2>C4.py　参考代码</h2><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>s = <span class="tok-b">input</span>()</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-b">print</span>(s[<span class="tok-n">0</span>] + s[-<span class="tok-n">1</span>])</span></code></pre><p>分别取首字符和末字符。题目要求它们紧挨着输出。</p><button data-copy="s = input()
+print(s[0] + s[-1])">复制代码</button></dialog></div><template>分别取首字符和末字符。题目要求它们紧挨着输出。 用开头带 0 的编号复测。</template></section><section class="slide intro" id="q5"><header>一行多值与条件统计　/　例题与手算<span>18 / 30</span></header><h1>达标人数</h1><p class="sp-lead">输入一行用空格分隔的若干整数分数，输出至少 60 分的人数。</p><div class="sp-stage"><div class="split question"><div><h2>样例</h2><div class="io"><div>输入<pre>50 60 80</pre></div><div>输出<pre>2</pre></div></div><p>圈出达标的分数，每圈出一个就记一笔。</p></div><div><h2>达标人数的累计过程</h2><table><thead><tr><th>分数</th><th>是否达到 60 分</th><th>累计人数</th></tr></thead><tbody><tr><td><button data-trace="50 未达标，人数保持为 0。">50</button></td><td>否</td><td>0</td></tr><tr><td><button data-trace="60 恰好达标，人数加 1。">60</button></td><td>是</td><td>1</td></tr><tr><td><button data-trace="80 也达标，人数再加 1，最终为 2。">80</button></td><td>是</td><td>2</td></tr></tbody></table><p class="explain" aria-live="polite">80 也达标，人数再加 1，最终为 2。</p></div></div></div><template>输入 50 60 80，符合条件的是 60 和 80。人数是 2，分数之和是 140。</template></section><section class="slide example" id="s5"><header>代码讲解<span>19 / 30</span></header><h1>一行多值与条件统计</h1><p class="sp-lead">一行多个整数先用 split() 拆开，逐个转成整数。问数量加 1，问总量加当前值。</p><div class="sp-stage"><div class="split"><div><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>total = <span class="tok-n">0</span></span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">for</span> item <span class="tok-k">in</span> <span class="tok-b">input</span>().split():</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span>    x = <span class="tok-b">int</span>(item)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>    <span class="tok-k">if</span> x &gt;= <span class="tok-n">60</span>:</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">5</span>        total += <span class="tok-n">1</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">6</span><span class="tok-b">print</span>(total)</span></code></pre><div class="run"><div class="io"><div>输入<pre>50 60 80</pre></div><div>输出<pre>2</pre></div></div><button data-copy="total = 0
+for item in input().split():
+    x = int(item)
+    if x &gt;= 60:
+        total += 1
+print(total)">复制代码</button></div></div><div class="guide"><div><b>1–2</b><span>人数从 0 开始。一行有多个分数，split() 按空白把这一行拆成几段。</span></div><div><b>3–5</b><span>把每一段转成整数。每遇到一个达标分数，人数加 1。</span></div><div><b>6</b><span>全部检查完，再输出累计人数。</span></div></div></div><p class="error"><b>易错点</b>若每轮加上分数 x，结果会是 140。题目问人数，60 和 80 各代表一个人。</p></div><template>若每轮加上分数 x，结果会是 140。题目问人数，60 和 80 各代表一个人。
+让学生指出 total += 1 和 total += x 各自的单位。 若整行直接传给 int，会因空格而报 ValueError。先拆开，再逐个转换。</template></section><section class="slide practice" id="b5"><header>一行多值与条件统计　/　变式练习<span>20 / 30</span></header><h1>达标者总分</h1><p class="sp-lead">输入一行空格分隔的整数分数，输出所有至少 60 分的分数之和。无人达标时输出 0。</p><div class="sp-stage"><div class="split lab"><div><h2>B5.py</h2><div class="actions"><button data-fill-toggle aria-expanded="false">关键行填空</button><button data-answer>查看参考代码</button></div><div data-normal><p>符合条件时，合计增加 1 还是增加这次的分数？</p><p>按样例输入一次，再用复测数据重新运行。逐行核对输出。</p><p class="anchor">填空位置　示例第 5 行　<code>______</code></p></div><div data-fill hidden><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>total = <span class="tok-n">0</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">for</span> item <span class="tok-k">in</span> <span class="tok-b">input</span>().split():</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span>    x = <span class="tok-b">int</span>(item)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>    <span class="tok-k">if</span> x &gt;= <span class="tok-n">60</span>:</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">5</span>        <span class="tok-blank">______</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">6</span><span class="tok-b">print</span>(total)</span></code></pre></div></div><div><h2>样例</h2><div class="io"><div>输入<pre>50 60 80</pre></div><div>输出<pre>140</pre></div></div><h2>复测</h2><div class="io"><div>输入<pre>59 60</pre></div><div>输出<pre>60</pre></div></div></div></div><p class="submit">两次输出都正确后，将 B5.py 和两次运行结果提交到课堂练习系统。</p><dialog><form method="dialog"><button>关闭</button></form><h2>B5.py　参考代码</h2><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>total = <span class="tok-n">0</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">for</span> item <span class="tok-k">in</span> <span class="tok-b">input</span>().split():</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span>    x = <span class="tok-b">int</span>(item)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>    <span class="tok-k">if</span> x &gt;= <span class="tok-n">60</span>:</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">5</span>        total += x</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">6</span><span class="tok-b">print</span>(total)</span></code></pre><p>60 和 80 这两次应各加多少？先写出算式。</p><button data-copy="total = 0
+for item in input().split():
+    x = int(item)
+    if x &gt;= 60:
+        total += x
+print(total)">复制代码</button></dialog></div><template>60 和 80 这两次应各加多少？先写出算式。 若整行直接传给 int，会因空格而报 ValueError。先拆开，再逐个转换。</template></section><section class="slide practice" id="c5"><header>一行多值与条件统计　/　独立练习<span>21 / 30</span></header><h1>负数个数</h1><p class="sp-lead">输入一行空格分隔的若干整数，输出小于 0 的数有几个。</p><div class="sp-stage"><div class="split lab"><div><h2>C5.py</h2><div class="actions"><button data-fill-toggle aria-expanded="false">关键行填空</button><button data-answer>查看参考代码</button></div><div data-normal><p>输入里有 0 但没有负数，计数器最后是多少？</p><p>按样例输入一次，再用复测数据重新运行。逐行核对输出。</p><p class="anchor">填空位置　示例第 3 行　<code>if ______:</code></p></div><div data-fill hidden><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>count = <span class="tok-n">0</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">for</span> item <span class="tok-k">in</span> <span class="tok-b">input</span>().split():</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">3</span>    <span class="tok-k">if</span> <span class="tok-blank">______</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>        count += <span class="tok-n">1</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span><span class="tok-b">print</span>(count)</span></code></pre></div></div><div><h2>样例</h2><div class="io"><div>输入<pre>-3 0 4 -1</pre></div><div>输出<pre>2</pre></div></div><h2>复测</h2><div class="io"><div>输入<pre>0 5</pre></div><div>输出<pre>0</pre></div></div></div></div><p class="submit">两次输出都正确后，将 C5.py 和两次运行结果提交到课堂练习系统。</p><dialog><form method="dialog"><button>关闭</button></form><h2>C5.py　参考代码</h2><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>count = <span class="tok-n">0</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">for</span> item <span class="tok-k">in</span> <span class="tok-b">input</span>().split():</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">3</span>    <span class="tok-k">if</span> <span class="tok-b">int</span>(item) &lt; <span class="tok-n">0</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>        count += <span class="tok-n">1</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span><span class="tok-b">print</span>(count)</span></code></pre><p>零不算负数。先判断当前数，再决定是否增加计数。</p><button data-copy="count = 0
+for item in input().split():
+    if int(item) &lt; 0:
+        count += 1
+print(count)">复制代码</button></dialog></div><template>零不算负数。先判断当前数，再决定是否增加计数。 若整行直接传给 int，会因空格而报 ValueError。先拆开，再逐个转换。</template></section><section class="slide intro" id="q6"><header>函数定义与调用　/　例题与手算<span>22 / 30</span></header><h1>矩形面积</h1><p class="sp-lead">分两行输入正整数长和宽。定义并调用 area(a, b)，返回面积，主程序输出结果。</p><div class="sp-stage"><div class="split question"><div><h2>样例</h2><div class="io"><div>输入<pre>3
+5</pre></div><div>输出<pre>15</pre></div></div><p>把 3 和 5 代入面积公式，写出函数要返回的值。</p></div><div><h2>函数的参数与返回值</h2><table><thead><tr><th>执行位置</th><th>传入或计算</th><th>得到的值</th></tr></thead><tbody><tr><td><button data-trace="读入时先保存两个数。">读入两行</button></td><td>长 3，宽 5</td><td>x = 3，y = 5</td></tr><tr><td><button data-trace="调用时按顺序将 x 和 y 的值交给 a 和 b。">调用 area</button></td><td>a = 3，b = 5</td><td>3 × 5</td></tr><tr><td><button data-trace="函数返回 15，外层的 print 把 15 显示出来。">返回主程序</button></td><td>return 15</td><td>15</td></tr></tbody></table><p class="explain" aria-live="polite">函数返回 15，外层的 print 把 15 显示出来。</p></div></div></div><template>输入 3 和 5，调用 area(3, 5) 得到 15，外面的 print 把 15 输出一次。</template></section><section class="slide example" id="s6"><header>代码讲解<span>23 / 30</span></header><h1>函数定义与调用</h1><p class="sp-lead">先确定参数和返回值，再读入数据、调用函数并输出结果。</p><div class="sp-stage"><div class="split"><div><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span><span class="tok-k">def</span> <span class="tok-f">area</span>(a, b):</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span>    <span class="tok-k">return</span> a * b</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>x = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>y = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">6</span><span class="tok-b">print</span>(area(x, y))</span></code></pre><div class="run"><div class="io"><div>输入<pre>3
+5</pre></div><div>输出<pre>15</pre></div></div><button data-copy="def area(a, b):
+    return a * b
+
+x = int(input())
+y = int(input())
+print(area(x, y))">复制代码</button></div></div><div class="guide"><div><b>1–2</b><span>def 定义计算规则。调用时才进入函数体，return 把结果交回调用处。</span></div><div><b>4–5</b><span>长和宽各占一行，需要读取两次。</span></div><div><b>6</b><span>先算 area(x, y)，再把返回的 15 交给 print。</span></div></div></div><p class="error"><b>易错点</b>若在函数里只打印面积，函数会返回 None。外层再打印一次，屏幕就会多出一行 None。</p></div><template>若在函数里只打印面积，函数会返回 None。外层再打印一次，屏幕就会多出一行 None。
+若看到一行数字和一行 None，问函数最终返回了什么。 先记下调用处需要拿到的值，再决定 return 后写什么。</template></section><section class="slide practice" id="b6"><header>函数定义与调用　/　变式练习<span>24 / 30</span></header><h1>矩形周长</h1><p class="sp-lead">分两行输入正整数长和宽。定义并调用 perimeter(a, b)，返回周长，主程序输出结果。</p><div class="sp-stage"><div class="split lab"><div><h2>B6.py</h2><div class="actions"><button data-fill-toggle aria-expanded="false">关键行填空</button><button data-answer>查看参考代码</button></div><div data-normal><p>长宽都取 1，能区分算出来的是面积还是周长吗？</p><p>按样例输入一次，再用复测数据重新运行。逐行核对输出。</p><p class="anchor">填空位置　示例第 2 行　<code>return ______</code></p></div><div data-fill hidden><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span><span class="tok-k">def</span> <span class="tok-f">perimeter</span>(a, b):</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span>    <span class="tok-k">return</span> <span class="tok-blank">______</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>x = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>y = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">6</span><span class="tok-b">print</span>(perimeter(x, y))</span></code></pre></div></div><div><h2>样例</h2><div class="io"><div>输入<pre>3
+5</pre></div><div>输出<pre>16</pre></div></div><h2>复测</h2><div class="io"><div>输入<pre>1
+1</pre></div><div>输出<pre>4</pre></div></div></div></div><p class="submit">两次输出都正确后，将 B6.py 和两次运行结果提交到课堂练习系统。</p><dialog><form method="dialog"><button>关闭</button></form><h2>B6.py　参考代码</h2><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span><span class="tok-k">def</span> <span class="tok-f">perimeter</span>(a, b):</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span>    <span class="tok-k">return</span> <span class="tok-n">2</span> * (a + b)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>x = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>y = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">6</span><span class="tok-b">print</span>(perimeter(x, y))</span></code></pre><p>把长和宽各算两次。检查定义和调用是否都用了新函数名。</p><button data-copy="def perimeter(a, b):
+    return 2 * (a + b)
+
+x = int(input())
+y = int(input())
+print(perimeter(x, y))">复制代码</button></dialog></div><template>把长和宽各算两次。检查定义和调用是否都用了新函数名。 先记下调用处需要拿到的值，再决定 return 后写什么。</template></section><section class="slide practice" id="c6"><header>函数定义与调用　/　独立练习<span>25 / 30</span></header><h1>计算差值</h1><p class="sp-lead">分两行输入两个整数。定义并调用 gap(a, b)，返回两数之差的绝对值，主程序输出结果。</p><div class="sp-stage"><div class="split lab"><div><h2>C6.py</h2><div class="actions"><button data-fill-toggle aria-expanded="false">关键行填空</button><button data-answer>查看参考代码</button></div><div data-normal><p>把两个参数设为相同值，检查返回值和打印次数。</p><p>按样例输入一次，再用复测数据重新运行。逐行核对输出。</p><p class="anchor">填空位置　示例第 2 行　<code>return ______</code></p></div><div data-fill hidden><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span><span class="tok-k">def</span> <span class="tok-f">gap</span>(a, b):</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span>    <span class="tok-k">return</span> <span class="tok-blank">______</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>x = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>y = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">6</span><span class="tok-b">print</span>(gap(x, y))</span></code></pre></div></div><div><h2>样例</h2><div class="io"><div>输入<pre>3
+8</pre></div><div>输出<pre>5</pre></div></div><h2>复测</h2><div class="io"><div>输入<pre>7
+7</pre></div><div>输出<pre>0</pre></div></div></div></div><p class="submit">两次输出都正确后，将 C6.py 和两次运行结果提交到课堂练习系统。</p><dialog><form method="dialog"><button>关闭</button></form><h2>C6.py　参考代码</h2><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span><span class="tok-k">def</span> <span class="tok-f">gap</span>(a, b):</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span>    <span class="tok-k">return</span> abs(a - b)</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>x = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>y = <span class="tok-b">int</span>(<span class="tok-b">input</span>())</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">6</span><span class="tok-b">print</span>(gap(x, y))</span></code></pre><p>两数的顺序可能颠倒，差值的绝对值始终非负。</p><button data-copy="def gap(a, b):
+    return abs(a - b)
+
+x = int(input())
+y = int(input())
+print(gap(x, y))">复制代码</button></dialog></div><template>两数的顺序可能颠倒，差值的绝对值始终非负。 先记下调用处需要拿到的值，再决定 return 后写什么。</template></section><section class="slide intro" id="q7"><header>字典计数与查询　/　例题与手算<span>26 / 30</span></header><h1>查询字符次数</h1><p class="sp-lead">第一行输入非空英文或数字字符串，第二行输入一个字符。用字典计数，输出该字符的出现次数，区分大小写。</p><div class="sp-stage"><div class="split question"><div><h2>样例</h2><div class="io"><div>输入<pre>aA1a
+a</pre></div><div>输出<pre>2</pre></div></div><p>分别给 a 和 A 记次数，再按第二行指定的字符查找。</p></div><div><h2>字典中每个字符的次数</h2><table><thead><tr><th>读到字符</th><th>原有次数</th><th>更新后的次数</th></tr></thead><tbody><tr><td><button data-trace="第一次看到 a，按 0 次起算。">a</button></td><td>0</td><td>1</td></tr><tr><td><button data-trace="大写 A 是另一个键，小写 a 的次数仍是 1。">A</button></td><td>0</td><td>1</td></tr><tr><td><button data-trace="数字字符 1 也单独计数。">1</button></td><td>0</td><td>1</td></tr><tr><td><button data-trace="再次遇到 a，原来的 1 变成 2。第二行查询 a，所以输出 2。">a</button></td><td>1</td><td>2</td></tr></tbody></table><p class="explain" aria-live="polite">再次遇到 a，原来的 1 变成 2。第二行查询 a，所以输出 2。</p></div></div></div><template>输入 aA1a，下一行输入 a。第二次读到 a 时次数从 1 变成 2，最终输出 2。</template></section><section class="slide example" id="s7"><header>代码讲解<span>27 / 30</span></header><h1>字典计数与查询</h1><p class="sp-lead">先逐个记录每个字符出现了几次，再读入要查询的字符。</p><div class="sp-stage"><div class="split"><div><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>counts = {}</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">for</span> ch <span class="tok-k">in</span> <span class="tok-b">input</span>():</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">3</span>    counts[ch] = counts.get(ch, <span class="tok-n">0</span>) + <span class="tok-n">1</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>target = <span class="tok-b">input</span>()</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">5</span><span class="tok-b">print</span>(counts.get(target, <span class="tok-n">0</span>))</span></code></pre><div class="run"><div class="io"><div>输入<pre>aA1a
+a</pre></div><div>输出<pre>2</pre></div></div><button data-copy="counts = {}
+for ch in input():
+    counts[ch] = counts.get(ch, 0) + 1
+target = input()
+print(counts.get(target, 0))">复制代码</button></div></div><div class="guide"><div><b>1–3</b><span>建立空字典。逐个读第一行的字符。get(ch, 0) 在找不到键时给出 0，加 1 后再写回。</span></div><div><b>4–5</b><span>第二行是要查的字符。用 get 查询，查不到就输出 0。</span></div></div></div><p class="error"><b>易错点</b>直接访问 counts[ch] 时，如果这个键还不存在，就会出现 KeyError。首次计数要给出初值。</p></div><template>直接访问 counts[ch] 时，如果这个键还不存在，就会出现 KeyError。首次计数要给出初值。
+对照 aA1a，逐个指出哪些字符会被计入。 查询从未出现的单词时，结果应为 0。</template></section><section class="slide practice" id="b7"><header>字典计数与查询　/　变式练习<span>28 / 30</span></header><h1>只统计小写字母</h1><p class="sp-lead">首行输入英文或数字字符串，次行输入一个字符。只统计小写字母，输出查询字符的次数。其他字符输出 0。</p><div class="sp-stage"><div class="split lab"><div><h2>B7.py</h2><div class="actions"><button data-fill-toggle aria-expanded="false">关键行填空</button><button data-answer>查看参考代码</button></div><div data-normal><p>只把查询字符从大写 A 改成小写 a，次数怎样变化？</p><p>按样例输入一次，再用复测数据重新运行。逐行核对输出。</p><p class="anchor">填空位置　示例第 3 行　<code>if ______:</code></p></div><div data-fill hidden><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>counts = {}</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">for</span> ch <span class="tok-k">in</span> <span class="tok-b">input</span>():</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">3</span>    <span class="tok-k">if</span> <span class="tok-blank">______</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>        counts[ch] = counts.get(ch, <span class="tok-n">0</span>) + <span class="tok-n">1</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>target = <span class="tok-b">input</span>()</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">6</span><span class="tok-b">print</span>(counts.get(target, <span class="tok-n">0</span>))</span></code></pre></div></div><div><h2>样例</h2><div class="io"><div>输入<pre>aA1a
+A</pre></div><div>输出<pre>0</pre></div></div><h2>复测</h2><div class="io"><div>输入<pre>aA1a
+a</pre></div><div>输出<pre>2</pre></div></div></div></div><p class="submit">两次输出都正确后，将 B7.py 和两次运行结果提交到课堂练习系统。</p><dialog><form method="dialog"><button>关闭</button></form><h2>B7.py　参考代码</h2><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>counts = {}</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">for</span> ch <span class="tok-k">in</span> <span class="tok-b">input</span>():</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">3</span>    <span class="tok-k">if</span> <span class="tok-s">&quot;a&quot;</span> &lt;= ch &lt;= <span class="tok-s">&quot;z&quot;</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>        counts[ch] = counts.get(ch, <span class="tok-n">0</span>) + <span class="tok-n">1</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span>target = <span class="tok-b">input</span>()</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">6</span><span class="tok-b">print</span>(counts.get(target, <span class="tok-n">0</span>))</span></code></pre><p>先判断当前字符是不是小写字母，再决定是否更新次数。</p><button data-copy="counts = {}
+for ch in input():
+    if &quot;a&quot; &lt;= ch &lt;= &quot;z&quot;:
+        counts[ch] = counts.get(ch, 0) + 1
+target = input()
+print(counts.get(target, 0))">复制代码</button></dialog></div><template>先判断当前字符是不是小写字母，再决定是否更新次数。 查询从未出现的单词时，结果应为 0。</template></section><section class="slide practice" id="c7"><header>字典计数与查询　/　独立练习<span>29 / 30</span></header><h1>查询单词次数</h1><p class="sp-lead">第一行输入空格分隔的若干英文单词，第二行输入一个单词。用字典计数，区分大小写，输出该词出现次数，未出现输出 0。</p><div class="sp-stage"><div class="split lab"><div><h2>C7.py</h2><div class="actions"><button data-fill-toggle aria-expanded="false">关键行填空</button><button data-answer>查看参考代码</button></div><div data-normal><p>查一个从未出现的词，程序应该返回什么？</p><p>按样例输入一次，再用复测数据重新运行。逐行核对输出。</p><p class="anchor">填空位置　示例第 2 行　<code>for word in ______:</code></p></div><div data-fill hidden><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>counts = {}</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">for</span> word <span class="tok-k">in</span> <span class="tok-blank">______</span>:</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span>    counts[word] = counts.get(word, <span class="tok-n">0</span>) + <span class="tok-n">1</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>key = <span class="tok-b">input</span>()</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span><span class="tok-b">print</span>(counts.get(key, <span class="tok-n">0</span>))</span></code></pre></div></div><div><h2>样例</h2><div class="io"><div>输入<pre>red blue red
+red</pre></div><div>输出<pre>2</pre></div></div><h2>复测</h2><div class="io"><div>输入<pre>cat dog
+bird</pre></div><div>输出<pre>0</pre></div></div></div></div><p class="submit">两次输出都正确后，将 C7.py 和两次运行结果提交到课堂练习系统。</p><dialog><form method="dialog"><button>关闭</button></form><h2>C7.py　参考代码</h2><pre class="sp-code"><code><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">1</span>counts = {}</span><span class="sp-code-line hl"><span class="sp-ln" aria-hidden="true">2</span><span class="tok-k">for</span> word <span class="tok-k">in</span> <span class="tok-b">input</span>().split():</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">3</span>    counts[word] = counts.get(word, <span class="tok-n">0</span>) + <span class="tok-n">1</span></span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">4</span>key = <span class="tok-b">input</span>()</span><span class="sp-code-line"><span class="sp-ln" aria-hidden="true">5</span><span class="tok-b">print</span>(counts.get(key, <span class="tok-n">0</span>))</span></code></pre><p>统计单位变为整个单词。先把第一行按空格拆开，再一个词一个词地数。</p><button data-copy="counts = {}
+for word in input().split():
+    counts[word] = counts.get(word, 0) + 1
+key = input()
+print(counts.get(key, 0))">复制代码</button></dialog></div><template>统计单位变为整个单词。先把第一行按空格拆开，再一个词一个词地数。 查询从未出现的单词时，结果应为 0。</template></section><section class="slide summary" id="check"><header>复习清单<span>30 / 30</span></header><h1>编程题交卷检查</h1><p class="sp-lead">每道题单独运行。先核对样例，再换一组能暴露错误的输入。</p><div class="sp-stage"><div class="checks"><div><b>输入行数</b><span>两行各一个数，分两次读。一行多个数，先拆开。</span></div><div><b>临界值</b><span>“至少 60”要测 60，“超过 60”也要测 60。</span></div><div><b>循环范围</b><span>上限是 1 时，检查最后一个数有没有算进去。</span></div><div><b>输出格式</b><span>逐个核对空格、大小写和换行，删除额外的输入提示。</span></div><div><b>函数调用</b><span>检查函数是否被调用，返回值是否只输出一次。</span></div></div><p>重做一道曾经出错的题，提交修改后的源码和两组结果。</p><button data-copy="输入行数　两行各一个数，分两次读。一行多个数，先拆开。
+临界值　“至少 60”要测 60，“超过 60”也要测 60。
+循环范围　上限是 1 时，检查最后一个数有没有算进去。
+输出格式　逐个核对空格、大小写和换行，删除额外的输入提示。
+函数调用　检查函数是否被调用，返回值是否只输出一次。">复制检查清单</button></div><template>从学生自己生成的卷子中选一道同类题。要求合上课件重写，并指出条件变化影响哪一行。</template></section></main>
+<nav><button id="prev">← 上一页</button><span id="counter"></span><button id="next">下一页 →</button><button id="toc">目录</button><button id="notes">详解</button></nav>
+<dialog id="drawer"><form method="dialog"><button>关闭</button></form><h2></h2><div class="index"></div></dialog>
+<template id="menu"><button data-jump="0">复习安排</button><button data-jump="1">整数运算与输出顺序<small>02</small></button><button data-jump="5">条件判断与临界值<small>06</small></button><button data-jump="9">循环累加<small>10</small></button><button data-jump="13">字符串切片<small>14</small></button><button data-jump="17">一行多值与条件统计<small>18</small></button><button data-jump="21">函数定义与调用<small>22</small></button><button data-jump="25">字典计数与查询<small>26</small></button><button data-jump="29">交卷检查</button></template>
+<script>'use strict';
+const slides = [...document.querySelectorAll('.slide')];
+const deck = document.querySelector('.deck');
+const counter = document.querySelector('#counter');
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+function show(index) {
+  current = Math.max(0, Math.min(slides.length - 1, index));
+  slides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === current);
+    slide.setAttribute('aria-hidden', String(i !== current));
+  });
+  counter.textContent = `${current + 1} / ${slides.length}`;
+  prev.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  const url = new URL(location.href);
+  url.searchParams.set('slide', String(current + 1));
+  history.replaceState(null, '', url);
+}
+function resize() {
+  const scale = Math.min(innerWidth / 1280, Math.max(1, innerHeight - 56) / 720);
+  deck.style.transform = `scale(${scale})`;
+}
+prev.addEventListener('click', () => show(current - 1));
+next.addEventListener('click', () => show(current + 1));
+document.addEventListener('keydown', event => {
+  if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (event.target.closest('button') && [' ', 'Enter'].includes(event.key)) return;
+  if (['ArrowRight', 'PageDown', ' ', 'ArrowLeft', 'PageUp', 'Home', 'End'].includes(event.key)) {
+    event.preventDefault();
+    if (['ArrowRight', 'PageDown', ' '].includes(event.key)) show(current + 1);
+    if (['ArrowLeft', 'PageUp'].includes(event.key)) show(current - 1);
+    if (event.key === 'Home') show(0);
+    if (event.key === 'End') show(slides.length - 1);
+  }
+});
+window.addEventListener('resize', resize);
+const requested = Number(new URL(location.href).searchParams.get('slide'));
+show(Number.isInteger(requested) && requested > 0 ? requested - 1 : 0);
+resize();
+// 步进仅展示源稿中声明的执行快照；切页后保留本页演示进度。
+document.querySelectorAll('.stepper').forEach(stepper => {
+  const frames = [...stepper.querySelectorAll('.step-frame')];
+  const previous = stepper.querySelector('[data-step-prev]');
+  const following = stepper.querySelector('[data-step-next]');
+  function step(delta) {
+    const index = Math.max(0, Math.min(frames.length - 1, Number(stepper.dataset.stepIndex) + delta));
+    stepper.dataset.stepIndex = String(index);
+    frames.forEach((frame, i) => { frame.hidden = i !== index; });
+    stepper.querySelector('.step-count').textContent = `${index + 1} / ${frames.length}`;
+    previous.disabled = index === 0;
+    following.disabled = index === frames.length - 1;
+  }
+  previous.addEventListener('click', () => step(-1));
+  following.addEventListener('click', () => step(1));
+  step(0);
+});
+document.querySelectorAll('.programming').forEach(panel => {
+  function highlight(line) {
+    panel.querySelectorAll('[data-code-line]').forEach(row => row.classList.toggle('linked', row.dataset.codeLine === line));
+    panel.querySelectorAll('[data-output-line]').forEach(row => row.classList.toggle('linked', row.dataset.outputLine === line));
+  }
+  panel.addEventListener('pointerover', event => {
+    const row = event.target.closest('[data-code-line], [data-output-line]');
+    if (row) highlight(row.dataset.codeLine || row.dataset.outputLine);
+  });
+  panel.addEventListener('pointerleave', () => highlight(''));
+  panel.addEventListener('focusin', event => {
+    const row = event.target.closest('[data-code-line]');
+    if (row) highlight(row.dataset.codeLine);
+  });
+  panel.addEventListener('focusout', () => highlight(''));
+});
+// 操作图按步骤切换；显示的是标明来源的官方截图，不模拟软件操作。
+document.querySelectorAll('.operation-gallery').forEach(gallery => {
+  const buttons=[...gallery.querySelectorAll('[data-shot-select]')];
+  const frames=[...gallery.querySelectorAll('[data-shot-frame]')];
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    const index=button.dataset.shotSelect;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    frames.forEach(frame=>{frame.hidden=frame.dataset.shotFrame!==index;});
+  }));
+});
+
+const drawer = document.querySelector('#drawer');
+function openDrawer(menu) {
+  const slide = document.querySelector('.active.slide');
+  drawer.querySelector('h2').textContent = menu ? '题型目录' : slide.querySelector('h1').textContent;
+  const source = menu ? document.querySelector('#menu') : slide.querySelector('template');
+  drawer.querySelector('.index').replaceChildren(source.content.cloneNode(true));
+  drawer.showModal();
+}
+document.querySelector('#toc').onclick = () => openDrawer(true);
+document.querySelector('#notes').onclick = () => openDrawer(false);
+document.querySelectorAll('dialog').forEach(d => d.onkeydown = event => event.stopPropagation());
+document.querySelectorAll('tbody').forEach(body => {
+  body.lastElementChild.classList.add('selected');
+  body.querySelectorAll('tr').forEach(row => {
+    row.onclick = () => {
+      body.querySelector('.selected').classList.remove('selected');
+      row.classList.add('selected');
+      body.closest('table').nextElementSibling.textContent = row.querySelector('button').dataset.trace;
+    };
+  });
+});
+document.addEventListener('click', async event => {
+  const b = event.target.closest('button');
+  if (!b) return;
+  const slide = b.closest('.slide');
+  if (b.hasAttribute('data-jump')) {
+    drawer.close();
+    show(Number(b.dataset.jump));
+  }
+  if (b.hasAttribute('data-answer')) slide.querySelector('dialog').showModal();
+  if (b.hasAttribute('data-fill-toggle')) {
+    const open = slide.querySelector('[data-fill]').hidden;
+    slide.querySelector('[data-normal]').hidden = open;
+    slide.querySelector('[data-fill]').hidden = !open;
+    b.setAttribute('aria-expanded',String(open));
+    b.textContent = open ? '收起填空' : '关键行填空';
+  }
+  if (b.hasAttribute('data-copy')) {
+    const label = b.textContent;
+    let ok = true;
+    try {
+      await navigator.clipboard.writeText(b.dataset.copy);
+    } catch {
+      const field = document.createElement('textarea');
+      field.value = b.dataset.copy;
+      field.style.position = 'fixed';
+      (b.closest('dialog') || document.body).append(field);
+      field.select();
+      ok = document.execCommand('copy');
+      field.remove();
+      b.focus();
+    }
+    b.textContent = ok ? '已复制' : '请手动复制';
+    setTimeout(() => { b.textContent = label; }, 1400);
+  }
+});
+</script></body></html>

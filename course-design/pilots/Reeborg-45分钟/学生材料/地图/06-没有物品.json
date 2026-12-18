@@ -1,0 +1,34 @@
+{
+  "robots": [
+    {
+      "x": 1,
+      "y": 1,
+      "_prev_x": 1,
+      "_prev_y": 1,
+      "_prev_orientation": 0,
+      "objects": {},
+      "_orientation": 0,
+      "_is_leaky": true,
+      "_trace_history": [],
+      "_trace_style": "default",
+      "_trace_color": "seagreen",
+      "__id": 2,
+      "model": "classic"
+    }
+  ],
+  "walls": {},
+  "description": [
+    "没有物品，也应正常走到最右格并停下。"
+  ],
+  "small_tiles": false,
+  "rows": 1,
+  "cols": 4,
+  "objects": {},
+  "goal": {
+    "position": {
+      "x": 4,
+      "y": 1
+    },
+    "objects": {}
+  }
+}

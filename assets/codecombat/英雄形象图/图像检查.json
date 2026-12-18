@@ -1,0 +1,182 @@
+[
+  {
+    "path": "assets/codecombat/英雄形象图/01-DeepSeek鲸鱼娘.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.543,
+    "fully_opaque_fraction": 0.001
+  },
+  {
+    "path": "assets/codecombat/英雄形象图/02-GPT娘.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.527,
+    "fully_opaque_fraction": 0.001
+  },
+  {
+    "path": "assets/codecombat/英雄形象图/03-Claude娘.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.577,
+    "fully_opaque_fraction": 0.001
+  },
+  {
+    "path": "assets/codecombat/英雄形象图/04-GLM娘.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.58,
+    "fully_opaque_fraction": 0.001
+  },
+  {
+    "path": "assets/codecombat/英雄形象图/05-Kimi娘.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.55,
+    "fully_opaque_fraction": 0.001
+  },
+  {
+    "path": "assets/codecombat/英雄形象图/06-豆包Seed娘.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.614,
+    "fully_opaque_fraction": 0.002
+  },
+  {
+    "path": "assets/codecombat/英雄形象图/07-Grok娘.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.471,
+    "fully_opaque_fraction": 0.002
+  },
+  {
+    "path": "assets/codecombat/英雄形象图/08-Qwen娘.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.565,
+    "fully_opaque_fraction": 0.001
+  },
+  {
+    "path": "assets/codecombat/英雄形象图/09-邪典奶龙.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.691,
+    "fully_opaque_fraction": 0.001
+  },
+  {
+    "path": "assets/codecombat/英雄形象图/10-Gemini娘.png",
+    "size": [
+      1216,
+      1293
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.578,
+    "fully_opaque_fraction": 0.001
+  },
+  {
+    "path": "assets/codecombat/DeepSeek素材/01-基础形象.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.543,
+    "fully_opaque_fraction": 0.001
+  },
+  {
+    "path": "assets/codecombat/DeepSeek素材/02-端盆吃白米饭.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.549,
+    "fully_opaque_fraction": 0.001
+  },
+  {
+    "path": "assets/codecombat/DeepSeek素材/03-钢盆头盔与饭勺.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.512,
+    "fully_opaque_fraction": 0.001
+  },
+  {
+    "path": "assets/codecombat/DeepSeek素材/04-六表情参考图.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.382,
+    "fully_opaque_fraction": 0.0
+  },
+  {
+    "path": "assets/codecombat/DeepSeek素材/05-不锈钢盆与饭勺道具.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.633,
+    "fully_opaque_fraction": 0.001
+  },
+  {
+    "path": "assets/codecombat/DeepSeek素材/06-用户小蓝鲸三姿态.png",
+    "size": [
+      2172,
+      724
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.608,
+    "fully_opaque_fraction": 0.002
+  },
+  {
+    "path": "assets/codecombat/英雄形象图/11-豆包娘_短发版.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.692,
+    "fully_opaque_fraction": 0.001
+  },
+  {
+    "path": "assets/codecombat/英雄形象图/11-豆包娘_红围脖_空手_v2.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "fully_transparent_fraction": 0.696,
+    "note": "当前豆包版本；红围脖可见，双手空手，已视觉核对"
+  }
+]

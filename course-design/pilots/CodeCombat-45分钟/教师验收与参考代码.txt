@@ -1,0 +1,39 @@
+CodeCombat体验课｜教师用（不随学生题卡发放）
+2026-11-03。参考代码为实际通关路线，不要求学生逐字相同。
+首关在本地代理前次实测；第二、第三关在当前官方教师课程会话实测。学生权限另验。
+
+CC01
+hero.moveRight()
+hero.moveDown()
+hero.moveRight()
+
+CC02-A
+hero.moveRight()
+hero.moveDown()
+hero.moveUp()
+hero.moveUp()
+hero.moveRight()
+
+CC02-B（本次实际运行并成功）
+hero.moveRight()
+hero.moveDown()
+hero.moveUp(2)
+hero.moveRight()
+
+CC03（本次实际运行并成功）
+hero.moveRight()
+hero.moveUp()
+hero.moveRight()
+hero.moveDown()
+hero.moveRight()
+
+验收：
+- 必须看到所有关卡目标成功，不能只看英雄抵达某个位置。
+- CC02说明moveUp(2)替代相邻两次moveUp()，不是替代任意位置的两条命令。
+- 学生现场指出一条命令的动作，预测删改后的路线；不以截图数量或通关速度单独评分。
+- CC03的石像遮挡视线是环境规则，不等于学生已编写if判断。
+- 本课不宣称覆盖if/for/while，后续另用支持对应能力的关卡验收。
+- 第二关实测误把参数写成3、3、5、3时失败；修正为1、1、2、1后成功。不要教学生按石板数量直接换算步数。
+- 第三关首次载入慢，浏览器观察曾超时；恢复后正常运行通关。机房需专项验证。
+
+下一步验证顺序：两台学生电脑独立进入→小组同时加载→代码备份与提交→再全班。未验证前题卡属于教师试跑草案。

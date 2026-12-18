@@ -1,0 +1,63 @@
+"""Offline smoke test. Needs Playwright and desktop Chrome with WebGL support."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+file=Path(__file__).resolve().parents[3]/'courseware/working/机房404.html'
+with sync_playwright() as p:
+ b=p.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader'])
+ x=b.new_page()
+ errors=[]
+ x.on('pageerror',lambda e:errors.append(str(e)))
+ x.context.set_offline(True)
+ x.goto(file.as_uri())
+ ev=x.evaluate
+ x.set_default_timeout(8000)
+ def click(s):x.get_by_text(s,exact=True).first.click()
+ click('开始值班　→')
+ x.keyboard.down('w')
+ x.wait_for_function("camera.position.z<5.6")
+ x.keyboard.up('w')
+ ev('recenter()')
+ x.wait_for_timeout(400)
+ x.mouse.click(645,265)
+ click('去查机位')
+ ev('interact(stations[0]);interact(stations[2])')
+ assert ev('state.stage===2')
+ ev('interact(printer)')
+ click('记入值班记录')
+ ev('interact(stations[7])')
+ click('断开这台电脑')
+ assert ev('state.seq===0')
+ for k in (9,6,8):
+  ev('interact(stations['+str(k-1)+'])')
+  click('断开这台电脑')
+ assert ev('state.stage===4')
+ x.reload()
+ click('继续值班　→')
+ ev('interact(stations[12])')
+ for j in range(2):
+  x.locator('.answer').nth(ev('Q.find(o=>o.id===state.quiz[state.idx]).a.charCodeAt(0)-65')).click()
+  click('确认记录')
+  if not j:click('核对第二条')
+ ev('interact(stations[12])')
+ click('关键行填空')
+ x.locator('textarea').fill('print(3)')
+ ev('runCode()')
+ assert ev('state.stage===5')
+ x.locator('textarea').fill('print(len(set(input().split())))')
+ ev('runCode()')
+ assert ev('state.stage===6')
+ ev('interact(door)')
+ click('拒绝，离开机房')
+ assert ev('state.stage===7')
+ click('再值一晚')
+ x.keyboard.down('w')
+ x.wait_for_function("camera.position.z<5.6")
+ x.keyboard.up('w')
+ for w,h in [(1280,720),(1024,768),(390,844)]:
+  x.set_viewport_size(dict(width=w,height=h))
+  ev('modal.close();journal()')
+  assert ev('document.documentElement.scrollWidth===innerWidth&&modal.scrollWidth<=modal.clientWidth')
+  ev('modal.close()')
+ assert not errors,errors
+ b.close()
+ print('PASS')

@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课堂展示 · 模板</title>
+<!--
+  使用方法：
+  1. 复制本文件为「课堂展示_第X课_主题.html」
+  2. 改 <title>
+  3. 按注释替换每个 <section class="slide"> 里的内容
+  4. 用不上的页面直接删掉对应 <section>
+  5. 需要新增组件时，从 DESIGN.md 里挑选组件样式
+-->
+<style>
+  /* ================= 设计令牌 ================= */
+  :root{
+    --canvas:#f7f7f4;          /* 页面底色：暖白 */
+    --surface:#ffffff;         /* 卡片底色 */
+    --canvas-soft:#fafaf7;
+    --ink:#26251e;             /* 主文字：近黑 */
+    --body:#5a5852;            /* 正文次级 */
+    --muted:#807d72;           /* 弱化文字 */
+    --hairline:#e6e5e0;        /* 细描边 */
+    --hairline-strong:#cfcdc4; /* 更明显的描边 */
+    --accent:#f54e00;          /* 强调色：橙 */
+    --accent-deep:#c23f00;
+    --accent-soft:#fde8d9;
+    --blue:#1d6feb;
+    --green:#1f8a65;
+    --purple:#7c3aed;
+    --pink:#c2255c;
+    --amber:#c08532;
+    --code-bg:#1e1e1e;
+    --code-fg:#e8e8e8;
+    --code-accent:#fbbf24;
+    --code-comment:#8b949e;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(0,0,0,.04);
+
+    /* 页面类型标签颜色（小圆点） */
+    --type-hero:#f54e00;
+    --type-concept:#1d6feb;
+    --type-demo:#1f8a65;
+    --type-practice:#f54e00;
+    --type-advance:#7c3aed;
+    --type-life:#1d6feb;
+    --type-build:#c08532;
+    --type-route:#7c3aed;
+    --type-score:#f54e00;
+    --type-rule:#1f8a65;
+    --type-promise:#1f8a65;
+    --type-ai:#7c3aed;
+    --type-next:#c2255c;
+    --type-summary:#0d9488;
+  }
+
+
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--canvas);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .deck{position:relative;height:100vh;max-width:1400px;margin:0 auto;overflow:hidden}
+  .slide{
+    position:absolute;inset:0;display:none;
+    padding:5vh 5.5vw 11vh;
+    background:
+      radial-gradient(900px 420px at 90% -10%, rgba(29,111,235,.06), transparent 60%),
+      radial-gradient(700px 360px at -10% 110%, rgba(245,78,0,.05), transparent 60%),
+      var(--canvas);
+    overflow:auto;
+  }
+  .slide.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:.3;transform:translateX(14px)}to{opacity:1;transform:none}}
+
+  .type-bar{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 14px;border-radius:999px;
+    font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--surface);border:1px solid var(--hairline);
+    color:var(--body);box-shadow:var(--shadow);margin-bottom:18px;
+  }
+  .type-bar::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+  /* 各页面类型的圆点颜色 */
+  .type-hero::before{background:var(--type-hero)}
+  .type-concept::before{background:var(--type-concept)}
+  .type-demo::before{background:var(--type-demo)}
+  .type-practice::before{background:var(--type-practice)}
+  .type-advance::before{background:var(--type-advance)}
+  .type-life::before{background:var(--type-life)}
+  .type-build::before{background:var(--type-build)}
+  .type-route::before{background:var(--type-route)}
+  .type-score::before{background:var(--type-score)}
+  .type-rule::before{background:var(--type-rule)}
+  .type-promise::before{background:var(--type-promise)}
+  .type-ai::before{background:var(--type-ai)}
+  .type-next::before{background:var(--type-next)}
+  .type-summary::before{background:var(--type-summary)}
+
+  h1{font-size:clamp(36px,6vw,70px);margin:4px 0 12px;line-height:1.12;letter-spacing:-.025em;font-weight:800}
+  h2{font-size:clamp(26px,3.4vw,40px);margin:0 0 20px;line-height:1.18;letter-spacing:-.02em;font-weight:800}
+  h3{font-size:clamp(17px,1.8vw,21px);margin:0 0 8px;font-weight:700}
+  p{font-size:clamp(15px,1.7vw,19px);margin:8px 0;color:var(--body)}
+  .subtitle{color:var(--muted);font-size:clamp(13px,1.4vw,16px)}
+  .lead{font-size:clamp(17px,2vw,24px);font-weight:800;color:var(--ink)}
+
+  .accent{color:var(--accent)}
+  .accent-blue{color:var(--blue)}
+  .accent-green{color:var(--green)}
+
+  /* 封面 */
+  .cover{
+    text-align:center;flex-direction:column;align-items:center;justify-content:center;
+    background:
+      radial-gradient(700px 380px at 75% 25%, rgba(245,78,0,.06), transparent 60%),
+      radial-gradient(700px 380px at 15% 85%, rgba(29,111,235,.06), transparent 60%),
+      var(--canvas);
+  }
+  .slide.active.cover{display:flex}
+  .cover .title{font-size:clamp(42px,7.5vw,82px);font-weight:800;line-height:1.12;letter-spacing:-.03em}
+  .cover .sub{font-size:clamp(16px,2vw,22px);color:var(--body);margin-top:12px}
+  .cover .meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+  .cover .meta span{
+    background:var(--surface);border:1px solid var(--hairline);padding:9px 18px;border-radius:999px;
+    font-size:14px;color:var(--body);box-shadow:var(--shadow);
+  }
+
+  /* 终端/代码窗 */
+  .terminal{
+    background:var(--code-bg);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);
+    padding:14px 16px 16px;margin-top:26px;text-align:left;width:min(560px,92%);
+    box-shadow:0 12px 32px rgba(0,0,0,.12);
+  }
+  .terminal .bar{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+  .terminal .dot{width:10px;height:10px;border-radius:50%;background:#555}
+  .terminal .dot.red{background:#f87171}.terminal .dot.yellow{background:#fbbf24}.terminal .dot.green{background:#34d399}
+  .terminal code{
+    display:block;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:15px;line-height:1.7;color:var(--code-fg);
+  }
+  .terminal .prompt{color:var(--code-accent)}
+  .terminal .out{color:#93c5fd}
+
+  /* 卡片 */
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:16px}
+  .card{
+    background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius);
+    padding:22px 22px;box-shadow:var(--shadow);
+  }
+  .card .icon{font-size:38px;margin-bottom:10px;line-height:1}
+  .card h3{margin-top:0;color:var(--ink)}
+  .card p{margin:5px 0;color:var(--body)}
+
+  /* 成果展示卡（带小终端） */
+  .build-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:16px}
+  .build-card{
+    background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius);
+    padding:20px 20px;display:flex;flex-direction:column;box-shadow:var(--shadow);
+  }
+  .build-card .icon{font-size:34px;margin-bottom:8px}
+  .build-card .mini-term{
+    background:var(--code-bg);border-radius:10px;padding:12px 14px;margin-top:14px;
+    font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.7;color:#93c5fd;flex:1;
+  }
+  .build-card .mini-term .cmt{color:var(--code-comment)}
+
+  /* 分步演示（概念逐行/变量变化）可在此基础上扩展 */
+  .demo-step{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .demo-step code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:15px;line-height:1.8;color:var(--ink)}
+  .demo-step .step-state{color:var(--muted);font-size:13px;margin-top:10px}
+
+  /* 知识大图 / 成长地图 */
+  .map{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px;align-items:stretch}
+  .milestone{
+    background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius);
+    padding:18px 14px;text-align:center;position:relative;box-shadow:var(--shadow);
+  }
+  .milestone .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;
+    font-size:14px;font-weight:800;margin-bottom:8px;
+  }
+  .milestone .emoji{font-size:32px;display:block;margin-bottom:6px}
+  .milestone .txt{font-size:clamp(15px,1.6vw,19px);font-weight:800;color:var(--ink);line-height:1.35}
+  .milestone .topic{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .milestone.goal{grid-column:span 2;border-color:var(--accent);background:var(--accent-soft)}
+  .milestone.goal .num{background:var(--accent)}
+  .milestone.goal .txt{color:var(--accent-deep)}
+  @media (max-width:1000px){
+    .map{grid-template-columns:repeat(2,1fr)}
+    .milestone.goal{grid-column:span 2}
+  }
+  .map-note{display:block;margin-top:24px;font-size:clamp(15px,1.8vw,19px);font-weight:700;color:var(--accent);text-align:center}
+
+  /* 分数条 */
+  .score-hero{display:block;margin-top:16px}
+  .scorebar{display:flex;height:88px;border-radius:14px;overflow:hidden;border:1px solid var(--hairline-strong);box-shadow:var(--shadow)}
+  .scorebar .seg{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;line-height:1.1;min-width:0;flex:1 1 0}
+  .scorebar .seg .pct{font-size:clamp(20px,2.6vw,32px)}
+  .scorebar .seg .name{font-size:12px;font-weight:700}
+  .seg.daily{flex:30 1 0;background:linear-gradient(180deg,#2dd4bf,#14b8a6)}
+  .seg.mid{flex:20 1 0;background:linear-gradient(180deg,#60a5fa,#3b82f6)}
+  .seg.project{flex:25 1 0;background:linear-gradient(180deg,#fbbf24,#f59e0b)}
+  .seg.final{flex:25 1 0;background:linear-gradient(180deg,#f472b6,#e11d48)}
+  .score-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .legend{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--body)}
+  .legend .swatch{width:12px;height:12px;border-radius:4px}
+
+  .score-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+  .score-mini{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius);padding:16px 16px;box-shadow:var(--shadow)}
+  .score-mini .pct{font-size:clamp(26px,3vw,38px);font-weight:900}
+  .score-mini.daily .pct{color:var(--green)}
+  .score-mini.mid .pct{color:var(--blue)}
+  .score-mini.project .pct{color:var(--amber)}
+  .score-mini.final .pct{color:var(--pink)}
+  .score-mini .name{font-size:15px;font-weight:700;margin-top:2px}
+  .score-mini .desc{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+
+  .formula{
+    background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);
+    padding:18px 22px;margin-top:22px;
+    font-size:clamp(17px,2vw,24px);font-weight:900;text-align:center;color:var(--accent-deep);
+  }
+  .highlight{
+    background:#ecfdf5;border:1px solid #a7f3d0;border-radius:var(--radius);
+    padding:14px 18px;margin-top:16px;color:#065f46;font-size:clamp(15px,1.7vw,19px);font-weight:700;
+  }
+
+  /* 表格 */
+  table{width:100%;border-collapse:collapse;font-size:clamp(14px,1.5vw,17px);margin-top:16px}
+  th,td{border:1px solid var(--hairline);padding:10px 14px;text-align:left;vertical-align:top}
+  th{background:var(--surface);color:var(--ink);font-weight:700}
+  td{color:var(--body)}
+  .tag{display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;font-size:12px;font-weight:700}
+  .tag.online{background:var(--blue)}.tag.offline{background:var(--pink)}.tag.group{background:var(--purple)}.tag.daily{background:var(--green)}
+
+  /* 课堂约定 / 鼓励 */
+  .promise-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:16px}
+  .promise-card{
+    background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius);
+    padding:22px 22px;box-shadow:var(--shadow);text-align:center;
+  }
+  .promise-card .icon{font-size:40px;margin-bottom:10px;line-height:1}
+  .promise-card h3{margin-top:0;color:var(--ink)}
+  .promise-card p{margin:5px 0;color:var(--body)}
+  .promise-bottom{
+    margin-top:26px;padding:18px 24px;border-radius:var(--radius);
+    background:var(--accent-soft);border:1px solid var(--accent);
+    font-size:clamp(16px,2vw,22px);font-weight:800;color:var(--accent-deep);text-align:center;
+  }
+
+  /* AI 页 */
+  .ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+  .ai-card{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius);padding:22px 22px;box-shadow:var(--shadow)}
+  .ai-card .icon{font-size:38px;margin-bottom:10px;line-height:1}
+  .ai-card h3{margin-top:0;color:var(--ink)}
+  .ai-card p{margin:5px 0;color:var(--body)}
+  .ai-flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:24px}
+  .ai-flow .step{background:var(--surface);border:1px solid var(--hairline);border-radius:999px;padding:9px 18px;font-size:15px;color:var(--body);box-shadow:var(--shadow)}
+  .ai-flow .arrow{color:var(--muted);font-size:20px;font-weight:800}
+  .ai-bottom{margin-top:22px;padding:18px 24px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid var(--accent);font-size:clamp(16px,2vw,22px);font-weight:800;color:var(--accent-deep);text-align:center}
+
+  /* 分页器 */
+  .pager{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;z-index:5}
+  .pager button{
+    background:var(--surface);border:1px solid var(--hairline);color:var(--ink);border-radius:999px;
+    padding:8px 18px;font-size:14px;cursor:pointer;box-shadow:var(--shadow);
+  }
+  .pager button:hover{background:var(--canvas-soft)}
+  .pager span{color:var(--body);font-size:14px;background:var(--surface);padding:6px 14px;border-radius:999px;box-shadow:var(--shadow)}
+  .progress{position:absolute;top:0;left:0;right:0;height:3px;background:var(--hairline);z-index:6}
+  .progress div{height:100%;background:linear-gradient(90deg,var(--accent),var(--blue));width:0%;transition:width .2s}
+
+  .code-inline{
+    background:var(--surface);border:1px solid var(--hairline);border-radius:6px;padding:2px 8px;
+    font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.92em;color:var(--blue);
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div class="progress"><div id="bar"></div></div>
+
+  <!-- ===== 页面类型：封面 ===== -->
+  <section class="slide active cover">
+    <span class="type-bar type-hero">第 X 课 · 主题</span>
+    <div class="title">主标题，<br><span class="accent">一句话钩子。</span></div>
+    <p class="sub">副标题 · 这一节</p>
+    <div class="terminal">
+      <div class="bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+      <code><span class="prompt">python&gt;</span> print("示例")</code>
+      <code class="out">示例</code>
+    </div>
+    <div class="meta">
+      <span>💻 每人一机</span>
+      <span>🧪 课上动手</span>
+      <span>📤 系统提交</span>
+    </div>
+  </section>
+
+  <!-- ===== 页面类型：为什么学 / 生活例子 ===== -->
+  <section class="slide">
+    <span class="type-bar type-life">为什么学</span>
+    <h2>这一节跟你有什么关系</h2>
+    <div class="card-grid">
+      <div class="card"><div class="icon">📱</div><h3>例子一</h3><p>描述这个知识点在生活/工作里怎么用。</p></div>
+      <div class="card"><div class="icon">🎮</div><h3>例子二</h3><p>描述。</p></div>
+      <div class="card"><div class="icon">🤖</div><h3>例子三</h3><p>描述。</p></div>
+    </div>
+    <p class="lead" style="margin-top:24px">一句话收束。</p>
+  </section>
+
+  <!-- ===== 页面类型：概念 ===== -->
+  <section class="slide">
+    <span class="type-bar type-concept">概念</span>
+    <h2>核心概念</h2>
+    <p class="lead">先用一句话说清“它是什么、解决什么问题”。</p>
+    <div class="card-grid">
+      <div class="card"><div class="icon">🧩</div><h3>关键点 1</h3><p>说明。</p></div>
+      <div class="card"><div class="icon">🧩</div><h3>关键点 2</h3><p>说明。</p></div>
+      <div class="card"><div class="icon">🧩</div><h3>关键点 3</h3><p>说明。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 页面类型：演示 / 分步运行 ===== -->
+  <section class="slide">
+    <span class="type-bar type-demo">演示</span>
+    <h2>一步一步看它怎么跑</h2>
+    <div class="demo-step">
+      <code># 把要运行的代码放这里</code>
+      <div class="step-state">第 1 步 → 变量变化 / 输出 / 判断结果</div>
+    </div>
+  </section>
+
+  <!-- ===== 页面类型：练习·基础 ===== -->
+  <section class="slide">
+    <span class="type-bar type-practice">练习 · 基础</span>
+    <h2>现在轮到你</h2>
+    <p class="lead">题目要求……</p>
+    <div class="demo-step">
+      <code># 练习 1：写代码</code>
+    </div>
+  </section>
+
+  <!-- ===== 页面类型：练习·进阶（可多题同页） ===== -->
+  <section class="slide">
+    <span class="type-bar type-advance">练习 · 进阶</span>
+    <h2>再挑战一下</h2>
+    <div class="card-grid">
+      <div class="card"><h3>进阶 1</h3><p>要求。</p></div>
+      <div class="card"><h3>进阶 2</h3><p>要求。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 页面类型：小结 ===== -->
+  <section class="slide">
+    <span class="type-bar type-summary">小结</span>
+    <h2>这节记住了什么</h2>
+    <div class="card-grid">
+      <div class="card"><h3>关键点 1</h3><p>说明。</p></div>
+      <div class="card"><h3>关键点 2</h3><p>说明。</p></div>
+      <div class="card"><h3>关键点 3</h3><p>说明。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 页面类型：知识大图 ===== -->
+  <section class="slide">
+    <span class="type-bar type-route">知识大图</span>
+    <h2>这条路怎么走</h2>
+    <div class="map">
+      <div class="milestone"><span class="num">1</span><span class="emoji">💬</span><div class="txt">第一站</div><div class="topic">会用到：xxx</div></div>
+      <div class="milestone"><span class="num">2</span><span class="emoji">🧭</span><div class="txt">第二站</div><div class="topic">会用到：xxx</div></div>
+      <div class="milestone"><span class="num">3</span><span class="emoji">🔁</span><div class="txt">第三站</div><div class="topic">会用到：xxx</div></div>
+      <div class="milestone"><span class="num">4</span><span class="emoji">🗃️</span><div class="txt">第四站</div><div class="topic">会用到：xxx</div></div>
+      <div class="milestone"><span class="num">5</span><span class="emoji">⚙️</span><div class="txt">第五站</div><div class="topic">会用到：xxx</div></div>
+      <div class="milestone goal"><span class="num">★</span><span class="emoji">🏁</span><div class="txt">终点</div><div class="topic">大作业 / 作品</div></div>
+    </div>
+    <span class="map-note">一句话说明成长路径。</span>
+  </section>
+
+  <!-- ===== 页面类型：考核 / 分数 ===== -->
+  <section class="slide">
+    <span class="type-bar type-score">考核标准</span>
+    <h2>分数怎么算</h2>
+    <div class="score-hero">
+      <div class="scorebar">
+        <div class="seg daily"><span class="pct">30</span><span class="name">平时</span></div>
+        <div class="seg mid"><span class="pct">20</span><span class="name">期中</span></div>
+        <div class="seg project"><span class="pct">25</span><span class="name">大作业</span></div>
+        <div class="seg final"><span class="pct">25</span><span class="name">期末</span></div>
+      </div>
+      <div class="score-legend">
+        <span class="legend"><span class="swatch" style="background:#14b8a6"></span>平时 · 每课提交</span>
+        <span class="legend"><span class="swatch" style="background:#3b82f6"></span>期中 · 系统题库</span>
+        <span class="legend"><span class="swatch" style="background:#f59e0b"></span>大作业 · 小组</span>
+        <span class="legend"><span class="swatch" style="background:#e11d48"></span>期末 · 闭卷</span>
+      </div>
+      <div class="score-cards">
+        <div class="score-mini daily"><div class="pct">30%</div><div class="name">平时</div><div class="desc">说明</div></div>
+        <div class="score-mini mid"><div class="pct">20%</div><div class="name">期中</div><div class="desc">说明</div></div>
+        <div class="score-mini project"><div class="pct">25%</div><div class="name">大作业</div><div class="desc">说明</div></div>
+        <div class="score-mini final"><div class="pct">25%</div><div class="name">期末</div><div class="desc">说明</div></div>
+      </div>
+    </div>
+    <div class="formula">总评 = 平时 × 30% + 期中 × 20% + 大作业 × 25% + 期末 × 25%</div>
+  </section>
+
+  <!-- ===== 页面类型：工具与规则 ===== -->
+  <section class="slide">
+    <span class="type-bar type-rule">工具与规则</span>
+    <h2>上课怎么配合</h2>
+    <div class="card-grid">
+      <div class="card"><div class="icon">🖥️</div><h3>工具</h3><p>说明。</p></div>
+      <div class="card"><div class="icon">📤</div><h3>提交方式</h3><p>说明。</p></div>
+      <div class="card"><div class="icon">🙋</div><h3>规则</h3><p>说明。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 页面类型：课堂约定 / 鼓励 ===== -->
+  <section class="slide">
+    <span class="type-bar type-promise">课堂约定</span>
+    <h2>三条约定，一起守住</h2>
+    <div class="promise-grid">
+      <div class="promise-card"><div class="icon">🫣</div><h3>别怕出错</h3><p>写错代码很正常。</p></div>
+      <div class="promise-card"><div class="icon">🤝</div><h3>跟着做</h3><p>卡住就当场问。</p></div>
+      <div class="promise-card"><div class="icon">📤</div><h3>提交就是进度</h3><p>每次提交都在攒分。</p></div>
+    </div>
+    <div class="promise-bottom">一句鼓励收尾。</div>
+  </section>
+
+  <!-- ===== 页面类型：AI 与编程 ===== -->
+  <section class="slide">
+    <span class="type-bar type-ai">AI 与编程</span>
+    <h2>AI 会写代码，那还学吗？</h2>
+    <div class="ai-grid">
+      <div class="ai-card"><div class="icon">🧠</div><h3>先学会，再用 AI 提速</h3><p>说明。</p></div>
+      <div class="ai-card"><div class="icon">🎯</div><h3>任务越清楚，AI 越靠谱</h3><p>说明。</p></div>
+      <div class="ai-card"><div class="icon">🔍</div><h3>会纠错，也要有品味</h3><p>说明。</p></div>
+    </div>
+    <div class="ai-flow">
+      <span class="step">先自己动手</span><span class="arrow">→</span>
+      <span class="step">卡住再问 AI</span><span class="arrow">→</span>
+      <span class="step">读懂再改</span><span class="arrow">→</span>
+      <span class="step">跑通再提交</span>
+    </div>
+    <div class="ai-bottom">让 AI 帮你思考，不是替你思考。</div>
+  </section>
+
+  <!-- ===== 页面类型：下一步 ===== -->
+  <section class="slide">
+    <span class="type-bar type-next">下一步</span>
+    <h2>下节课做什么</h2>
+    <p class="lead">一句话预告。</p>
+    <div class="terminal" style="margin-top:20px;width:min(520px,90%)">
+      <div class="bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+      <code><span class="prompt">&gt;&gt;&gt;</span> print("下一课，写起来")</code>
+    </div>
+  </section>
+
+  <div class="pager">
+    <button type="button" id="prev">← 上一页</button>
+    <span id="counter">1 / 12</span>
+    <button type="button" id="next">下一页 →</button>
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const bar = document.getElementById('bar');
+  const counter = document.getElementById('counter');
+  let cur = 0;
+  function show(i){
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+    counter.textContent = (cur + 1) + ' / ' + slides.length;
+    bar.style.width = ((cur + 1) / slides.length * 100) + '%';
+  }
+  document.getElementById('next').addEventListener('click', (e) => { e.preventDefault(); show(cur + 1); });
+  document.getElementById('prev').addEventListener('click', (e) => { e.preventDefault(); show(cur - 1); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') show(cur + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1);
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  show(0);
+</script>
+</body>
+</html>

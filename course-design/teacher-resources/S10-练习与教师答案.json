@@ -1,0 +1,450 @@
+[
+  {
+    "id": "S10-01",
+    "section": 1,
+    "title": "定义并调用",
+    "prompt": "定义一个函数 greet()，里面打印 \"你好\"，然后调用它。\n输入：不需要输入。\n输出：一行“你好”。",
+    "filename": "s10_01.py",
+    "answer": "def greet():\n    print(\"你好\")\n\ngreet()",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：调用两次看看。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "你好\n",
+        "explanation": "定义后调用一次，输出一行。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "def 函数名(): 定义，函数名() 调用。",
+    "extend": "拓展：调用两次看看。",
+    "starter": "",
+    "level": "核心",
+    "template": "# 先定义函数，再调用\n\n# 目标：定义并调用\n# 提示：def 函数名(): 定义，函数名() 调用。"
+  },
+  {
+    "id": "S10-02",
+    "section": 2,
+    "title": "函数里打印名字",
+    "prompt": "定义函数 say(name)，打印 \"你好，名字\"，再调用它传入 \"张三\"。\n输入：不需要输入。\n输出：一行问候。",
+    "filename": "s10_02.py",
+    "answer": "def say(name):\n    print(\"你好，\", name)\n\nsay(\"张三\")",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：再调用一次传李四。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "你好， 张三\n",
+        "explanation": "传参后函数里用 name。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "参数写在括号里：def say(name):。",
+    "extend": "拓展：再调用一次传李四。",
+    "starter": "",
+    "level": "核心",
+    "template": "# 定义带参数的函数，再调用\n\n# 目标：函数里打印名字\n# 提示：参数写在括号里：def say(name):。"
+  },
+  {
+    "id": "S10-03",
+    "section": 2,
+    "title": "两个参数相加",
+    "prompt": "定义函数 add(a, b)，打印 a + b，再调用 add(3, 5)。\n输入：不需要输入。\n输出：8。",
+    "filename": "s10_03.py",
+    "answer": "def add(a, b):\n    print(a + b)\n\nadd(3, 5)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：再调用 add(10, 20)。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "8\n",
+        "explanation": "两个参数按顺序传进去。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "def add(a, b): 两个参数用逗号隔开。",
+    "extend": "拓展：再调用 add(10, 20)。",
+    "starter": "",
+    "level": "核心",
+    "template": "# 两个参数\n\n# 目标：两个参数相加\n# 提示：def add(a, b): 两个参数用逗号隔开。"
+  },
+  {
+    "id": "S10-04",
+    "section": 3,
+    "title": "用 return 交回结果",
+    "prompt": "定义函数 add(a, b)，用 return 返回 a + b；调用它并打印结果。\n输入：不需要输入。\n输出：8。",
+    "filename": "s10_04.py",
+    "answer": "def add(a, b):\n    return a + b\n\nprint(add(3, 5))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：把结果存进变量再打印。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "8\n",
+        "explanation": "return 把结果交回调用处。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "return 后面跟要交回的结果。",
+    "extend": "拓展：把结果存进变量再打印。",
+    "starter": "",
+    "level": "核心",
+    "template": "# 用 return 返回结果\n\n# 目标：用 return 交回结果\n# 提示：return 后面跟要交回的结果。"
+  },
+  {
+    "id": "S10-05",
+    "section": 3,
+    "title": "结果再参与计算",
+    "prompt": "定义 add(a, b) 返回和；算出 add(3, 5) 的两倍并打印。\n输入：不需要输入。\n输出：16。",
+    "filename": "s10_05.py",
+    "answer": "def add(a, b):\n    return a + b\n\nprint(add(3, 5) * 2)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：再算 (3+5)×2 与 3+5×2 的区别。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "16\n",
+        "explanation": "返回值可以直接参与运算。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "return 的结果可以当数字用。",
+    "extend": "拓展：再算 (3+5)×2 与 3+5×2 的区别。",
+    "starter": "",
+    "level": "拓展",
+    "template": "# 返回值可以继续参与计算\n\n# 目标：结果再参与计算\n# 提示：return 的结果可以当数字用。"
+  },
+  {
+    "id": "S10-06",
+    "section": 3,
+    "title": "打印 vs 返回",
+    "prompt": "定义 double(x) 返回 x 的两倍；调用它把结果存进变量，再打印。\n输入：不需要输入。\n输出：10。",
+    "filename": "s10_06.py",
+    "answer": "def double(x):\n    return x * 2\n\nresult = double(5)\nprint(result)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：如果函数里只 print 不 return，外面能接到什么？试一下。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "10\n",
+        "explanation": "返回的结果存进变量再打印。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "return 交回结果，外面用变量接住。",
+    "extend": "拓展：如果函数里只 print 不 return，外面能接到什么？试一下。",
+    "starter": "",
+    "level": "拓展",
+    "template": "# 返回值存进变量\n\n# 目标：打印 vs 返回\n# 提示：return 交回结果，外面用变量接住。"
+  },
+  {
+    "id": "S10-07",
+    "section": 3,
+    "title": "函数里直接打印",
+    "prompt": "定义 show(x)，在函数里打印 x；调用 show(\"完成\")。\n输入：不需要输入。\n输出：完成。",
+    "filename": "s10_07.py",
+    "answer": "def show(x):\n    print(x)\n\nshow(\"完成\")",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：改成 return 再在外面打印。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "完成\n",
+        "explanation": "函数里直接打印，外面不用接。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "print 写在函数里面。",
+    "extend": "拓展：改成 return 再在外面打印。",
+    "starter": "",
+    "level": "核心",
+    "template": "# 函数里直接打印\n\n# 目标：函数里直接打印\n# 提示：print 写在函数里面。"
+  },
+  {
+    "id": "S10-08",
+    "section": 2,
+    "title": "排错：少传参数",
+    "prompt": "下面的代码调用 add 时只传了一个参数，报 TypeError。先原样运行看清报错，再补上第二个参数。\n输入：不需要输入。\n输出：两数之和。",
+    "filename": "s10_08.py",
+    "answer": "def add(a, b):\n    return a + b\n\nprint(add(3, 5))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：给参数加上默认值 b=1，再少传一个试试。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "8\n",
+        "explanation": "调用时参数个数要和定义一致。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "定义两个参数，调用也要给两个。",
+    "extend": "拓展：给参数加上默认值 b=1，再少传一个试试。",
+    "starter": "def add(a, b):\n    return a + b\n\nprint(add(3))",
+    "level": "拓展",
+    "template": "# 下面这段是错的：先原样运行，看清报错\ndef add(a, b):\n    return a + b\n\nprint(add(3))\n\n# 再把它改成正确写法"
+  },
+  {
+    "id": "S10-09",
+    "section": 3,
+    "title": "函数算平均",
+    "prompt": "定义 avg(scores)，返回平均分；调用它打印 88、92、75 的平均分。\n输入：不需要输入。\n输出：85.0。",
+    "filename": "s10_09.py",
+    "answer": "def avg(scores):\n    return sum(scores) / len(scores)\n\nprint(avg([88, 92, 75]))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：再加一个函数求最高分。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "85.0\n",
+        "explanation": "函数接收列表，返回平均分。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "函数参数可以是列表。",
+    "extend": "拓展：再加一个函数求最高分。",
+    "starter": "",
+    "level": "拓展",
+    "template": "# 函数里算平均\n\n# 目标：函数算平均\n# 提示：函数参数可以是列表。"
+  },
+  {
+    "id": "S10-10",
+    "section": 3,
+    "title": "判断奇数",
+    "prompt": "定义 is_odd(n)，返回 True/False；调用它打印 7 是不是奇数。\n输入：不需要输入。\n输出：True。",
+    "filename": "s10_10.py",
+    "answer": "def is_odd(n):\n    return n % 2 == 1\n\nprint(is_odd(7))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：再判断 8。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "True\n",
+        "explanation": "返回比较结果 True。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "n % 2 == 1 就是判断奇数。",
+    "extend": "拓展：再判断 8。",
+    "starter": "",
+    "level": "拓展",
+    "template": "# 返回 True/False\n\n# 目标：判断奇数\n# 提示：n % 2 == 1 就是判断奇数。"
+  },
+  {
+    "id": "S10-11",
+    "section": 4,
+    "title": "用函数判胜负",
+    "prompt": "定义 judge(p, c)，p 是玩家出的拳、c 是电脑出的拳（0 剪刀、1 石头、2 布），返回 \"玩家赢\"/\"平局\"/\"电脑赢\"；调用 judge(1, 0) 并打印。\n输入：不需要输入。\n输出：玩家赢。",
+    "filename": "s10_11.py",
+    "answer": "def judge(p, c):\n    if p == c:\n        return \"平局\"\n    if (p == 0 and c == 2) or (p == 1 and c == 0) or (p == 2 and c == 1):\n        return \"玩家赢\"\n    return \"电脑赢\"\n\nprint(judge(1, 0))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：改成返回 1/0/-1 代表胜平负。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "玩家赢\n",
+        "explanation": "函数里用 if 判断，返回结果。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "挑战",
+    "first_step": "先判平局，再判玩家赢，剩下就是电脑赢。",
+    "extend": "拓展：改成返回 1/0/-1 代表胜平负。",
+    "starter": "",
+    "level": "核心",
+    "template": "# 把判胜负写成函数\n\n# 目标：用函数判胜负\n# 提示：先判平局，再判玩家赢，剩下就是电脑赢。"
+  },
+  {
+    "id": "S10-12",
+    "section": 4,
+    "title": "成绩等级",
+    "prompt": "定义 grade(score)，返回 \"优秀\"/\"及格\"/\"不及格\"（90 以上优秀、60 以上及格）；调用 grade(85) 并打印。\n输入：不需要输入。\n输出：及格。",
+    "filename": "s10_12.py",
+    "answer": "def grade(score):\n    if score >= 90:\n        return \"优秀\"\n    if score >= 60:\n        return \"及格\"\n    return \"不及格\"\n\nprint(grade(85))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：调用 grade(95) 和 grade(50)。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "及格\n",
+        "explanation": "if/elif 顺序判断。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "挑战",
+    "first_step": "按分数从高到低判断。",
+    "extend": "拓展：调用 grade(95) 和 grade(50)。",
+    "starter": "",
+    "level": "拓展",
+    "template": "# 成绩等级函数\n\n# 目标：成绩等级\n# 提示：按分数从高到低判断。"
+  },
+  {
+    "id": "S10-13",
+    "section": 4,
+    "title": "默认参数",
+    "prompt": "定义 greet(name=\"同学\")，调用时不传参数，打印默认问候。\n输入：不需要输入。\n输出：你好，同学。",
+    "filename": "s10_13.py",
+    "answer": "def greet(name=\"同学\"):\n    print(\"你好，\", name)\n\ngreet()",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：传 \"张三\" 看看默认值会被覆盖。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "你好， 同学\n",
+        "explanation": "不传参数就用默认值。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "参数后面写 = 默认值。",
+    "extend": "拓展：传 \"张三\" 看看默认值会被覆盖。",
+    "starter": "",
+    "level": "拓展",
+    "template": "# 默认参数\n\n# 目标：默认参数\n# 提示：参数后面写 = 默认值。"
+  },
+  {
+    "id": "S10-14",
+    "section": 4,
+    "title": "选做：函数返回两个值",
+    "prompt": "选做。定义 stats(scores)，返回 (总分, 平均分)；调用后分别打印。\n输入：不需要输入。\n输出：两行。",
+    "filename": "s10_14.py",
+    "answer": "def stats(scores):\n    total = sum(scores)\n    return total, total / len(scores)\n\nt, a = stats([88, 92, 75])\nprint(\"总分：\", t)\nprint(\"平均：\", round(a, 2))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：返回三个值试试。",
+    "statement_style": "problem",
+    "mode": "选做",
+    "cases": [
+      {
+        "input": [],
+        "output": "总分： 255\n平均： 85.0\n",
+        "explanation": "return 用逗号可以返回两个值。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "挑战",
+    "first_step": "return 总分, 平均分 会打包成两个值。",
+    "extend": "拓展：返回三个值试试。",
+    "starter": "",
+    "level": "拓展",
+    "template": "# 返回两个值\n\n# 目标：选做：函数返回两个值\n# 提示：return 总分, 平均分 会打包成两个值。"
+  }
+]

@@ -1,0 +1,576 @@
+{
+  "game": {
+    "turns": 2,
+    "robots": [
+      {
+        "name": "蓝鲸",
+        "energy": 6
+      },
+      {
+        "name": "泡泡",
+        "energy": 4
+      }
+    ],
+    "zones": [
+      {
+        "name": "珊瑚区",
+        "cost": 2,
+        "points": 10
+      },
+      {
+        "name": "沉船区",
+        "cost": 5,
+        "points": 30
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "S11-01",
+      "section": 1,
+      "title": "给两台机器人开机，再试潜一次",
+      "tier": "基础",
+      "filename": "s11_01.py",
+      "mode": "必做",
+      "statement_style": "problem",
+      "brief": "两台机器人停在母船。蓝鲸有 6 格电，泡泡有 4 格电，积分都是 0。蓝鲸先试潜，消耗 2 格电。这一回合只练下潜，暂时没有捡到宝箱。",
+      "template": "class Diver:\n    def __init__(self, name, energy):\n        self.name = \"未登记\"\n        self.energy = 0\n        self.score = 0\n\n\ndef trial_dive(robot, cost):\n    pass\n\n\ndef main():\n    blue = Diver(\"蓝鲸\", 6)\n    bubble = Diver(\"泡泡\", 4)\n\n    print(\"试潜前\")\n    print(blue.name, blue.energy, blue.score)\n    print(bubble.name, bubble.energy, bubble.score)\n    trial_dive(blue, 2)\n    print(\"试潜后\")\n    print(blue.name, blue.energy, blue.score)\n    print(bubble.name, bubble.energy, bubble.score)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "starter_input": [],
+      "answer": "class Diver:\n    def __init__(self, name, energy):\n        self.name = name\n        self.energy = energy\n        self.score = 0\n\n\ndef trial_dive(robot, cost):\n    robot.energy -= cost\n\n\ndef main():\n    blue = Diver(\"蓝鲸\", 6)\n    bubble = Diver(\"泡泡\", 4)\n\n    print(\"试潜前\")\n    print(blue.name, blue.energy, blue.score)\n    print(bubble.name, bubble.energy, bubble.score)\n    trial_dive(blue, 2)\n    print(\"试潜后\")\n    print(blue.name, blue.energy, blue.score)\n    print(bubble.name, bubble.energy, bubble.score)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "cases": [
+        {
+          "input": [],
+          "output": "试潜前\n蓝鲸 6 0\n泡泡 4 0\n试潜后\n蓝鲸 4 0\n泡泡 4 0\n",
+          "explanation": "蓝鲸下潜消耗 2，泡泡没有出发。",
+          "check": {
+            "type": "exact"
+          }
+        },
+        {
+          "input": [],
+          "output": "试潜前\n蓝鲸 6 0\n泡泡 4 0\n试潜后\n蓝鲸 6 0\n泡泡 3 0\n",
+          "explanation": "换泡泡试潜 1 格时，只有泡泡改变。",
+          "check": {
+            "type": "exact"
+          },
+          "replace": [
+            "trial_dive(blue, 2)",
+            "trial_dive(bubble, 1)"
+          ],
+          "extra": true
+        }
+      ],
+      "checks": [
+        "开机后有两台 Diver 实例。",
+        "蓝鲸试潜后还有 4 格电。泡泡一直是 4 格。",
+        "两台的积分始终都是 0。"
+      ],
+      "hint": "先让两台正确显示名字和开机电量。trial_dive 收到的是选中的那台，不用在函数里写固定的蓝鲸名字。",
+      "review": "两个对象若都显示“未登记”，检查传入的 name 存到了谁的属性。两台电量都变时，检查是否分别调用了两次 Diver。",
+      "interface": "Diver、trial_dive",
+      "play_expect": [
+        "选蓝鲸，点「试潜」",
+        "蓝鲸电量 6 → 4",
+        "泡泡仍有 4 格，两台积分都是 0"
+      ],
+      "practice": [
+        {
+          "goal": "让两张开机卡认出各自的主人",
+          "think": "接入未完成的船体模块并点新一局时，两张卡会显示「未登记」。想一想，两台机器共用一个型号，为什么开机后却应该有不同的名字和电量？找出每台机器刚被创建时接收资料的位置，补好开机规则。",
+          "test": "保存开机规则后点「应用保存的代码」。打开「港口作业」，选「新一局」并确认重新整备。船只状态显示蓝鲸 6 格、泡泡 4 格，两台都是 0 分。",
+          "where": "在 Diver 的 __init__ 里检查三个属性。函数头已收到 name 和 energy，用传进来的值替换固定的名字和电量。",
+          "code": "self.name = name\nself.energy = energy\nself.score = 0"
+        },
+        {
+          "goal": "让蓝鲸试潜一次，只用掉自己的两格电",
+          "think": "试潜不捡宝。先指出哪张卡的哪个数字该变，再找出点击试潜时会收到所选机器和耗电量的那段程序，写出规则。",
+          "test": "保存并应用。当前航线已选蓝鲸，在「港口作业」点「试潜」。等归港，蓝鲸为 4 格/0 分，泡泡仍为 4 格/0 分。",
+          "where": "在类外的 trial_dive(robot, cost) 里替换 pass。robot 指向这次被选中的那台。",
+          "code": "robot.energy -= cost"
+        },
+        {
+          "goal": "让泡泡代替蓝鲸试潜",
+          "think": "这次只换出发的机器人。先预测哪条电量会变，再检验刚才的写法能否用于第二台机器。",
+          "test": "在港口开新一局并确认。「调整航线」选泡泡并确认，再到港口试潜。归港后泡泡 2 格/0 分，蓝鲸 6 格/0 分。",
+          "where": "每次试潜都会执行同一条规则。换了选择却仍扣蓝鲸的电时，检查扣电那行是否接收传入的 robot。",
+          "code": ""
+        }
+      ],
+      "transfer": "换人当驾驶员，让同桌任选一台试潜一次。你先报出两台返航后的电量，再请同桌点按钮核对。",
+      "game_checks": [
+        "开机时能按名字分辨两台机器，出发前分别有 6 格和 4 格电。",
+        "换谁试潜就由谁少 2 格电，两台积分始终为 0。"
+      ],
+      "figure": "任务01试潜结果",
+      "caption": "蓝鲸试潜后也是 4 格。对照开机值，泡泡的 4 格来自原有电量。",
+      "rewrites": [
+        {
+          "title": "两台都换大电池",
+          "goal": "把每台机器开机电量增加 2 格。仍从本次收到的原始电量计算，试潜规则沿用基础版。",
+          "test": "选择本模块的改写 A，保存并应用，再到港口开新一局并确认。蓝鲸 8 格、泡泡 6 格。选蓝鲸试潜并归港后，蓝鲸 6 格/0 分，泡泡 6 格/0 分。",
+          "hint": "找接收开机参数的方法，让本机保存收到的电量加 2。",
+          "code": "self.energy = energy + 2",
+          "filename": "s11_01_a.py"
+        },
+        {
+          "title": "试潜改为双倍耗电",
+          "goal": "这次开机电量照旧，只把每次试潜消耗改为传入花费的两倍。",
+          "test": "选择改写 B，保存并应用，在港口开新一局并确认。蓝鲸试潜后由 6 格到 2 格。再到港口开新一局并确认，改选泡泡试潜，泡泡由 4 格到 0 格，蓝鲸保留 6 格。",
+          "hint": "改类外的试潜函数，扣除 cost 的两倍。",
+          "code": "robot.energy -= cost * 2",
+          "filename": "s11_01_b.py"
+        }
+      ],
+      "setup": [
+        "运行 play.py。点航海日志的「打开编程实验台」，在目录选「船体装配」，在 PyCharm 打开 s11_01.py。",
+        "先保留试玩状态。补好开机规则后保存、应用，再从「港口作业」选「新一局」并确认重新整备。"
+      ]
+    },
+    {
+      "id": "S11-02",
+      "section": 2,
+      "title": "给蓝鲸加上捡宝规则",
+      "tier": "进阶",
+      "filename": "s11_02.py",
+      "mode": "必做",
+      "statement_style": "problem",
+      "brief": "珊瑚区耗 2 格电，得 10 分。沉船区耗 5 格电，得 30 分。蓝鲸先去珊瑚区，回来只剩 4 格电。接下来尝试沉船区时，程序应拒绝这次下潜。",
+      "template": "class Diver:\n    def __init__(self, name, energy):\n        self.name = name\n        self.energy = energy\n        self.score = 0\n\n    def collect(self, cost, points):\n        return False\n\n\ndef check_dive(robot, zone, cost, points):\n    ok = robot.collect(cost, points)\n    if ok:\n        result = \"成功\"\n    else:\n        result = \"电量不足\"\n    print(robot.name, zone, result, robot.energy, robot.score)\n\n\ndef main():\n    blue = Diver(\"蓝鲸\", 6)\n    bubble = Diver(\"泡泡\", 4)\n\n\n    check_dive(blue, \"珊瑚区\", 2, 10)\n    check_dive(blue, \"沉船区\", 5, 30)\n    check_dive(blue, \"珊瑚区\", 2, 10)\n    check_dive(blue, \"珊瑚区\", 2, 10)\n    check_dive(blue, \"珊瑚区\", 2, 10)\n    print(bubble.name, bubble.energy, bubble.score)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "starter_input": [],
+      "answer": "class Diver:\n    def __init__(self, name, energy):\n        self.name = name\n        self.energy = energy\n        self.score = 0\n\n    def collect(self, cost, points):\n        if self.energy < cost:\n            return False\n        self.energy -= cost\n        self.score += points\n        return True\n\n\ndef check_dive(robot, zone, cost, points):\n    ok = robot.collect(cost, points)\n    if ok:\n        result = \"成功\"\n    else:\n        result = \"电量不足\"\n    print(robot.name, zone, result, robot.energy, robot.score)\n\n\ndef main():\n    blue = Diver(\"蓝鲸\", 6)\n    bubble = Diver(\"泡泡\", 4)\n\n\n    check_dive(blue, \"珊瑚区\", 2, 10)\n    check_dive(blue, \"沉船区\", 5, 30)\n    check_dive(blue, \"珊瑚区\", 2, 10)\n    check_dive(blue, \"珊瑚区\", 2, 10)\n    check_dive(blue, \"珊瑚区\", 2, 10)\n    print(bubble.name, bubble.energy, bubble.score)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "cases": [
+        {
+          "input": [],
+          "output": "蓝鲸 珊瑚区 成功 4 10\n蓝鲸 沉船区 电量不足 4 10\n蓝鲸 珊瑚区 成功 2 20\n蓝鲸 珊瑚区 成功 0 30\n蓝鲸 珊瑚区 电量不足 0 30\n泡泡 4 0\n",
+          "explanation": "右端两列是此次结束后的电量和累计积分。",
+          "check": {
+            "type": "exact"
+          }
+        },
+        {
+          "input": [],
+          "output": "蓝鲸 珊瑚区 成功 4 10\n蓝鲸 沉船区 电量不足 4 10\n蓝鲸 珊瑚区 成功 2 20\n蓝鲸 珊瑚区 成功 0 30\n蓝鲸 珊瑚区 电量不足 0 30\n泡泡 5 0\n",
+          "explanation": "改泡泡的初始电量，蓝鲸的五笔结果不变。",
+          "check": {
+            "type": "exact"
+          },
+          "replace": [
+            "bubble = Diver(\"泡泡\", 4)",
+            "bubble = Diver(\"泡泡\", 5)"
+          ],
+          "extra": true
+        }
+      ],
+      "checks": [
+        "蓝鲸去珊瑚区后从 6/0 变成 4/10。",
+        "紧接着沉船区失败，电量和积分保持 4/10。",
+        "恰好用完电仍成功。再试一次失败，积分不增加。",
+        "泡泡从未出发，电量 4、积分 0。"
+      ],
+      "hint": "先写拒绝分支。先决定能不能去，再决定要不要扣电和加分。",
+      "review": "失败也加分时，找积分更新是否跑在拒绝之前。恰好够却失败时，检查电量小于成本和小于等于成本的区别。",
+      "interface": "Diver.collect",
+      "play_expect": [
+        "蓝鲸先去珊瑚区，再试沉船区",
+        "第一次成功：4 格 · 10 分",
+        "第二次失败：仍是 4 格 · 10 分"
+      ],
+      "practice": [
+        {
+          "goal": "让出发的蓝鲸带着第一只宝箱回来",
+          "think": "蓝鲸有 6 格电，去珊瑚区要花 2 格，宝箱值 10 分。先算出返航时的两个数。在本关文件里找到一次寻宝发生的位置，让有足够电的机器人完成交易。",
+          "test": "保存并应用。确认当前航线为蓝鲸去珊瑚区，点「出航」。等归港，蓝鲸为 4 格/10 分，泡泡仍为 4 格/0 分。",
+          "where": "在 Diver.collect 里替换起步的 return False。先写够电的一条路，成功时把结果交回给窗口。",
+          "code": "if self.energy >= cost:\n    self.energy -= cost\n    self.score += points\n    return True\nreturn False"
+        },
+        {
+          "goal": "让蓝鲸在电量不足时拒绝出发",
+          "think": "刚返航的蓝鲸还剩 4 格。沉船区要 5 格，能否拿到 30 分？决定何时该检查电量，让失败的请求保住已有的电和积分。",
+          "test": "在「调整航线」选沉船区，确认后出航。游戏提示电量不足，蓝鲸仍为 4 格/10 分，没有离港。改代码后保存并应用，原战绩保留。",
+          "where": "在改变属性之前比较剩余电量与花费。沿用上一步提示时，电量不足会跳过整个成功分支，走到最后的 return False。",
+          "code": ""
+        },
+        {
+          "goal": "让最后两格电也能换到一个宝箱",
+          "think": "继续派蓝鲸去珊瑚区。比较「刚好够」与「已经用完」两种出发条件，检查你的规则把哪一次算作成功。",
+          "test": "承接 4 格/10 分，改选珊瑚区，出航并等归港，再出航并等归港，最后再尝试出航。蓝鲸依次为 2 格/20 分、0 格/30 分、0 格/30 分，最后一次没有离港。",
+          "where": "归港后再发出下一次指令，保留同一局。若刚好 2 格仍失败，检查条件是否包括等于花费；若 0 格还加分，检查失败分支是否改变了属性。",
+          "code": ""
+        }
+      ],
+      "transfer": "在港口开新一局并确认，派泡泡连去三次珊瑚区。先写下它哪一次会被拒绝，再逐笔对照游戏反馈与蓝鲸的卡片。",
+      "game_checks": [
+        "够电才捡到宝箱，成功时只给出发的机器扣电加分。",
+        "刚好够电可以出发。电量不足时游戏反馈说明原因，原有积分保留。"
+      ],
+      "figure": "任务02拒绝结果",
+      "caption": "蓝鲸的第二次出航被拒绝。对照船队记录，两艘船的电量与积分都保留原值。",
+      "rewrites": [
+        {
+          "title": "双倍宝箱日",
+          "goal": "电量规则照旧，成功寻宝得到两倍积分。失败仍保留现值。",
+          "test": "选择改写 A，保存并应用，在港口开新一局并确认。蓝鲸先去珊瑚区为 4 格/20 分，再尝试沉船区保留该值。在港口开新一局并确认，直接去沉船区为 1 格/60 分。",
+          "hint": "在成功分支改加分量，扣电和拒绝分支沿用基础规则。",
+          "code": "self.score += points * 2",
+          "filename": "s11_02_a.py"
+        },
+        {
+          "title": "成功才给出航奖",
+          "goal": "每次成功寻宝除原积分外再加 5 分。失败得分照旧。",
+          "test": "选择改写 B，保存并应用，在港口开新一局并确认。蓝鲸去珊瑚区为 4 格/15 分，再尝试沉船区保留该值。在港口开新一局并确认，派泡泡去珊瑚区为 2 格/15 分。",
+          "hint": "只在成功分支把本次 points 和额外 5 分一起累加。",
+          "code": "self.score += points + 5",
+          "filename": "s11_02_b.py"
+        }
+      ],
+      "setup": [
+        "若上个模块做过改写，先点「切换文件」，选「基础文件」并应用。按 2 打开宝箱采集，在 PyCharm 打开 s11_02.py。",
+        "在「港口作业」选「新一局」并确认。检查初始状态是蓝鲸 6 格、泡泡 4 格，均为 0 分。"
+      ]
+    },
+    {
+      "id": "S11-03",
+      "section": 3,
+      "title": "把两台机器的状态做成结算面板",
+      "tier": "进阶",
+      "filename": "s11_03.py",
+      "mode": "必做",
+      "statement_style": "problem",
+      "brief": "两艘船已经完成出航并返航。左侧两张船卡保留各自的电量和积分，卡片下方的全队战报需要从这两个原对象读取数据，列出明细并计算总分。",
+      "template": "class Diver:\n    def __init__(self, name, energy):\n        self.name = name\n        self.energy = energy\n        self.score = 0\n\n    def collect(self, cost, points):\n        if self.energy < cost:\n            return False\n        self.energy -= cost\n        self.score += points\n        return True\n\ndef summarize(robots):\n    rows = []\n    total = 0\n    for robot in robots:\n        pass\n    return rows, total\n\n\ndef print_report(robots):\n    rows, total = summarize(robots)\n    for name, energy, score in rows:\n        print(name, energy, score)\n    print(\"全队\", total, \"分\")\n\n\ndef main():\n    blue = Diver(\"蓝鲸\", 6)\n    bubble = Diver(\"泡泡\", 4)\n\n    robots = [blue, bubble]\n\n    blue.collect(5, 30)\n    bubble.collect(2, 10)\n\n    print_report(robots)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "starter_input": [],
+      "answer": "class Diver:\n    def __init__(self, name, energy):\n        self.name = name\n        self.energy = energy\n        self.score = 0\n\n    def collect(self, cost, points):\n        if self.energy < cost:\n            return False\n        self.energy -= cost\n        self.score += points\n        return True\n\ndef summarize(robots):\n    rows = []\n    total = 0\n    for robot in robots:\n        rows.append((robot.name, robot.energy, robot.score))\n        total += robot.score\n    return rows, total\n\n\ndef print_report(robots):\n    rows, total = summarize(robots)\n    for name, energy, score in rows:\n        print(name, energy, score)\n    print(\"全队\", total, \"分\")\n\n\ndef main():\n    blue = Diver(\"蓝鲸\", 6)\n    bubble = Diver(\"泡泡\", 4)\n\n    robots = [blue, bubble]\n\n    blue.collect(5, 30)\n    bubble.collect(2, 10)\n\n    print_report(robots)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "cases": [
+        {
+          "input": [],
+          "output": "蓝鲸 1 30\n泡泡 2 10\n全队 40 分\n",
+          "explanation": "报告使用的是任务结束时的状态。",
+          "check": {
+            "type": "exact"
+          }
+        },
+        {
+          "input": [],
+          "output": "蓝鲸 4 10\n泡泡 2 10\n全队 20 分\n",
+          "explanation": "两台各得 10 分。",
+          "check": {
+            "type": "exact"
+          },
+          "replace": [
+            "blue.collect(5, 30)",
+            "blue.collect(2, 10)"
+          ],
+          "extra": true
+        }
+      ],
+      "checks": [
+        "蓝鲸的电量是 1、积分 30。泡泡的电量是 2、积分 10。",
+        "全队 40 分只出现一次。",
+        "把蓝鲸这回合改成去珊瑚区时，全队变成 20 分。"
+      ],
+      "hint": "先让窗口出现两台正确数据，再补合计。打印由验收入口使用，游戏读函数返回的 rows、total。",
+      "review": "窗口无结算行时检查 rows.append 与 return。若只出现第一行，检查 return 是否缩在 for 里面。",
+      "interface": "summarize",
+      "play_expect": [
+        "在港口刷新全队战报",
+        "蓝鲸 1 格 · 30 分 / 泡泡 2 格 · 10 分",
+        "全队 40 分"
+      ],
+      "practice": [
+        {
+          "goal": "让结算面板从空白变成两行战绩",
+          "think": "先亲自完成两次出航，把战绩留在当前局。比较有数据的船卡和缺少数据的战报。想一想，该从哪里读数，该由谁把两行数据交给界面？",
+          "test": "先把未完成的本模块保存并应用，在「港口作业」点「刷新全队战报」，战报会变为 0 行。补好数据行后再次保存、应用、刷新，战报列出蓝鲸 1 格/30 分、泡泡 2 格/10 分。两张船卡始终保留现值。",
+          "where": "找到 summarize(robots)。循环每轮拿到一台 robot，在循环内用下面一行替换 pass。保留循环后的返回语句。",
+          "code": "rows.append((robot.name, robot.energy, robot.score))"
+        },
+        {
+          "goal": "让全队分数等于两张卡的积分之和",
+          "think": "两行战绩已出现，队长还要知道这次一共捞了多少分。判断该把每台的哪个数计入合计，这笔统计应该改动机器人本身吗？",
+          "test": "保存并应用，再点「刷新全队战报」。横向战报显示全队 40 分，明细仍是蓝鲸在前、泡泡在后，两张船卡没有变化。",
+          "where": "在 summarize 的同一个循环里累计积分，和添加数据行的语句对齐。total 从 0 开始。",
+          "code": "total += robot.score"
+        },
+        {
+          "goal": "让重复结算仍然只算这一批宝箱",
+          "think": "假设队长连按两次按钮。预测第二次会看到几行、多少分，再检查读取战绩时有没有重复记账。",
+          "test": "在港口先后执行两次「刷新全队战报」。每次都是两行数据、全队 40 分，船只电量与积分没有变化。",
+          "where": "若重复计入，检查 rows 和 total 是否在每次调用 summarize 时重新创建。汇总时只读取 robot 的属性。",
+          "code": ""
+        }
+      ],
+      "transfer": "请同桌指着结算行里的一个数字。你在上方卡片找出它的出处，再解释为什么全队合计只用了其中两个数字。",
+      "game_checks": [
+        "结算行数、顺序、电量与积分都能在上方两张卡找到对应。",
+        "连续生成两次结算，全队每次都是 40 分。"
+      ],
+      "figure": "任务03结算返回",
+      "caption": "结算从两台机器人各读一行，30 分加 10 分得到全队 40 分。",
+      "rewrites": [
+        {
+          "title": "把后出场的泡泡排在上面",
+          "goal": "左侧两张船卡顺序照旧，只让结算名单先显示泡泡，再显示蓝鲸，总分照旧。",
+          "test": "保留基础练习的两船战绩，选择改写 A，保存并应用，刷新战报。先列泡泡 2 格/10 分，再列蓝鲸 1 格/30 分，全队 40 分。再刷新仍相同。",
+          "hint": "列表的 insert(0, value) 会把一条记录放到最前面。替换原先追加数据行的语句，保留积分累计。",
+          "code": "rows.insert(0, (robot.name, robot.energy, robot.score))",
+          "filename": "s11_03_a.py"
+        },
+        {
+          "title": "只给达标机器人出战报",
+          "goal": "结算只列出至少得到 20 分的机器人，全队数值也只统计这些机器。原卡片保留各自战绩。",
+          "test": "保留两船战绩，选择改写 B，保存并应用，刷新战报。只列蓝鲸 1 格/30 分，合计 30 分。两张船卡仍显示各自真实战绩，泡泡仍有 10 分。",
+          "hint": "在循环里先判断达标，再同时添加该机器的数据行和积分。",
+          "code": "if robot.score >= 20:\n    rows.append((robot.name, robot.energy, robot.score))\n    total += robot.score",
+          "filename": "s11_03_b.py"
+        }
+      ],
+      "setup": [
+        "把其他已接入的模块切回基础文件并应用。港口开新一局并确认，调整航线派蓝鲸去沉船区，归港后再派泡泡去珊瑚区。",
+        "船只应为蓝鲸 1 格/30 分、泡泡 2 格/10 分。按 3 打开全队战报，在 PyCharm 打开 s11_03.py，保留当前战绩。"
+      ]
+    },
+    {
+      "id": "S11-04",
+      "section": 4,
+      "title": "做出能交给同桌玩的连续出航游戏",
+      "tier": "综合",
+      "filename": "s11_04.py",
+      "mode": "必做",
+      "statement_style": "problem",
+      "brief": "为持续运行的游戏接入出航调度。驾驶员选好潜航器与海域后，play_turn 在现有名单里找到它，调用它的 collect，再把成功或失败交给游戏。先比较前两次出航的 40 分与 30 分，游戏随后仍可继续。",
+      "template": "class Diver:\n    def __init__(self, name, energy):\n        self.name = name\n        self.energy = energy\n        self.score = 0\n\n    def collect(self, cost, points):\n        if self.energy < cost:\n            return False\n        self.energy -= cost\n        self.score += points\n        return True\n\ndef summarize(robots):\n    rows = []\n    total = 0\n    for robot in robots:\n        rows.append((robot.name, robot.energy, robot.score))\n        total += robot.score\n    return rows, total\n\n\ndef print_report(robots):\n    rows, total = summarize(robots)\n    for name, energy, score in rows:\n        print(name, energy, score)\n    print(\"全队\", total, \"分\")\n\nZONES = {\"珊瑚区\": (2, 10), \"沉船区\": (5, 30)}\n\n\ndef find_robot(robots, name):\n    return None\n\n\ndef play_turn(robots, name, zone):\n    return \"待实现\"\n\n\ndef main():\n    blue = Diver(\"蓝鲸\", 6)\n    bubble = Diver(\"泡泡\", 4)\n\n    robots = [blue, bubble]\n\n    for number in range(1, 3):\n        name, zone = input().split()\n        print(\"第\", number, \"回合\", play_turn(robots, name, zone))\n    print_report(robots)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "starter_input": [
+        "蓝鲸 沉船区",
+        "泡泡 珊瑚区"
+      ],
+      "answer": "class Diver:\n    def __init__(self, name, energy):\n        self.name = name\n        self.energy = energy\n        self.score = 0\n\n    def collect(self, cost, points):\n        if self.energy < cost:\n            return False\n        self.energy -= cost\n        self.score += points\n        return True\n\ndef summarize(robots):\n    rows = []\n    total = 0\n    for robot in robots:\n        rows.append((robot.name, robot.energy, robot.score))\n        total += robot.score\n    return rows, total\n\n\ndef print_report(robots):\n    rows, total = summarize(robots)\n    for name, energy, score in rows:\n        print(name, energy, score)\n    print(\"全队\", total, \"分\")\n\nZONES = {\"珊瑚区\": (2, 10), \"沉船区\": (5, 30)}\n\ndef find_robot(robots, name):\n    for robot in robots:\n        if robot.name == name:\n            return robot\n    return None\n\ndef play_turn(robots, name, zone):\n    robot = find_robot(robots, name)\n    if robot is None:\n        return \"未找到机器人\"\n    if zone not in ZONES:\n        return \"未知海域\"\n    cost, points = ZONES[zone]\n    if robot.collect(cost, points):\n        return \"寻宝成功\"\n    return \"电量不足\"\n\n\ndef main():\n    blue = Diver(\"蓝鲸\", 6)\n    bubble = Diver(\"泡泡\", 4)\n\n    robots = [blue, bubble]\n\n    for number in range(1, 3):\n        name, zone = input().split()\n        print(\"第\", number, \"回合\", play_turn(robots, name, zone))\n    print_report(robots)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "cases": [
+        {
+          "input": [
+            "蓝鲸 沉船区",
+            "泡泡 珊瑚区"
+          ],
+          "output": "第 1 回合 寻宝成功\n第 2 回合 寻宝成功\n蓝鲸 1 30\n泡泡 2 10\n全队 40 分\n",
+          "explanation": "把两种任务给两台电量不同的机器。",
+          "check": {
+            "type": "exact"
+          }
+        },
+        {
+          "input": [
+            "蓝鲸 沉船区",
+            "蓝鲸 珊瑚区"
+          ],
+          "output": "第 1 回合 寻宝成功\n第 2 回合 电量不足\n蓝鲸 1 30\n泡泡 4 0\n全队 30 分\n",
+          "explanation": "蓝鲸第一次后只剩 1 格电。",
+          "check": {
+            "type": "exact"
+          }
+        },
+        {
+          "input": [
+            "海星 珊瑚区",
+            "蓝鲸 火山区"
+          ],
+          "output": "第 1 回合 未找到机器人\n第 2 回合 未知海域\n蓝鲸 6 0\n泡泡 4 0\n全队 0 分\n",
+          "explanation": "只消耗回合，两台机器状态保留。",
+          "check": {
+            "type": "exact"
+          }
+        },
+        {
+          "input": [
+            "泡泡 沉船区",
+            "泡泡 珊瑚区"
+          ],
+          "output": "第 1 回合 电量不足\n第 2 回合 寻宝成功\n蓝鲸 6 0\n泡泡 2 10\n全队 10 分\n",
+          "explanation": "拒绝后本机的电量依旧可以用于其他任务。",
+          "check": {
+            "type": "exact"
+          },
+          "extra": true
+        },
+        {
+          "input": [
+            "泡泡 珊瑚区",
+            "泡泡 珊瑚区"
+          ],
+          "output": "第 1 回合 寻宝成功\n第 2 回合 寻宝成功\n蓝鲸 6 0\n泡泡 0 20\n全队 20 分\n",
+          "explanation": "电量恰好够时可以捡宝。",
+          "check": {
+            "type": "exact"
+          },
+          "extra": true
+        }
+      ],
+      "checks": [
+        "蓝鲸去沉船区、泡泡去珊瑚区可以拿到 40 分。",
+        "同一台机器连续出发使用剩余电量，失败不扣电也不计分。",
+        "报错的名称或海域仍可正常进入下一回合。",
+        "课堂游戏的按钮和回合由框架提供，你补的是 Python 中的查找和单回合规则。"
+      ],
+      "hint": "先只验找泡泡。找得到以后跑“蓝鲸 沉船区”，最后补两条名字和海域错误。",
+      "review": "只找到队首时检查 return None 的缩进。每轮电量重置时，检查是否把建档放进循环或找到了新建的临时对象。",
+      "interface": "find_robot、play_turn",
+      "play_expect": [
+        "蓝鲸去沉船区，再派泡泡去珊瑚区",
+        "蓝鲸 1 格 · 30 分 / 泡泡 2 格 · 10 分",
+        "两趟归港，全队 40 分"
+      ],
+      "practice": [
+        {
+          "goal": "让游戏提示本次点名的是谁",
+          "think": "先用游戏反馈核对点名。选中泡泡后，按名字去名单里找，再显示找到的那台机器的名字。先验点名，下一步再让它出发。",
+          "test": "保存并应用。港口开新一局并确认，调整航线选泡泡并确认，点「出航」。游戏报出「泡泡」，船仍在母船，电量、积分不变。",
+          "where": "补好 find_robot，再让 play_turn 临时返回找到的机器的名字。下一步用正式回合结果替换临时回报。",
+          "code": "def find_robot(robots, name):\n    for robot in robots:\n        if robot.name == name:\n            return robot\n    return None\n\ndef play_turn(robots, name, zone):\n    robot = find_robot(robots, name)\n    if robot is None:\n        return \"未找到机器人\"\n    return robot.name"
+        },
+        {
+          "goal": "让驾驶员点到的泡泡实际出航",
+          "think": "点名通过后，把临时回报换成真正的出发结果。让刚才找到的机器人执行它已有的寻宝动作。返航时，哪张卡该扣电，哪张卡该加分？",
+          "test": "将调度规则补完整，保存并应用。选择泡泡与珊瑚区，点出航。归港后泡泡为 2 格/10 分，蓝鲸仍为 6 格/0 分。右侧回放可看到 play_turn 调用 collect。",
+          "where": "在 play_turn 里保留上一步的查找，改为按本次海域派它寻宝。下面是完整的一回合处理，可对照自己没接上的部分。",
+          "code": "def play_turn(robots, name, zone):\n    robot = find_robot(robots, name)\n    if robot is None:\n        return \"未找到机器人\"\n    if zone not in ZONES:\n        return \"未知海域\"\n    cost, points = ZONES[zone]\n    if robot.collect(cost, points):\n        return \"寻宝成功\"\n    return \"电量不足\""
+        },
+        {
+          "goal": "让两台分工，结束时拿到 40 分",
+          "think": "新开一局。蓝鲸先去沉船区，第二回合谁还有足够的电去珊瑚区？选定驾驶对象，让第二回合接着第一回合留下的状态进行。",
+          "test": "在港口开新一局并确认。蓝鲸先去沉船区并归港，泡泡再去珊瑚区并归港。全队战报为 40 分，蓝鲸 1 格/30 分、泡泡 2 格/10 分。",
+          "where": "第二次用「调整航线」选泡泡、珊瑚区，确认后出航。成功但卡片未变时，检查 collect 的调用对象是否来自传入的 robots。",
+          "code": ""
+        },
+        {
+          "goal": "让同一台连续出航时记得上次的耗电",
+          "think": "第一回合照旧，第二回合改派蓝鲸去珊瑚区。先用它返航时的电量判断能否出发，再比较两局差了多少分。",
+          "test": "在港口开新一局并确认。先派蓝鲸去沉船区，再派蓝鲸去珊瑚区。第二次提示电量不足，战报为 30 分，两张船卡保留蓝鲸 1 格/30 分、泡泡 4 格/0 分。游戏仍可继续充电和出航。",
+          "where": "失败也会记录一条指令。play_turn 应从传入名单里查找同一个对象，不要在函数内重新创建满电的 Diver。",
+          "code": ""
+        }
+      ],
+      "transfer": "自选两次出发，设法让泡泡独自拿到 20 分。先写下每回合后的两张卡，再开局核对。",
+      "game_checks": [
+        "两台分工能得 40 分。保持路线、只改变第二回合的人选，结果变为 30 分。",
+        "第二次指令后战报应等于当前积分之和，随后还可以充电并继续出航。"
+      ],
+      "figure": "任务04两回合结算",
+      "caption": "分工出航后，结算保留两台机器各自的剩余电量和积分。",
+      "rewrites": [
+        {
+          "title": "成功寻宝再奖励五分",
+          "goal": "在单回合处理中给成功出航的那台机器再加 5 分，保留已有 collect 方法。失败照旧。",
+          "test": "选择改写 A，保存并应用，在港口开新一局并确认。蓝鲸去沉船、泡泡去珊瑚，全队 50 分，分别为 35 和 15 分。在港口开新一局并确认，派蓝鲸先沉船再珊瑚，全队 35 分。",
+          "hint": "在 play_turn 的 collect 成功分支里、返回成功文字之前，给找到的那个对象加 5 分。",
+          "code": "if robot.collect(cost, points):\n    robot.score += 5\n    return \"寻宝成功\"",
+          "filename": "s11_04_a.py"
+        },
+        {
+          "title": "每台机器一局只许出航一次",
+          "goal": "当找到的机器已经有积分时，拒绝本次出航，返回「本局已出航」，仍占一回合。首次任务成功后再参与这条限制。",
+          "test": "选择改写 B，保存并应用，在港口开新一局并确认。蓝鲸连续两次去珊瑚区，第二次提示「本局已出航」，蓝鲸 4 格/10 分，全队 10 分。在港口开新一局并确认，改成两船分工仍得 40 分。",
+          "hint": "在 play_turn 完成人名和海域检查后、调用 collect 之前检查它是否已有积分。",
+          "code": "if robot.score > 0:\n    return \"本局已出航\"",
+          "filename": "s11_04_b.py"
+        }
+      ],
+      "setup": [
+        "确认此前接入的模块都使用基础文件。按 4 打开出航调度，在 PyCharm 打开 s11_04.py。",
+        "同一组测试的两次出航共用现有船只。要比较新策略时，再在「港口作业」选「新一局」并确认。"
+      ]
+    },
+    {
+      "id": "S11-05",
+      "section": 4,
+      "title": "给母船加一个限额充电台",
+      "tier": "挑战",
+      "filename": "s11_05.py",
+      "mode": "选做",
+      "statement_style": "problem",
+      "brief": "母船接到充电请求。蓝鲸从沉船区返航，只剩 1 格电，已经拿到 30 分。两台机器的电池容量不同，充电台能认出接上来的是哪一台吗？",
+      "template": "class Diver:\n    def __init__(self, name, energy):\n        self.name = name\n        self.energy = energy\n        self.max_energy = energy\n        self.score = 0\n\n    def collect(self, cost, points):\n        if self.energy < cost:\n            return False\n        self.energy -= cost\n        self.score += points\n        return True\n\n    def recharge(self, amount):\n        pass\n\n\ndef main():\n    blue = Diver(\"蓝鲸\", 6)\n    bubble = Diver(\"泡泡\", 4)\n\n    blue.collect(5, 30)\n    amount = int(input())\n    blue.recharge(amount)\n    print(blue.name, blue.energy, blue.score)\n    print(bubble.name, bubble.energy, bubble.score)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "starter_input": [
+        "3"
+      ],
+      "answer": "class Diver:\n    def __init__(self, name, energy):\n        self.name = name\n        self.energy = energy\n        self.max_energy = energy\n        self.score = 0\n\n    def collect(self, cost, points):\n        if self.energy < cost:\n            return False\n        self.energy -= cost\n        self.score += points\n        return True\n\n    def recharge(self, amount):\n        if amount <= 0:\n            return\n        self.energy += amount\n        if self.energy > self.max_energy:\n            self.energy = self.max_energy\n\n\ndef main():\n    blue = Diver(\"蓝鲸\", 6)\n    bubble = Diver(\"泡泡\", 4)\n\n    blue.collect(5, 30)\n    amount = int(input())\n    blue.recharge(amount)\n    print(blue.name, blue.energy, blue.score)\n    print(bubble.name, bubble.energy, bubble.score)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "cases": [
+        {
+          "input": [
+            "3"
+          ],
+          "output": "蓝鲸 4 30\n泡泡 4 0\n",
+          "explanation": "增加 3，没有超过上限。",
+          "check": {
+            "type": "exact"
+          }
+        },
+        {
+          "input": [
+            "10"
+          ],
+          "output": "蓝鲸 6 30\n泡泡 4 0\n",
+          "explanation": "充电量多于容量时截到 6。",
+          "check": {
+            "type": "exact"
+          }
+        },
+        {
+          "input": [
+            "-1"
+          ],
+          "output": "蓝鲸 1 30\n泡泡 4 0\n",
+          "explanation": "非正数不改变电量。",
+          "check": {
+            "type": "exact"
+          },
+          "extra": true
+        }
+      ],
+      "checks": [
+        "加 3 恢复到 4 格。",
+        "加 10 最多充到 6 格。",
+        "充电不改变两台机器的积分，也不影响泡泡的电量。"
+      ],
+      "hint": "在纸上先计算 1 + 10，然后与上限 6 比较，把较小的数作为充电后的状态。",
+      "review": "允许超过出厂上限时检查最后有没有应用 max_energy。",
+      "interface": "Diver.recharge",
+      "play_expect": [
+        "选择蓝鲸充 10 格",
+        "电量 1 → 6",
+        "蓝鲸仍有 30 分，泡泡状态保留"
+      ],
+      "practice": [
+        {
+          "goal": "让返航的蓝鲸补回三格电",
+          "think": "起始卡是蓝鲸 1 格、30 分，泡泡满电。找出母船的充电按钮触发的动作。让选中的机器在现有电量上补电，保留它带回来的宝箱分。",
+          "test": "保存并应用。蓝鲸仍是当前航线的船，在「港口作业」点「充 3 格」。蓝鲸为 4 格/30 分，泡泡仍为 4 格/0 分。",
+          "where": "在 Diver.recharge 中处理正数。把增加的电量写回这次收到充电请求的对象。",
+          "code": "if amount > 0:\n    self.energy += amount"
+        },
+        {
+          "goal": "让蓝鲸充满后自动停在六格",
+          "think": "承接上一步的 4 格电，再申请充 10 格。判断上限是本次申请的充电量，还是这艘船开机时的容量，让满电后停止增加。",
+          "test": "保留当前战绩，在港口点「充 10 格」。蓝鲸停在 6 格/30 分。再次充 10 格仍为 6 格，积分不变。",
+          "where": "框架把每艘船开机时的电量记作 max_energy。在 recharge 里限制新电量，可把上一步的方法体替换为下面两行。",
+          "code": "if amount > 0:\n    self.energy = min(self.energy + amount, self.max_energy)"
+        },
+        {
+          "goal": "让满电的泡泡守住自己的四格上限",
+          "think": "同一充电台现在接上另一台机器。先写下泡泡本次最多能多充几格，再选它试充。",
+          "test": "在「调整航线」选泡泡并确认，再到港口点「充 10 格」。泡泡仍为 4 格/0 分，蓝鲸仍为 6 格/30 分。",
+          "where": "如果泡泡变成 6 格，检查是否把蓝鲸的容量写成了固定数字。每台机器都有自己的 max_energy。",
+          "code": ""
+        }
+      ],
+      "transfer": "在港口开新一局并确认，先预测给已满电的泡泡充 3 格会怎样，再亲自验证。",
+      "game_checks": [
+        "蓝鲸从 1 格充 3 格到 4 格，再充 10 格停在 6 格，积分保持 30。",
+        "换成泡泡，即使申请充 10 格也保持自己的 4 格上限。"
+      ],
+      "figure": "任务05充电上限",
+      "caption": "蓝鲸充满是 6 格，泡泡充满是 4 格。充电后还能从卡片读到各自原有的积分。",
+      "setup": [
+        "其他模块先用基础规则。在港口开新一局并确认，调整航线派蓝鲸去沉船区。归港后蓝鲸 1 格/30 分、泡泡 4 格/0 分。",
+        "按 5 打开母船充电，在 PyCharm 打开 s11_05.py。要给哪艘船充电，就在「调整航线」选中它并确认，再打开「港口作业」。"
+      ]
+    }
+  ]
+}

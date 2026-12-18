@@ -216,3 +216,34 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local-only reference materials
+sources/
+
+.DS_Store
+
+.tmp/
+
+exports/
+
+~$*
+
+# Local workspaces, audits and generated previews
+.idea/
+*.iml
+node_modules/
+/.audit/
+/output/
+/outputs/
+/assets/codecombat/checks/
+/courseware/working/操作演示/python_start/result.txt
+
+# Keep original snapshots and retired packages local
+/courseware/历史工作稿/
+/docs/project/history/
+/course-design/pilots/**/*.zip
+
+# Class-only exports embed the local exam bank and offline runtime
+/courseware/working/Python期末*.html
+/courseware/working/代码幸存者.html
+/courseware/working/机房404.html

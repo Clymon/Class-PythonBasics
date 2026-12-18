@@ -1,0 +1,38 @@
+[
+  {
+    "file": "01-鲸鱼娘_钢盆头盔与用户小鲸鱼.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.488
+  },
+  {
+    "file": "02-Qwen娘_折扇_修正版.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.565
+  },
+  {
+    "file": "03-载入背景_鲸鱼娘与奶龙聚餐.png",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_extrema": null,
+    "transparent_fraction": null
+  }
+]

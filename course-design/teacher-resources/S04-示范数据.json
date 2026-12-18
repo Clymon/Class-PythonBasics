@@ -1,0 +1,360 @@
+[
+  {
+    "id": "s04-repeat",
+    "code": "for count in range(3):\n    print(\"欢迎参加活动\")",
+    "inputs": [],
+    "output": "欢迎参加活动\n欢迎参加活动\n欢迎参加活动\n",
+    "transcript": [
+      {
+        "kind": "output",
+        "text": "欢迎参加活动"
+      },
+      {
+        "kind": "output",
+        "text": "欢迎参加活动"
+      },
+      {
+        "kind": "output",
+        "text": "欢迎参加活动"
+      }
+    ]
+  },
+  {
+    "id": "s04-number",
+    "code": "for number in range(1, 4):\n    print(number)\nprint(\"最后编号：\", number)",
+    "inputs": [],
+    "output": "1\n2\n3\n最后编号： 3\n",
+    "transcript": [
+      {
+        "kind": "output",
+        "text": "1"
+      },
+      {
+        "kind": "output",
+        "text": "2"
+      },
+      {
+        "kind": "output",
+        "text": "3"
+      },
+      {
+        "kind": "output",
+        "text": "最后编号： 3"
+      }
+    ]
+  },
+  {
+    "id": "s04-step",
+    "code": "for row in range(2, 7, 2):\n    print(row)",
+    "inputs": [],
+    "output": "2\n4\n6\n",
+    "transcript": [
+      {
+        "kind": "output",
+        "text": "2"
+      },
+      {
+        "kind": "output",
+        "text": "4"
+      },
+      {
+        "kind": "output",
+        "text": "6"
+      }
+    ]
+  },
+  {
+    "id": "s04-countdown",
+    "code": "for second in range(3, 0, -1):\n    print(second)\nprint(\"出发\")",
+    "inputs": [],
+    "output": "3\n2\n1\n出发\n",
+    "transcript": [
+      {
+        "kind": "output",
+        "text": "3"
+      },
+      {
+        "kind": "output",
+        "text": "2"
+      },
+      {
+        "kind": "output",
+        "text": "1"
+      },
+      {
+        "kind": "output",
+        "text": "出发"
+      }
+    ]
+  },
+  {
+    "id": "s04-iterate",
+    "code": "for character in \"欢迎你\":\n    print(character)\nfor name in [\"小林\", \"小陈\"]:\n    print(\"欢迎\", name)",
+    "inputs": [],
+    "output": "欢\n迎\n你\n欢迎 小林\n欢迎 小陈\n",
+    "transcript": [
+      {
+        "kind": "output",
+        "text": "欢"
+      },
+      {
+        "kind": "output",
+        "text": "迎"
+      },
+      {
+        "kind": "output",
+        "text": "你"
+      },
+      {
+        "kind": "output",
+        "text": "欢迎 小林"
+      },
+      {
+        "kind": "output",
+        "text": "欢迎 小陈"
+      }
+    ]
+  },
+  {
+    "id": "s04-total",
+    "code": "total = 0\nfor day in range(1, 4):\n    total += day\nprint(\"积分合计：\", total)",
+    "inputs": [],
+    "output": "积分合计： 6\n",
+    "transcript": [
+      {
+        "kind": "output",
+        "text": "积分合计： 6"
+      }
+    ]
+  },
+  {
+    "id": "s04-read",
+    "code": "total = 0\nfor index in range(3):\n    amount = int(input())\n    total += amount\nprint(\"采购合计：\", total, \"元\")",
+    "inputs": [
+      "12",
+      "8",
+      "5"
+    ],
+    "output": "采购合计： 25 元\n",
+    "transcript": [
+      {
+        "kind": "input",
+        "text": "12"
+      },
+      {
+        "kind": "input",
+        "text": "8"
+      },
+      {
+        "kind": "input",
+        "text": "5"
+      },
+      {
+        "kind": "output",
+        "text": "采购合计： 25 元"
+      }
+    ]
+  },
+  {
+    "id": "s04-filter",
+    "code": "passed = 0\nfor index in range(3):\n    score = int(input())\n    if score >= 60:\n        passed += 1\nprint(\"及格人数：\", passed)",
+    "inputs": [
+      "59",
+      "60",
+      "90"
+    ],
+    "output": "及格人数： 2\n",
+    "transcript": [
+      {
+        "kind": "input",
+        "text": "59"
+      },
+      {
+        "kind": "input",
+        "text": "60"
+      },
+      {
+        "kind": "input",
+        "text": "90"
+      },
+      {
+        "kind": "output",
+        "text": "及格人数： 2"
+      }
+    ]
+  },
+  {
+    "id": "s04-while",
+    "code": "left = 3\nwhile left > 0:\n    print(\"待打包：\", left)\n    left -= 1\nprint(\"打包完成\")",
+    "inputs": [],
+    "output": "待打包： 3\n待打包： 2\n待打包： 1\n打包完成\n",
+    "transcript": [
+      {
+        "kind": "output",
+        "text": "待打包： 3"
+      },
+      {
+        "kind": "output",
+        "text": "待打包： 2"
+      },
+      {
+        "kind": "output",
+        "text": "待打包： 1"
+      },
+      {
+        "kind": "output",
+        "text": "打包完成"
+      }
+    ]
+  },
+  {
+    "id": "s04-word",
+    "code": "word = input()\nwhile word != \"完成\":\n    print(\"继续登记\")\n    word = input()\nprint(\"登记完成\")",
+    "inputs": [
+      "发资料",
+      "完成"
+    ],
+    "output": "继续登记\n登记完成\n",
+    "transcript": [
+      {
+        "kind": "input",
+        "text": "发资料"
+      },
+      {
+        "kind": "output",
+        "text": "继续登记"
+      },
+      {
+        "kind": "input",
+        "text": "完成"
+      },
+      {
+        "kind": "output",
+        "text": "登记完成"
+      }
+    ]
+  },
+  {
+    "id": "s04-zero",
+    "code": "amount = int(input())\ntotal = 0\nwhile amount != 0:\n    total += amount\n    amount = int(input())\nprint(\"支出合计：\", total, \"元\")",
+    "inputs": [
+      "12",
+      "8",
+      "0"
+    ],
+    "output": "支出合计： 20 元\n",
+    "transcript": [
+      {
+        "kind": "input",
+        "text": "12"
+      },
+      {
+        "kind": "input",
+        "text": "8"
+      },
+      {
+        "kind": "input",
+        "text": "0"
+      },
+      {
+        "kind": "output",
+        "text": "支出合计： 20 元"
+      }
+    ]
+  },
+  {
+    "id": "s04-stop",
+    "code": "left = 3\nwhile left > 0:\n    input()\n    print(\"还剩：\", left)\nprint(\"发放完成\")",
+    "inputs": [
+      "第一份",
+      "第二份"
+    ],
+    "stopped": true,
+    "output": "还剩： 3\n还剩： 3\n",
+    "transcript": [
+      {
+        "kind": "input",
+        "text": "第一份"
+      },
+      {
+        "kind": "output",
+        "text": "还剩： 3"
+      },
+      {
+        "kind": "input",
+        "text": "第二份"
+      },
+      {
+        "kind": "output",
+        "text": "还剩： 3"
+      }
+    ]
+  },
+  {
+    "id": "s04-break",
+    "code": "while True:\n    name = input()\n    if name == \"结束\":\n        break\n    print(\"已登记：\" + name)\nprint(\"登记结束\")",
+    "inputs": [
+      "画笔",
+      "结束"
+    ],
+    "output": "已登记：画笔\n登记结束\n",
+    "transcript": [
+      {
+        "kind": "input",
+        "text": "画笔"
+      },
+      {
+        "kind": "output",
+        "text": "已登记：画笔"
+      },
+      {
+        "kind": "input",
+        "text": "结束"
+      },
+      {
+        "kind": "output",
+        "text": "登记结束"
+      }
+    ]
+  },
+  {
+    "id": "s04-continue",
+    "code": "total = 0\nfor index in range(3):\n    score = int(input())\n    if score < 0:\n        continue\n    total += score\nprint(\"有效总分：\", total)",
+    "inputs": [
+      "60",
+      "-1",
+      "80"
+    ],
+    "output": "有效总分： 140\n",
+    "transcript": [
+      {
+        "kind": "input",
+        "text": "60"
+      },
+      {
+        "kind": "input",
+        "text": "-1"
+      },
+      {
+        "kind": "input",
+        "text": "80"
+      },
+      {
+        "kind": "output",
+        "text": "有效总分： 140"
+      }
+    ]
+  },
+  {
+    "id": "s04-loop-else",
+    "code": "for number in range(1, 4):\n    if number == 2:\n        print(\"找到2\")\n        break\nelse:\n    print(\"未找到\")",
+    "inputs": [],
+    "output": "找到2\n",
+    "transcript": [
+      {
+        "kind": "output",
+        "text": "找到2"
+      }
+    ]
+  }
+]

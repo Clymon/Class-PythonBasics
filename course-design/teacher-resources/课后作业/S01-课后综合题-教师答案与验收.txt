@@ -1,0 +1,95 @@
+Python首次课｜两道课后综合题：教师材料
+2026-10-21。完整答案不随学生题目分发。两题均为课后任务，不计入4×45分钟。
+
+HW01 算清一次班级活动的费用
+训练：文字和数值输入、乘加减除、变量更新、带单位输出
+参考代码（hw01.py）：
+
+name = input()
+budget = float(input())
+people = int(input())
+meal_price = float(input())
+transport = float(input())
+# 交通费是全体人员的合计，只加一次
+meals = people * meal_price
+total = meals + transport
+average = total / people
+remaining = budget
+remaining = remaining - meals
+remaining = remaining - transport
+print("负责人：" + name)
+print("餐费合计：", meals, "元")
+print("活动支出：", total, "元")
+print("人均支出：", average, "元")
+print("剩余经费：", remaining, "元")
+
+验收：
+5项输入按顺序接收，人数用int，金额用float。
+费用和剩余经费由输入计算；不能写死样例结果。
+剩余经费分两次扣除，使用同一变量更新。
+两组测试只换输入，不改源码；输出的行数、标签和空格符合样例。
+
+教师追加测试（不提前发给学生）：
+输入：
+测试同学
+0
+1
+0
+0
+输出：
+负责人：测试同学
+餐费合计： 0.0 元
+活动支出： 0.0 元
+人均支出： 0.0 元
+剩余经费： 0.0 元
+
+现场追问：为什么交通费只加一次？剩余经费是怎么更新的？
+
+HW02 为班级图书角生成借还记录
+训练：多个整数输入、同一变量多次更新、保存中间结果、print向文件输出
+参考代码（hw02.py）：
+
+name = input()
+books = int(input())
+added = int(input())
+borrowed = int(input())
+returned = int(input())
+# 按实际发生的顺序更新在架本数
+books = books + added
+after_added = books
+books = books - borrowed
+after_borrowed = books
+books = books + returned
+after_returned = books
+print("管理员：" + name)
+print("补充后：", after_added, "本")
+print("借出后：", after_borrowed, "本")
+print("归还后：", after_returned, "本")
+record = open("books.txt", "w", encoding="utf-8")
+print("管理员：" + name, file=record)
+print("补充后：", after_added, "本", file=record)
+print("借出后：", after_borrowed, "本", file=record)
+print("归还后：", after_returned, "本", file=record)
+record.close()
+
+验收：
+5项输入按顺序接收，4个数量用int。
+当前在架本数经过加、减、加三次更新，三个阶段结果均正确。
+屏幕与books.txt逐行相同，文件编码为UTF-8。
+第二轮覆盖第一轮；文件恰好4行，写完关闭。
+
+教师追加测试（不提前发给学生）：
+输入：
+测试同学
+3
+0
+3
+0
+输出：
+管理员：测试同学
+补充后： 3 本
+借出后： 0 本
+归还后： 0 本
+
+现场追问：为什么要保存三个阶段的结果？第二次运行后books.txt会留下什么？
+

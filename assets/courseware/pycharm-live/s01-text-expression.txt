@@ -1,0 +1,17 @@
+The following is a diff from the previous accessibility tree for Window: "python_start – demo01.py" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 277-278
+~				170 文本输入区 (selectable, settable) Description: demo01.py 的编辑器, Value: print("6 + 4")
+print(6 + 4)
+print(6 * 4)
++							265 文本 (selectable) .venv, 排除的目录
++							266 文本 (selected) demo01.py
+~						276 文本输入区 (selectable, settable) Description: 编辑器, Value: /Users/menglingkang/Documents/10-教学工厂/02-python基础教程/courseware/working/操作演示/python_start/.venv/bin/python /Users/menglingkang/Documents/10-教学工厂/02-python基础教程/courseware/working/操作演示/python_start/demo01.py 
+6 + 4
+10
+24
+
+进程已结束，退出代码为 0
+~			222 按钮 (selectable) Description: 3:13, Help: 转到行
+The focused UI element is 170 文本输入区 (selectable, settable) Description: demo01.py 的编辑器, Value: print("6 + 4")
+print(6 + 4)
+print(6 * 4)

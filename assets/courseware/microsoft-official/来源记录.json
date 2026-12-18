@@ -1,0 +1,12 @@
+[
+  {
+    "label": "Windows计算器真实界面",
+    "path": "assets/courseware/microsoft-official/CalculatorScreenshot.png",
+    "url": "https://raw.githubusercontent.com/microsoft/calculator/main/docs/Images/CalculatorScreenshot.png",
+    "source_page": "https://github.com/microsoft/calculator",
+    "source": "Microsoft Calculator官方仓库",
+    "license": "MIT；版权归Microsoft Corporation，原仓库LICENSE随图保留",
+    "download_date": "2026-10-21",
+    "sha256": "93660ca2542cb7f05dfef05aaaa9716beabbf775c56f23b8ab07d65140717d9f"
+  }
+]

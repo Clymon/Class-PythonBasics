@@ -1,0 +1,2749 @@
+:root {
+  --brocade: @art (云锦);
+  --boots: @art (靴子);
+  --capes: @art (披风);
+  --arms: @art (武器);
+  --stars: @art (星河);
+  --faces: @art (六境);
+  --costumes: @art (坐衣);
+  --gems: @art (佩饰);
+  --beasts: @art (模型兽);
+  --craft-beasts: @art (天工兽);
+  --orient-beasts: @art (山海兽);
+  --illusion-beasts: @art (幻术兽);
+  --spirit-beasts: @art (灵境兽);
+  --fable-beasts: @art (异闻兽);
+  --compute-beasts: @art (算力兽);
+  --robes: @art (法衣);
+}
+body:not(.pure) {
+  color-scheme: dark;
+  --bg: #080e25;
+  --card: #121e3b;
+  --panel: #0d1832;
+  --frame: #829cd5;
+  --line: #30466f;
+  --main: #7feaff;
+  --accent: #91ddff;
+  --ink: #eef3ff;
+  --sub: #afc2e4;
+  --soft: #21375c;
+  --red: #ff998f;
+  --pink: #482538;
+  --gold: #ffda93;
+  --title: #fffcf6;
+  --answer: #f1f6ff;
+  --jade: #67edc1;
+  --cinnabar: #ff948b;
+  --blue: #94e7ff;
+  --amber: #ffda93;
+  --alert: #ff948b;
+  --plum: #d1baff;
+  --rust: #e9f5ff;
+  --brush: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+#upper {
+  isolation: isolate;
+}
+body:not(.pure) header {
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.brand span {
+  display: inline-block;
+  color: var(--sub);
+  font:
+    600 11px/1.5 Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 0.12em;
+  margin-left: 2px;
+}
+body:not(.pure) .brand {
+  font: 850 clamp(23px, 2vw, 34px) / 1.2 var(--brush);
+  letter-spacing: 0.07em;
+  gap: 8px;
+}
+.brand .icon {
+  stroke-width: 2.6;
+}
+body:not(.pure) .tabs button {
+  font-size: 16px;
+  letter-spacing: 0.08em;
+}
+.tabs button,
+.tools button {
+  border-radius: 4px;
+}
+.tools .mode {
+  border-color: var(--line);
+}
+body:not(.pure) .tools .fast[aria-pressed="true"] {
+  color: var(--main);
+}
+.subtitle {
+  display: inline-block;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.skillLine span > b {
+  display: inline-block;
+  min-width: 4.4em;
+  color: var(--main);
+}
+.schoolIntro {
+  font-size: 14px;
+  color: var(--sub);
+}
+#journey {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(20px, 4.2dvh, 48px) 0 clamp(14px, 5dvh, 68px);
+  margin-left: 2.6vw;
+}
+#strip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink);
+  padding: 0;
+  border: 0;
+}
+.rank,
+.realm {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(245px, 20vw, 290px);
+  max-width: 100%;
+  flex: none;
+  text-shadow: 0 2px 6px #000;
+}
+.identity {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.identity b,
+.realm b:first-child {
+  font: 800 clamp(23px, 3.7dvh, 42px) / 1.24 var(--brush);
+  letter-spacing: 0.1em;
+}
+@media (min-width: 920px) and (orientation: landscape) {
+  .rank:has(.long) {
+    width: min(100%, 278px);
+  }
+  .identity.long b {
+    font-size: clamp(18px, 2.7dvh, 25px);
+    letter-spacing: 0.035em;
+  }
+  .identity.long em {
+    font-size: 13px;
+  }
+}
+.rank {
+  background: radial-gradient(ellipse at center, #090f29d9, transparent 80%);
+}
+.identity em {
+  font-size: 15px;
+  color: var(--divine);
+  font-style: normal;
+  border: 1px solid #587cb5;
+  background: #101e42;
+  letter-spacing: 0.12em;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+.xp {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--sub);
+  font-size: 14px;
+  margin: 8px 0 6px;
+}
+.xp b {
+  font:
+    600 14px Menlo,
+    Consolas,
+    monospace;
+  color: var(--main);
+}
+.gauge {
+  width: 100%;
+  height: 6px;
+  background: #314b75;
+  display: block;
+}
+.gauge i {
+  display: block;
+  height: 100%;
+  background: #81edff;
+  border-right: 2px solid white;
+}
+.portrait {
+  position: relative;
+  isolation: isolate;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  width: 100%;
+  max-height: 45dvh;
+}
+.avatar,
+.treasure {
+  display: inline-block;
+  flex: none;
+  background-repeat: no-repeat;
+  background-position: var(--x) var(--y);
+}
+.treasure {
+  width: 1em;
+  aspect-ratio: 1;
+  vertical-align: middle;
+}
+.avatar {
+  position: relative;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 6px 5px #000a);
+  --center: 50%;
+}
+.avatar[data-suit="3"] {
+  --center: 51.3%;
+}
+.avatar[data-suit="4"] {
+  --center: 50.5%;
+}
+.avatar > span {
+  position: absolute;
+  left: var(--center);
+  translate: -50% 0;
+  aspect-ratio: 1;
+}
+.avatar .collar {
+  top: 23%;
+  width: 15.8%;
+  height: 18.2%;
+  clip-path: polygon(9% 0, 91% 0, 94% 28%, 100% 52%, 51% 100%, 0 52%, 7% 28%);
+  background: linear-gradient(100deg, #ad7258, #edb397 50%, #ae745d);
+  box-shadow: inset 0 1.4em 1em -1.4em #573124;
+}
+.avatar .costume {
+  width: 100%;
+  left: 50%;
+  top: 0;
+  background: var(--costumes) var(--x) var(--y) / 300% 200% no-repeat;
+}
+.avatar .likeness {
+  top: 1.5%;
+  width: 32.5%;
+  background: var(--faces) var(--x) var(--y) / 300% 200% no-repeat;
+  filter: drop-shadow(0 1px 1px #3e1b1880);
+}
+.avatar[data-form="0"] .likeness {
+  top: 1.3%;
+  width: 32%;
+}
+.avatar[data-form="4"] .likeness,
+.avatar[data-form="5"] .likeness {
+  width: 33%;
+  top: 0.3%;
+}
+.avatar[data-suit="3"] .likeness,
+.avatar[data-suit="4"] .likeness,
+.avatar[data-suit="5"] .likeness {
+  margin-top: -1.35%;
+}
+.avatar .wornJewel {
+  top: 40%;
+  width: 14.5%;
+  filter: drop-shadow(0 2px 2px #000a);
+}
+.wornJewel:has([data-relic="11"], [data-relic="17"], [data-relic="22"]) {
+  width: 19%;
+  top: 38%;
+}
+.avatar .held {
+  bottom: 23%;
+  width: 23%;
+  filter: drop-shadow(0 0 5px #fff6bc77) drop-shadow(0 3px 2px #170d04ae);
+}
+.held:has([data-relic="14"], [data-relic="16"]) {
+  width: 19%;
+}
+.avatar[data-suit="3"] .held,
+.avatar[data-suit="4"] .held,
+.avatar[data-suit="5"] .held {
+  bottom: 24%;
+}
+.avatar .treasure {
+  width: 100%;
+  display: block;
+}
+.jewel {
+  background-image: var(--gems);
+  background-size: 400% 300%;
+  clip-path: inset(0.4% 1.5% 2%);
+}
+.jewel[data-relic="22"] {
+  --y: 98% !important;
+}
+.portrait {
+  container-type: size;
+}
+.portrait .avatar {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(99cqh, 96cqw);
+  height: auto;
+}
+.field {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(119cqh, 100cqw);
+  color: var(--divine);
+  opacity: var(--intensity, 0.45);
+  z-index: -1;
+  mask-image: linear-gradient(#000, #0009, #0001);
+}
+.portrait:after {
+  opacity: var(--intensity, 1);
+}
+
+.portrait:before {
+  content: "";
+  position: absolute;
+  inset: -7% 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--divine) 20%, transparent),
+    #1a377d73 65%,
+    transparent
+  );
+}
+.portrait:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  width: 60%;
+  height: 6%;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--divine) 44%, transparent),
+    transparent
+  );
+}
+.combo,
+.gain {
+  position: absolute;
+  top: 23%;
+  right: 4%;
+  font: 650 15px/1.4 var(--brush);
+  text-align: center;
+  color: var(--main);
+  text-shadow: 0 2px 6px black;
+}
+.combo b {
+  display: block;
+  font:
+    800 26px/1.25 Menlo,
+    Consolas,
+    monospace;
+}
+.gain {
+  left: 10%;
+  right: auto;
+  top: 45%;
+  font:
+    700 24px Menlo,
+    Consolas,
+    monospace;
+  animation: ascend 1.25s both;
+}
+@keyframes ascend {
+  to {
+    opacity: 0;
+    transform: translateY(-65px);
+  }
+}
+.reserves,
+.cash,
+.badges,
+.sigil,
+.harvest strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cash,
+.harvest strong {
+  gap: 6px;
+  font-size: 16px;
+  color: var(--main);
+}
+.cash .icon {
+  fill: currentColor;
+}
+.cash b {
+  color: #fbf7ff;
+  font-size: 22px;
+}
+.badges {
+  gap: 10px;
+}
+.sigil {
+  width: clamp(34px, 5dvh, 48px);
+  aspect-ratio: 1;
+  background: var(--soft);
+  border: 1px solid #729cd6;
+  border-radius: 5px;
+  color: #bbd3fc;
+  padding: 0;
+}
+.sigil.empty {
+  background: #101d3e;
+  border: 1px dashed #5c78a4;
+}
+.sigil .treasure {
+  width: 86%;
+}
+#shortcuts {
+  text-align: center;
+}
+.mission,
+.challenge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 1.6dvh auto;
+  padding: 6px 10px;
+  font-size: 14px;
+  color: #c6ddf7;
+}
+.mission b,
+.mission .icon {
+  color: var(--main);
+}
+.challenge {
+  background: #ffd38d;
+  color: #261b23;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 4px;
+  min-width: 220px;
+  height: 44px;
+  transition: none;
+}
+.challenge small {
+  font-size: 0.81em;
+  color: inherit;
+  font-weight: 500;
+}
+.challenge:not(.ready) {
+  background: #14274d;
+  color: var(--main);
+  border: 1px solid #4a9ac4;
+}
+.challenge:hover:not(:disabled) {
+  color: #11203a;
+  background: #b8f5ff;
+}
+.looks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.looks button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.looks b {
+  color: var(--ink);
+  font-size: 15px;
+}
+.looks [aria-pressed="true"] {
+  border-color: var(--main);
+  color: var(--main);
+}
+
+.notice {
+  bottom: auto;
+  left: 50%;
+  top: 0;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #142c54;
+  color: #b8f0ff;
+  max-width: 34vw;
+  animation: toast 1.9s both;
+}
+@media (min-width: 920px) and (orientation: landscape) {
+  #journey .notice {
+    position: absolute;
+    max-width: 100%;
+    line-height: 1.3;
+    padding: 3px 6px;
+    font-size: 13px;
+    top: 2px;
+  }
+  .challenge.ready {
+    box-shadow: 0 0 24px #ffbb4833;
+  }
+}
+
+@keyframes toast {
+  from {
+    transform: translate(-50%, 7px);
+    opacity: 0;
+  }
+  12%,
+  82% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  to {
+    transform: translate(-50%, -9px);
+    opacity: 0;
+  }
+}
+.digitalTurn {
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  animation: decrypt 0.24s ease-out both;
+}
+@keyframes decrypt {
+  from {
+    opacity: 0.4;
+    clip-path: inset(0 0 85%);
+  }
+  55% {
+    opacity: 0.62;
+  }
+  to {
+    opacity: 0;
+    clip-path: inset(65% 0 0);
+  }
+}
+.pool,
+.golden {
+  color: #08142c;
+  background: var(--main);
+  font-weight: 700;
+  border-radius: 4px;
+}
+.pool {
+  min-width: 176px;
+  font-size: 16px;
+}
+.pool:hover:not(:disabled),
+.golden:hover:not(:disabled) {
+  background: #c0f5ff;
+}
+.work {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 clamp(18px, 3vw, 42px) 24px;
+}
+.work p {
+  font-size: 15px;
+  color: var(--sub);
+}
+.work h2,
+.work h3 {
+  font-family: var(--brush);
+  font-size: 25px;
+  color: var(--main);
+}
+.work small {
+  font-size: 14px;
+}
+.tokens {
+  color: var(--sub);
+  font-size: 15px;
+}
+.tokens b,
+.odds b {
+  color: var(--gold);
+}
+.tokens input {
+  vertical-align: middle;
+}
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  position: sticky;
+  z-index: 3;
+  top: 62px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 14px;
+  padding-block: 12px;
+}
+.detail .treasure {
+  font-size: 62px;
+}
+.detail strong {
+  font-size: 18px;
+}
+.detail button {
+  flex: none;
+}
+.catalog,
+.looks {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+}
+.catalog {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.item,
+.looks button {
+  position: relative;
+  padding: 10px 4px;
+  background: color-mix(in srgb, var(--frame) 6%, transparent);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 14px;
+}
+.item .treasure {
+  display: block;
+  width: min(55%, 76px);
+  margin: 2px auto 8px;
+}
+.item.unseen .treasure {
+  opacity: 0.5;
+}
+.item small {
+  font-size: 12px;
+}
+.item .worn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  background: var(--main);
+  color: var(--card);
+  border-radius: 50%;
+}
+.catalog [aria-pressed="true"],
+.looks [aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--main);
+}
+#panel1 .line {
+  align-items: center;
+  gap: 15px;
+}
+#panel1 .line .treasure {
+  font-size: 42px;
+}
+#panel1 .line button {
+  flex: none;
+}
+#panel1 > small {
+  margin-top: 18px;
+}
+@media (max-width: 800px) {
+  #inside {
+    display: flex;
+    flex-direction: column;
+  }
+  .altar {
+    grid-area: 1/1/3/2;
+    margin: 0;
+  }
+  .sigil {
+    width: clamp(26px, 4dvh, 36px);
+  }
+  .sigil.empty {
+    color: var(--main);
+    background: var(--card);
+    border-color: var(--frame-line);
+  }
+  .pool {
+    font-size: 13px;
+    min-width: 0;
+    padding: 8px 6px;
+    white-space: nowrap;
+  }
+  .work {
+    flex: 1;
+    padding: 0 16px 18px;
+  }
+  .work [role="tabpanel"] {
+    padding-top: 10px;
+  }
+  .work h2,
+  .work h3 {
+    font-size: 20px;
+  }
+  .work p {
+    font-size: 14px;
+  }
+  .work small,
+  .tokens {
+    font-size: 13px;
+  }
+  .prize .treasure {
+    width: min(32vw, 15dvh);
+  }
+  .detail {
+    top: 43px;
+    gap: 8px;
+  }
+  .detail strong {
+    font-size: 15px;
+  }
+  .detail .treasure {
+    font-size: 46px;
+  }
+  .item {
+    font-size: 13px;
+  }
+  .catalog {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .item .treasure {
+    width: min(90%, 62px);
+  }
+  #panel1 .line {
+    gap: 8px;
+    font-size: 14px;
+  }
+  #panel1 .line .treasure {
+    font-size: 30px;
+  }
+  #panel1 .line button {
+    font-size: 13px;
+    padding: 8px;
+  }
+}
+@media (max-width: 1150px) {
+  body:not(.pure) .brand span {
+    display: none;
+  }
+  .subtitle {
+    display: none;
+  }
+  #journey {
+    margin-left: 2vw;
+  }
+  .mission {
+    font-size: 13px;
+  }
+  .looks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  body:not(.pure) .brand {
+    font-size: 17px;
+    letter-spacing: 0;
+  }
+  body:not(.pure) .tabs button {
+    font-size: 13px;
+    letter-spacing: 0;
+    padding-inline: 4px;
+  }
+  .brand span {
+    display: none;
+  }
+
+  body:not(.pure) .choice b {
+    font-size: 12px;
+  }
+  .looks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 400px) {
+  .tools .theme {
+    display: none;
+  }
+  .tools button {
+    width: 26px;
+  }
+  .identity em {
+    letter-spacing: 0;
+  }
+  .identity b {
+    font-size: 19px;
+  }
+  .work {
+    padding-inline: 12px;
+  }
+  .rank .xp,
+  .rank .xp b {
+    font-size: 11px;
+  }
+}
+@media (max-width: 355px) {
+  .brand,
+  body:not(.pure) .brand {
+    display: none;
+  }
+}
+@media (max-height: 680px) {
+  .mission,
+  .challenge {
+    margin-block: 3px;
+  }
+  .combo {
+    font-size: 12px;
+  }
+  .combo b {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition: none !important;
+  }
+  .notice {
+    animation: none;
+  }
+}
+.matchup {
+  display: grid;
+  margin: auto;
+  width: 90%;
+  grid-template-columns: 1fr auto 1fr;
+  gap: clamp(9px, 3vw, 28px);
+  align-items: center;
+}
+.side {
+  text-align: left;
+  line-height: 1.4;
+  font-size: clamp(12px, 2.5vw, 16px);
+  color: var(--main);
+}
+.side.foe {
+  text-align: right;
+  color: #ff977f;
+}
+.side strong {
+  display: block;
+  font:
+    800 clamp(17px, 3.8vw, 28px) / 1.5 Menlo,
+    monospace;
+}
+.side div {
+  height: 7px;
+  background: #253960;
+}
+.side i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: currentColor;
+  transition: width 0.38s ease-out;
+}
+.foe i {
+  margin-left: auto;
+}
+.arena {
+  overflow: hidden;
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: min(45dvh, 48vw);
+  margin: 1dvh 0;
+  background:
+    radial-gradient(ellipse at 25% 60%, #174f8999, transparent 57%),
+    radial-gradient(ellipse at 75% 60%, #542a4988, transparent 58%);
+}
+.arena canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 98%;
+  opacity: 0.8;
+  mask-image: linear-gradient(transparent, #000 20%, #000 53%, transparent 85%);
+}
+/* The two domains contest the same space. Only the seals, light and
+   the model's field are animated. */
+.arena {
+  container-type: size;
+}
+.side.player,
+#clash .duelReport h2 {
+  color: var(--divine);
+}
+.side.foe {
+  color: var(--aura);
+}
+.edict,
+.domain,
+.ascension {
+  position: absolute;
+  width: min(43cqw, 91cqh);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--divine);
+  background: radial-gradient(
+    closest-side,
+    #091835 43%,
+    color-mix(in srgb, currentColor 12%, transparent) 78%,
+    transparent
+  );
+}
+.edict {
+  left: 26%;
+  translate: -50% 0;
+}
+.domain {
+  right: 26%;
+  translate: 50% 0;
+  color: var(--aura);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, currentColor 27%, transparent),
+    transparent
+  );
+}
+.ascension {
+  display: none;
+}
+.domain .beast {
+  width: 82%;
+  position: absolute;
+  filter: url(#inkAlpha) drop-shadow(0 5px 4px #000b);
+}
+.mandala {
+  width: 100%;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+.mandala text {
+  fill: #fff7d2;
+}
+.scriptRing,
+.innerRing {
+  transform-origin: 50% 50%;
+  animation: revolve 30s infinite linear;
+}
+.innerRing {
+  animation-duration: 19s;
+  animation-direction: reverse;
+}
+.orbit,
+.orbit:before,
+.orbit:after {
+  position: absolute;
+  inset: 7%;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  box-shadow:
+    0 0 14px color-mix(in srgb, currentColor 32%, transparent),
+    inset 0 0 14px color-mix(in srgb, currentColor 26%, transparent);
+}
+.orbit:before,
+.orbit:after {
+  content: "";
+  inset: -6%;
+  border: 3px dotted currentColor;
+  mask-image: repeating-conic-gradient(#000 0 13deg, transparent 13deg 24deg);
+}
+.orbit:after {
+  inset: 4%;
+  border: 1px solid currentColor;
+  mask-image: repeating-conic-gradient(#000 0 31deg, transparent 31deg 42deg);
+}
+.orbit {
+  animation: revolve 35s linear infinite;
+}
+.heavens {
+  position: absolute;
+  inset: -12% -5%;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  color: var(--divine);
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(
+    ellipse closest-side,
+    #0005 8%,
+    #000 69%,
+    transparent 100%
+  );
+}
+.heavens i {
+  width: 1.3%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    currentColor,
+    #fffbda,
+    currentColor,
+    transparent
+  );
+  box-shadow: 0 0 9px 2px currentColor;
+  opacity: 0;
+}
+.blessing {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  color: var(--divine);
+  filter: drop-shadow(0 0 3px currentColor);
+}
+[data-action="edict"] .blessing {
+  animation: inscribe 1s ease-out both;
+}
+[data-action="reveal"] .blessing {
+  animation: inscribe 0.76s ease-in reverse both;
+}
+@keyframes inscribe {
+  from {
+    opacity: 0;
+    scale: 1.38;
+    rotate: -40deg;
+  }
+  36% {
+    opacity: 1;
+    scale: 1.02;
+    rotate: 0deg;
+  }
+  74% {
+    opacity: 1;
+    scale: 1;
+    rotate: 7deg;
+  }
+  to {
+    opacity: 0;
+    scale: 0.86;
+    rotate: 14deg;
+  }
+}
+[data-form="1"] .heavens {
+  rotate: 33deg;
+}
+[data-form="2"] .heavens {
+  rotate: 180deg;
+}
+[data-form="3"] .heavens i {
+  width: 2%;
+  color: var(--gold);
+}
+[data-form="4"] .heavens {
+  rotate: -33deg;
+}
+[data-form="5"] .heavens {
+  background: repeating-conic-gradient(
+    from 0deg,
+    transparent 0deg 10deg,
+    currentColor 12deg,
+    transparent 15deg
+  );
+  opacity: 0;
+}
+[data-action="edict"][data-form="5"] .heavens,
+[data-action="reveal"][data-form="5"] .heavens {
+  animation: enlighten 0.8s ease-out both;
+}
+@keyframes enlighten {
+  from {
+    opacity: 0;
+    rotate: 0deg;
+  }
+  46% {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0;
+    rotate: 40deg;
+  }
+}
+[data-action="invoke"] .edict {
+  animation: consecrate 0.6s ease-out;
+}
+[data-action="edict"] .heavens i,
+[data-action="reveal"] .heavens i {
+  animation: descend 0.8s calc(45ms * var(--i)) ease-out both;
+}
+[data-action="edict"] .mandala,
+[data-action="reveal"] .mandala {
+  animation: illuminate 0.82s both;
+}
+[data-action="resist"] .orbit,
+[data-action="rebut"] .orbit {
+  animation: enlarge 0.76s ease-out;
+}
+[data-action="resist"] .edict {
+  opacity: 0.7;
+}
+[data-action="reveal"] .domain .beast,
+[data-action="reveal"] .orbit,
+[data-action="rebut"] .edict {
+  animation: fadeSeal 0.66s ease-in both;
+}
+[data-action="won"] .ascension {
+  display: grid;
+  animation: consecrate 0.5s ease-out;
+}
+[data-action="lost"] ~ .duelReport h2,
+[data-action="resist"] ~ .duelReport h2,
+[data-action="rebut"] ~ .duelReport h2 {
+  color: var(--aura) !important;
+}
+@keyframes revolve {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes illuminate {
+  44% {
+    scale: 1.09;
+    filter: drop-shadow(0 0 7px currentColor) brightness(1.45);
+  }
+}
+@keyframes consecrate {
+  from {
+    opacity: 0.2;
+    scale: 0.72;
+  }
+  65% {
+    scale: 1.035;
+  }
+}
+@keyframes descend {
+  0% {
+    translate: 0 -96%;
+    opacity: 0;
+  }
+  34% {
+    translate: 0 0;
+    opacity: 0.9;
+  }
+  55% {
+    opacity: 0.44;
+  }
+  100% {
+    opacity: 0;
+    scale: 4 1;
+  }
+}
+@keyframes enlarge {
+  50% {
+    scale: 1.55;
+    rotate: 32deg;
+    box-shadow:
+      0 0 35px currentColor,
+      inset 0 0 22px currentColor;
+  }
+}
+@keyframes fadeSeal {
+  35% {
+    filter: brightness(1.6);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(50% 0);
+    filter: brightness(2);
+  }
+}
+#clash h2 {
+  font: 800 clamp(20px, 4vw, 30px) / 1.3 var(--brush);
+  color: var(--main);
+  margin: 0;
+}
+#clash p {
+  font-size: clamp(13px, 2.8vw, 16px);
+  color: var(--sub);
+  margin: 6px 0 16px;
+}
+.skipFight,
+.fightControls button {
+  min-height: 41px;
+  min-width: 116px;
+  padding: 8px 12px;
+}
+.skipFight {
+  border: 1px solid var(--line);
+  color: var(--sub);
+}
+.fightControls {
+  margin: 0;
+  justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .side i {
+    transition: none;
+  }
+}
+@media (max-width: 919px), (orientation: portrait) {
+  .identity b:nth-last-child(2) {
+    font-size: clamp(16px, 4.5vw, 22px);
+  }
+  .identity em {
+    font-size: 11px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .identity.long b {
+    font-size: 14px;
+  }
+  .xp.large > span {
+    display: none;
+  }
+  .xp.large {
+    justify-content: center;
+  }
+  .xp.large b {
+    font-size: 10px;
+  }
+}
+
+#explain .feedback {
+  min-height: 38px;
+}
+#strip:focus-visible {
+  outline: 1px solid #5d8fc7;
+  outline-offset: 4px;
+}
+
+@media (max-width: 355px) {
+  #strip {
+    grid-template-columns: 26% minmax(0, 1fr) 26%;
+  }
+}
+
+.garment {
+  background-size: 300% 200%;
+  background-image: var(--robes);
+}
+.beast {
+  display: inline-block;
+  flex: none;
+  background: var(--beasts) var(--x) var(--y) / 300% 200% no-repeat;
+  aspect-ratio: 1;
+  clip-path: inset(0.5%);
+}
+.meditation,
+.traceMarks {
+  display: flex;
+  align-items: center;
+}
+.meditation {
+  margin-top: 5px;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--divine);
+  white-space: nowrap;
+}
+.meditation small {
+  font-size: 13px;
+  color: var(--sub);
+  font-weight: 500;
+}
+.traceMarks {
+  gap: 4px;
+}
+.traceMarks i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  border: 1px solid currentColor;
+  opacity: 0.6;
+}
+.traceMarks .lit {
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+  opacity: 1;
+}
+.challenge .beast {
+  width: 36px;
+}
+.level {
+  font-size: 15px;
+  color: var(--main);
+}
+.looks button {
+  background: radial-gradient(
+    ellipse at 50% 34%,
+    color-mix(in srgb, var(--divine) 16%, transparent),
+    transparent 66%
+  );
+}
+.looks button small {
+  color: var(--sub);
+  font-size: 12px;
+}
+.looks button[aria-pressed="true"] small {
+  color: var(--main);
+}
+@media (max-width: 919px), (orientation: portrait) {
+  .challenge .beast {
+    width: 24px;
+  }
+  .identity.long em {
+    display: block;
+  }
+  .meditation {
+    margin: 3px 0 0;
+    gap: 4px;
+  }
+  .meditation > span:nth-child(2) {
+    display: none;
+  }
+  .meditation small {
+    font-size: 11px;
+  }
+  .traceMarks {
+    gap: 3px;
+  }
+  .traceMarks i {
+    width: 5px;
+    height: 5px;
+  }
+  .identity em {
+    border: 0;
+    background: transparent;
+    padding: 0;
+  }
+  .identity.long b {
+    font-size: clamp(12px, 3.3vw, 16px);
+  }
+}
+@media (max-width: 800px) {
+  .looks {
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .looks button {
+    padding: 6px 2px;
+    gap: 2px;
+  }
+  .looks b {
+    font-size: 14px;
+  }
+  .looks button small {
+    font-size: 11px;
+  }
+}
+@media (max-height: 680px) and (max-width: 919px) {
+  .meditation,
+  .sanctum .level {
+    display: none;
+  }
+  .challenge .beast {
+    width: 19px;
+  }
+  .rank .identity.long b {
+    font-size: 12px;
+  }
+  .rank .identity.long em {
+    font-size: 10px;
+  }
+}
+@media (max-height: 550px) and (max-width: 919px) {
+  .challenge .beast,
+  .identity.long em {
+    display: none;
+  }
+}
+.illustration strong {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  letter-spacing: 0.09em;
+  font-size: clamp(23px, 3.6dvh, 36px);
+  color: var(--ink);
+}
+.illustration em {
+  font-size: 0.62em;
+  font-style: normal;
+  color: var(--divine);
+  letter-spacing: 0.06em;
+}
+.annotation {
+  text-align: center;
+  padding-inline: 12px;
+}
+.annotation b {
+  color: var(--divine);
+  font:
+    700 clamp(20px, 3dvh, 30px) / 1.3 STKaiti,
+    KaiTi,
+    var(--brush);
+  letter-spacing: 0.1em;
+}
+.annotation p {
+  font-size: 14px;
+  color: var(--sub);
+  margin: 8px 0;
+}
+#inside .work #panel4 {
+  padding-top: clamp(8px, 1.6dvh, 18px);
+}
+#panel4 .between,
+#panel4 h3 {
+  margin: 0;
+  line-height: 1.35;
+}
+#panel4 .between small {
+  color: var(--sub);
+}
+.looks .bust {
+  width: 100%;
+  height: clamp(72px, 12.5dvh, 134px);
+  display: block;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 0% 76%, transparent);
+}
+.looks .bust .avatar {
+  width: min(122%, 24dvh, 225px);
+  position: relative;
+  left: 50%;
+  translate: -50% 0;
+  display: block;
+}
+.looks button {
+  padding: 6px 2px;
+  gap: 2px;
+}
+.looks {
+  margin: 10px 0;
+}
+@media (max-width: 1050px) {
+  .annotation p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 800px) {
+  #inside:has(#panel4:not([hidden])) .illustration {
+    display: grid;
+    grid-template-columns: 34% 1fr;
+    grid-template-rows: auto auto;
+    gap: 4px 10px;
+    padding: 4px 8px;
+    text-align: left;
+  }
+  .annotation {
+    align-self: start;
+    padding: 0;
+    text-align: left;
+  }
+  .illustration strong {
+    align-self: end;
+    font-size: 20px;
+    gap: 8px;
+  }
+  .annotation b {
+    font-size: 16px;
+  }
+  .annotation p {
+    margin: 2px 0 0;
+  }
+  .looks .bust {
+    height: min(20vw, 11.5dvh);
+  }
+  .looks .bust .avatar {
+    width: min(43vw, 23dvh);
+  }
+  .looks {
+    margin: 6px 0;
+  }
+}
+@media (max-height: 680px) and (max-width: 800px) {
+  .looks button small {
+    display: none;
+  }
+  #panel4 .between h3 {
+    font-size: 17px;
+  }
+  #inside .work #panel4 {
+    padding-top: 4px;
+  }
+  .looks .bust {
+    height: 9.3dvh;
+  }
+  .looks .bust .avatar {
+    width: 19dvh;
+  }
+  .looks button {
+    padding-block: 3px;
+  }
+  .annotation p {
+    font-size: 12px;
+  }
+}
+
+.flowHeading,
+.codexHead,
+.loadout,
+.share,
+.loadout span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.flowHeading,
+.codexHead {
+  justify-content: space-between;
+  padding: 6px 0;
+  line-height: 1.45;
+}
+.codexHead {
+  border-block: 1px solid var(--line);
+}
+.codexHead strong,
+.flowHeading strong {
+  font-size: 16px;
+}
+.flowHeading small {
+  color: var(--sub);
+}
+.codexHead small {
+  color: var(--gold);
+}
+.palette {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px 16px;
+}
+.share {
+  font-size: 14px;
+  color: var(--sub);
+  padding: 3px 0;
+  gap: 6px;
+}
+.share b {
+  margin-left: auto;
+  font:
+    600 13px Menlo,
+    monospace;
+  color: var(--ink);
+}
+.share i {
+  width: 9px;
+  height: 9px;
+  background: var(--tint);
+  border-radius: 50%;
+  flex: none;
+}
+.share.dominant,
+.share.dominant b {
+  color: var(--tint);
+}
+.share.dominant i {
+  box-shadow: 0 0 8px var(--tint);
+}
+.loadout {
+  margin-top: 9px;
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  padding-top: 9px;
+}
+.loadout span {
+  font-size: 14px;
+}
+.loadout .treasure {
+  width: 28px;
+}
+.loadout button {
+  order: 1;
+  flex: none;
+}
+.probability {
+  margin-top: 10px;
+  border-block: 1px solid var(--line);
+  padding-block: 9px;
+  font-size: 14px;
+}
+.probability summary {
+  cursor: pointer;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.probability summary b {
+  color: var(--gold);
+}
+.probability summary span {
+  float: right;
+  color: var(--main);
+}
+.probability table {
+  width: 100%;
+  font: 14px/1.3 var(--brush);
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+  margin-block: 8px;
+  text-align: right;
+}
+.probability th,
+.probability td {
+  padding: 3px;
+  color: var(--sub);
+  text-align: right;
+}
+.probability tr > :first-child {
+  text-align: left;
+}
+.probability small {
+  color: var(--sub);
+  line-height: 1.5;
+}
+#panel3 .detail .grow small {
+  display: block;
+}
+#panel3 .detail .grow small:last-child {
+  color: var(--gold);
+}
+#panel4 .looks .bust {
+  height: min(10.5dvh, 116px);
+}
+#panel4 .looks .bust .avatar {
+  width: min(118%, 22dvh, 219px);
+}
+#panel4 .looks {
+  margin: 7px 0;
+  gap: 7px;
+}
+#panel4 .looks button {
+  padding: 5px 2px;
+  gap: 0;
+}
+#panel4 .looks b {
+  font-size: 15px;
+}
+#panel4 .looks small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.field.attuned {
+  mask-image: linear-gradient(#000, #000 77%, transparent);
+  filter: drop-shadow(
+    0 0 3px color-mix(in srgb, var(--divine) 46%, transparent)
+  );
+}
+@media (min-width: 801px) and (max-width: 1120px) {
+  .palette {
+    column-gap: 10px;
+  }
+  .share {
+    font-size: 13px;
+  }
+  .share b {
+    font-size: 12px;
+  }
+  .loadout span {
+    font-size: 12px;
+  }
+  .loadout .treasure {
+    width: 23px;
+  }
+}
+@media (max-width: 800px) {
+  .palette {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px 24px;
+  }
+  .share {
+    font-size: 13px;
+    padding-block: 1px;
+  }
+  .share b {
+    font-size: 12px;
+  }
+  #panel4 .between small,
+  .flowHeading small,
+  .codexHead small {
+    font-size: 12px;
+  }
+  .codexHead strong,
+  .flowHeading strong {
+    font-size: 14px;
+  }
+  .flowHeading,
+  .codexHead {
+    padding-block: 5px;
+  }
+  .loadout {
+    gap: 5px;
+    padding-top: 6px;
+    margin-top: 7px;
+  }
+  .loadout .treasure {
+    display: none;
+  }
+  .loadout span {
+    font-size: 12px;
+  }
+  .loadout button {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .probability,
+  .probability table {
+    font-size: 12px;
+  }
+  #panel4 .looks .bust {
+    height: min(16.5vw, 9dvh);
+  }
+  #panel4 .looks .bust .avatar {
+    width: min(36vw, 19dvh);
+  }
+  #panel4 .looks b {
+    font-size: 13px;
+  }
+  #panel4 .looks small {
+    font-size: 11px;
+  }
+  #panel4 .looks button {
+    padding: 3px 1px;
+  }
+}
+@media (max-height: 680px) and (max-width: 800px) {
+  #panel4 .looks .bust {
+    height: 8.8dvh;
+  }
+  #panel4 .looks .bust .avatar {
+    width: 18dvh;
+  }
+  #panel4 .looks {
+    gap: 4px;
+    margin-block: 3px;
+  }
+  #panel4 .between small,
+  .flowHeading small,
+  .codexHead small {
+    font-size: 11px;
+  }
+  .flowHeading,
+  .codexHead {
+    padding-block: 3px;
+  }
+  .share {
+    font-size: 12px;
+  }
+}
+.phases {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.phases button {
+  background: #1a294b;
+  color: var(--sub);
+  padding: 4px 10px;
+  border-radius: 4px;
+  line-height: 1.35;
+}
+.phases button.recorded::before {
+  display: inline-block;
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin: 0 4px 2px 0;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.phases button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--main);
+  box-shadow: 0 0 0 1px #5486c7 inset;
+}
+@media (max-width: 800px) {
+  .phases {
+    gap: 2px;
+  }
+  .phases button {
+    font-size: 12px;
+    padding: 4px 7px;
+  }
+  .phases button.recorded::before {
+    margin-right: 2px;
+  }
+  .codexHead {
+    gap: 4px;
+  }
+  .loadout {
+    gap: 3px;
+  }
+  .codexHead small {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 375px) {
+  .phases button {
+    font-size: 11px;
+    padding: 4px 5px;
+  }
+  .codexHead small {
+    font-size: 11px;
+  }
+  #panel4 .between small {
+    font-size: 10px;
+  }
+}
+@media (max-height: 610px) and (max-width: 800px) {
+  #panel4 .looks .bust {
+    height: 7.8dvh;
+  }
+  #panel4 .looks .bust .avatar {
+    width: 16.5dvh;
+  }
+  #panel4 .looks b {
+    font-size: 12px;
+  }
+  #panel4 .palette {
+    gap: 0 18px;
+  }
+  .share {
+    line-height: 1.26;
+  }
+  .loadout {
+    margin-top: 4px;
+    padding-top: 4px;
+  }
+  .loadout button {
+    padding: 3px 6px;
+    font-size: 11px;
+  }
+}
+
+/* The same material, trim and grade palette follows an item from the
+   probability sheet to the drop and the equipped slot. */
+.rarity0 {
+  --quality: #c1cdd3;
+}
+.rarity1 {
+  --quality: #60ee9d;
+}
+.rarity2 {
+  --quality: #63baff;
+}
+.rarity3 {
+  --quality: #c395ff;
+}
+.rarity4 {
+  --quality: #ffa052;
+}
+.rarity5 {
+  --quality: #ff7282;
+}
+.rarity6 {
+  --quality: #ffda5b;
+}
+:is(.item, .prize, .framed, .sigil:not(.empty)) {
+  --edge: color-mix(in srgb, var(--quality) 60%, #131e37);
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      color-mix(in srgb, var(--quality) 21%, transparent),
+      transparent 65%
+    ),
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--quality) 10%, #0d1835),
+      #090f23 78%
+    );
+  box-shadow: inset 0 -3px 0 -1px var(--edge);
+}
+:is(.item, .prize, .framed, .sigil):is(.rarity4, .rarity5, .rarity6) {
+  border-color: var(--quality);
+  outline: 1px solid color-mix(in srgb, var(--quality) 48%, transparent);
+  outline-offset: -4px;
+  box-shadow:
+    0 0 9px color-mix(in srgb, var(--quality) 15%, transparent),
+    inset 0 0 20px color-mix(in srgb, var(--quality) 10%, transparent);
+}
+:is(.item, .prize):is(.rarity3, .rarity4, .rarity5, .rarity6)::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 3px;
+  background:
+    linear-gradient(135deg, var(--quality) 0 9px, transparent 9px 100%),
+    linear-gradient(-45deg, var(--quality) 0 9px, transparent 9px 100%);
+  clip-path: polygon(
+    0 0,
+    25% 0,
+    0 25%,
+    0 0,
+    100% 100%,
+    75% 100%,
+    100% 75%,
+    100% 100%
+  );
+}
+.catalog .item[aria-pressed="true"] {
+  background-color: color-mix(in srgb, var(--quality) 12%, transparent);
+  outline: 2px solid white;
+  outline-offset: 1px;
+  border-color: var(--quality);
+}
+.catalog .item:hover,
+.prize:hover {
+  border-color: white;
+}
+.item .stars {
+  position: absolute;
+  left: 8px;
+  top: 7px;
+  color: var(--quality);
+  font: 600 12px system-ui;
+}
+.item .treasure {
+  width: min(62%, 75px);
+  margin: 10px auto 4px;
+}
+.catalog .item small,
+.detail strong,
+.prize .grade,
+.prize .origin,
+.probability thead th {
+  color: var(--quality);
+}
+.framed {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+}
+.detail .grow {
+  min-width: 0;
+}
+#panel3 .detail .grow small {
+  font-size: 13px;
+  line-height: 1.6;
+}
+#panel3 .detail .grow small:last-child:not(.compare) {
+  color: var(--sub);
+}
+#panel3 .detail .grow small.compare {
+  color: var(--main);
+}
+.loadoutMenu {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.loadoutMenu button {
+  padding: 6px 12px;
+  color: var(--sub);
+  border: 1px solid var(--rule);
+  font-size: 14px;
+}
+.loadoutMenu button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--main);
+  border-color: var(--main);
+}
+.loadoutMenu small {
+  margin-left: auto;
+}
+.avatar .costume.cosmic,
+.treasure.cosmic {
+  background-image: var(--stars);
+  background-size: 300% 300%;
+}
+.avatar:has(.cosmic.costume) .likeness {
+  top: -2.5%;
+}
+.avatar:has(.cosmic.costume) .collar {
+  top: 19%;
+}
+.avatar:has(.cosmic.costume) .wornJewel {
+  top: 36%;
+}
+.avatar:has(.cosmic.costume) .held {
+  bottom: 26%;
+}
+.avatar .held:has(.cosmic) {
+  width: 20%;
+}
+.treasure.cosmic {
+  clip-path: inset(1%);
+}
+/* Current mix and the complete seven-level probability schedule. */
+.machine {
+  margin-top: 16px;
+}
+.machineHead,
+.versus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.machineHead b {
+  font: 700 21px var(--brush);
+}
+.machineHead .unitPrice {
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 14px;
+  margin-left: 14px;
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+}
+.batchNote {
+  display: block;
+  text-align: center;
+  line-height: 1.4;
+  color: var(--gold);
+  margin-bottom: 7px;
+}
+.probability tbody td:nth-child(3) {
+  color: var(--ink);
+  font-weight: 600;
+}
+.probability table :is(th, td) {
+  white-space: nowrap;
+}
+.machineHead em {
+  color: var(--main);
+  font:
+    700 18px Menlo,
+    monospace;
+}
+.rateBar {
+  display: flex;
+  height: 6px;
+  background: #182342;
+  gap: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 9px 0;
+}
+.rateBar i {
+  background: var(--quality);
+}
+.distribution {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.distribution span {
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  gap: 4px;
+  color: var(--quality);
+}
+.distribution span + span {
+  border-left: 1px solid var(--rule);
+}
+.distribution b {
+  font:
+    700 17px Menlo,
+    Consolas,
+    monospace;
+}
+.distribution .locked {
+  color: #9eaed0;
+}
+.probability {
+  padding-block: 5px;
+}
+.probability table {
+  font-family: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.probability tr.current {
+  background: #233e6c;
+}
+.probability tr.current :is(th, td) {
+  color: var(--main);
+}
+.probability tfoot {
+  border-top: 1px solid var(--rule);
+}
+.probability tfoot th {
+  color: var(--ink);
+}
+.probability td[colspan] {
+  text-align: center;
+}
+#panel2 .odds {
+  margin-top: 9px;
+}
+/* Combat readings. */
+.statBlock {
+  color: var(--ink);
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+.versus {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 5px;
+  margin-bottom: 4px;
+}
+.versus b {
+  font: 700 18px var(--brush);
+}
+.prediction {
+  color: var(--main);
+}
+.statRow {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, 1fr);
+  align-items: baseline;
+  color: var(--sub);
+  text-align: right;
+}
+.statRow > :first-child {
+  text-align: left;
+}
+.statRow b {
+  font:
+    600 14px Menlo,
+    monospace;
+}
+.allies {
+  color: var(--main);
+}
+.enemies,
+.enemyLine b {
+  color: var(--aura);
+}
+.enemyLine {
+  margin: 6px 0 5px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+.enemyLine small {
+  display: block;
+  color: var(--sub);
+}
+.specimen {
+  width: 84px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: var(--aura);
+}
+.beastHalo {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  color: var(--aura);
+  filter: drop-shadow(0 0 5px currentColor);
+}
+.specimen .beast,
+.domain .beast {
+  width: var(--size);
+  position: absolute;
+}
+.specimen .beast,
+.domain .beast,
+.challenge .beast {
+  filter: url(#inkAlpha) drop-shadow(0 0 1px var(--variant))
+    drop-shadow(0 1px 5px #000b);
+}
+:is(.domain, .specimen)[data-variant="0"] :is(.orbit, .beastHalo) {
+  opacity: 0.55;
+}
+:is(.domain, .specimen):is([data-variant="3"], [data-variant="4"]) .beast {
+  filter: url(#inkAlpha) saturate(1.13) drop-shadow(0 0 2px var(--variant))
+    drop-shadow(0 0 7px var(--variant));
+}
+.challenge small {
+  border: 1px solid var(--aura);
+  background: #0c1632;
+  color: var(--aura);
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+.side small {
+  color: inherit;
+  font-size: 14px;
+  display: block;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+#panel1 .manual {
+  display: block;
+  line-height: 1.55;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+@media (min-width: 801px) {
+  #inside:has(#panel3:not([hidden])) .altar {
+    margin: 0;
+  }
+}
+@media (max-width: 800px) {
+  .loadoutMenu {
+    gap: 5px;
+  }
+  .loadoutMenu button {
+    padding: 5px 6px;
+    font-size: 13px;
+  }
+  .loadoutMenu small {
+    font-size: 11px;
+  }
+  .machine {
+    margin-top: 9px;
+  }
+  .machineHead .unitPrice {
+    font-size: 12px;
+    margin-left: 8px;
+  }
+  #panel2 .batchNote {
+    font-size: 12px;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+  .machineHead b {
+    font-size: 17px;
+  }
+  .machineHead .unitPrice {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 14px;
+    margin-left: 14px;
+    margin-right: auto;
+    font-variant-numeric: tabular-nums;
+  }
+  .batchNote {
+    display: block;
+    text-align: center;
+    line-height: 1.4;
+    color: var(--gold);
+    margin-bottom: 7px;
+  }
+  .probability tbody td:nth-child(3) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .probability table :is(th, td) {
+    white-space: nowrap;
+  }
+  .machineHead em {
+    font-size: 16px;
+  }
+  .machineHead small,
+  .probability small {
+    font-size: 12px;
+  }
+  .distribution span,
+  .probability table,
+  #panel2 .tokens {
+    font-size: 12px;
+  }
+  .distribution b {
+    font-size: 13px;
+    letter-spacing: -0.6px;
+  }
+  .probability td,
+  .probability th {
+    padding: 3px 1px;
+  }
+  .probability summary {
+    font-size: 13px;
+  }
+  #panel2 .odds {
+    font-size: 12px;
+  }
+  .detail button {
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+  .detail strong {
+    font-size: 14px;
+  }
+  #panel3 .detail .grow small {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .item .stars {
+    font-size: 10px;
+    left: 5px;
+    top: 4px;
+  }
+  .item .treasure {
+    width: min(62%, 60px);
+  }
+  .statRow,
+  .statRow b {
+    font-size: 12px;
+  }
+  .side small {
+    font-size: clamp(10px, 2.8vw, 13px);
+  }
+}
+@media (max-width: 360px) {
+  .loadoutMenu button {
+    padding: 4px;
+  }
+  .machineHead small,
+  .probability table,
+  .distribution span {
+    font-size: 11px;
+  }
+  .distribution b {
+    font-size: 11px;
+  }
+  .framed {
+    display: none;
+  }
+  .item small {
+    font-size: 11px;
+  }
+  #panel2 .tokens {
+    font-size: 11px;
+  }
+  .side small {
+    letter-spacing: -0.5px;
+  }
+}
+/* Five independent wearable layers. */
+.treasure:is(.cape, .boot, .arm, .brocade),
+.avatar .costume.brocade {
+  background-size: 400% 300%;
+  clip-path: inset(1% 1.5%);
+}
+.treasure.cape {
+  background-image: var(--capes);
+}
+.treasure.boot {
+  background-image: var(--boots);
+}
+.treasure.arm {
+  background-image: var(--arms);
+  clip-path: inset(2% 2.3% 4%);
+}
+.treasure.brocade,
+.avatar .costume.brocade {
+  background-image: var(--brocade);
+}
+.avatar .costume.brocade {
+  width: 91%;
+  top: 6%;
+  clip-path: inset(4% 1% 0);
+  background-size: 400% 289%;
+}
+.avatar:has(.costume.brocade) .likeness {
+  top: -4%;
+  width: 31%;
+}
+.avatar:has(.costume.brocade) .collar {
+  top: 16%;
+}
+.avatar:has(.costume.brocade) .wornJewel {
+  top: 34%;
+}
+.avatar:has(.costume.brocade) .held {
+  bottom: 25%;
+}
+.avatar .mantle {
+  width: 126%;
+  top: 17%;
+  height: 82%;
+  left: 50%;
+  filter: drop-shadow(0 2px 5px #000b);
+}
+.mantle .treasure.cape {
+  height: 100%;
+  aspect-ratio: auto;
+}
+.avatar .foot {
+  width: 23%;
+  height: 17%;
+  bottom: -1%;
+  left: 28%;
+  mask-image: linear-gradient(transparent 30%, #000 63%);
+  rotate: 6deg;
+  transform-origin: center center;
+}
+.avatar .foot.rightBoot {
+  left: 72%;
+  scale: -1 1;
+  rotate: -6deg;
+}
+.avatar .foot .treasure.boot {
+  height: 100%;
+  aspect-ratio: auto;
+}
+.avatar .held {
+  width: 20%;
+}
+.avatar .held .treasure {
+  filter: drop-shadow(0 1px 2px #1118);
+}
+.avatar:has(.mantle) {
+  scale: 0.89;
+}
+.altar.simulated:after {
+  content: "试穿 · 属性不变";
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: 0;
+  background: #14234be8;
+  color: #f8d47c;
+  font: 12px/1.6 var(--brush);
+  white-space: nowrap;
+  padding: 0 5px;
+}
+.altar {
+  position: relative;
+}
+.loadout > span {
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+.loadout > span:only-child {
+  width: auto;
+}
+.loadout span {
+  font-size: 12px;
+}
+#panel3 .detail {
+  display: block;
+  padding: 8px 0 9px;
+  margin-bottom: 6px;
+  top: 68px;
+}
+.pieceInfo,
+.setTitle,
+.perks {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.perks {
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--sub);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.perks span.active {
+  color: var(--gold);
+  font-weight: 650;
+}
+.setTitle {
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  margin-top: 7px;
+}
+.setTitle strong {
+  color: var(--ink);
+  margin-right: auto;
+  font-size: 15px;
+}
+.setTitle button {
+  padding: 4px 9px;
+  font-size: 13px;
+}
+.setTitle button[aria-pressed="true"] {
+  color: var(--gold);
+}
+#panel3 .catalog {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+  margin: 12px 0;
+}
+.loadoutMenu {
+  gap: 7px;
+}
+.loadoutMenu button {
+  padding: 5px 10px;
+}
+.item.unseen .treasure {
+  opacity: 0.68;
+}
+.item.unseen::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  border: 1px solid var(--quality);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  opacity: 0.65;
+}
+@media (min-width: 801px) and (max-width: 1040px) {
+  .loadoutMenu button {
+    padding: 5px 7px;
+  }
+  .loadout span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 800px) {
+  #panel3 .detail {
+    top: 44px;
+    padding: 6px 0;
+  }
+  .pieceInfo,
+  .setTitle,
+  .perks {
+    gap: 5px;
+  }
+  .setTitle strong {
+    font-size: 13px;
+  }
+  .setTitle button {
+    padding: 3px 6px;
+    font-size: 12px;
+  }
+  .perks {
+    font-size: 11px;
+    gap: 2px;
+    letter-spacing: -0.25px;
+  }
+  .loadoutMenu {
+    gap: 3px;
+  }
+  .loadoutMenu button {
+    font-size: 12px;
+    padding: 5px 4px;
+  }
+  .loadout span {
+    font-size: 11px;
+  }
+  .loadout {
+    gap: 3px;
+  }
+  .loadout .treasure {
+    display: block;
+    width: 23px;
+  }
+  .loadout > span {
+    max-width: 16%;
+  }
+  .loadout > span:has(.treasure) {
+    font-size: 0;
+  }
+  #panel3 .catalog {
+    gap: 5px;
+  }
+  #panel3 .item {
+    font-size: 11px;
+    padding: 6px 1px;
+    line-height: 1.3;
+  }
+  .item .treasure {
+    width: 88%;
+    margin: 10px auto 3px;
+  }
+  #panel3 .item small {
+    font-size: 10px;
+    letter-spacing: -0.6px;
+  }
+  .item .worn {
+    height: 13px;
+    width: 13px;
+    right: 2px;
+    top: 2px;
+  }
+  .item .stars {
+    top: 2px;
+  }
+  .trial {
+    min-width: 38px;
+  }
+  .setTitle .soft {
+    font-size: 11px;
+  }
+  .avatar:has(.mantle) {
+    scale: 0.83;
+  }
+  .altar.simulated:after {
+    font-size: 9px;
+    bottom: -5px;
+  }
+}
+@media (max-width: 365px) {
+  .loadoutMenu button {
+    font-size: 11px;
+    padding: 4px 3px;
+  }
+  .perks {
+    font-size: 10px;
+  }
+  #panel3 .item small {
+    font-size: 9px;
+  }
+}
+@media (max-height: 650px) {
+  #panel3 .detail {
+    top: 37px;
+  }
+}
+.edict .arm {
+  width: 16%;
+  position: absolute;
+  bottom: 14%;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+.avatar:is([data-suit="0"], [data-suit="1"], [data-suit="9"], [data-suit="10"])
+  .foot {
+  width: 25%;
+  height: 18%;
+  bottom: 0;
+  mask-image: linear-gradient(transparent 6%, black 32%);
+}
+.avatar:is([data-suit="9"], [data-suit="10"]) .foot {
+  bottom: 2%;
+  width: 26%;
+}
+.avatar:is([data-suit="9"], [data-suit="10"]) .leftBoot {
+  left: 24%;
+}
+.avatar:is([data-suit="9"], [data-suit="10"]) .rightBoot {
+  left: 76%;
+}
+.avatar:has(.costume.brocade) .costume {
+  clip-path: inset(4% 1.6% 1.2%);
+}
+.avatar:has(.costume.brocade) .foot {
+  filter: drop-shadow(0 1px 2px #0009);
+}
+.setArt {
+  color: var(--gold);
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  .setArt {
+    display: none;
+  }
+}
+.avatar .costume.brocade {
+  background-size: 400% 288%;
+}
+.treasure.brocade {
+  clip-path: inset(6% 2% 2%);
+}
+.xp b {
+  margin: 0 auto 0 9px;
+}
+.xp .forecastLabel {
+  font-size: 12px;
+  color: var(--sub);
+}
+@media (max-width: 919px), (orientation: portrait) {
+  .xp .forecastLabel {
+    display: none;
+  }
+  .xp b {
+    margin-left: auto;
+    margin-right: 0;
+  }
+}
+@media (max-height: 630px) and (max-width: 800px) {
+  #panel2 .odds {
+    margin-top: 4px;
+    font-size: 11px;
+  }
+  .machine {
+    margin-top: 5px;
+  }
+  .rateBar {
+    margin-block: 5px;
+  }
+  .probability {
+    margin-top: 6px;
+    padding-block: 3px;
+  }
+}
+@media (max-width: 800px) {
+  .statRow b {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 420px) {
+  .machineHead {
+    flex-wrap: wrap;
+    row-gap: 3px;
+  }
+  .machineHead b,
+  .machineHead em {
+    font-size: 15px;
+  }
+  .machineHead .unitPrice {
+    margin-left: 6px;
+    font-size: 11px;
+  }
+  .machineHead small {
+    font-size: 11px;
+  }
+  .probability table {
+    font-size: 11px;
+  }
+  .probability td,
+  .probability th {
+    padding-inline: 0;
+  }
+  #panel2 .batchNote {
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  .machineHead b,
+  .machineHead em {
+    font-size: 14px;
+  }
+  .machineHead small {
+    font-size: 10px;
+  }
+  .machineHead .unitPrice {
+    font-size: 10px;
+  }
+  .probability table {
+    font-size: 10px;
+  }
+}
+@media (max-height: 630px) and (max-width: 800px) {
+  #panel2 .batchNote {
+    margin-bottom: 3px;
+  }
+}

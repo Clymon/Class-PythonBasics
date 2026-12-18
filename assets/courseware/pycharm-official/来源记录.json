@@ -1,0 +1,102 @@
+[
+  {
+    "label": "新建项目默认",
+    "path": "assets/courseware/pycharm-official/py_create_project.png",
+    "url": "https://resources.jetbrains.com/help/img/idea/2026.2/py_create_project.png",
+    "sha256": "176ae1bf32f71e22163d66ec6808c64b67b30a7f1dd6a0a26f1a846aeec6eb69",
+    "source": "JetBrains PyCharm 2026.2 Documentation",
+    "download_date": "2026-10-21",
+    "source_page": "https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html",
+    "platform_note": "官方图像为macOS示例；机房版本未确定，文件名与路径按本课要求填写，不照抄Car和/Users。"
+  },
+  {
+    "label": "现有解释器",
+    "path": "assets/courseware/pycharm-official/py_new_project_virtualenv.png",
+    "url": "https://resources.jetbrains.com/help/img/idea/2026.2/py_new_project_virtualenv.png",
+    "sha256": "09e130896549bb85d076859dfc68e3304fc294f4d016b2e019fdcbcd24efa1e7",
+    "source": "JetBrains PyCharm 2026.2 Documentation",
+    "download_date": "2026-10-21",
+    "source_page": "https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html",
+    "platform_note": "官方图像为macOS示例；机房版本未确定，文件名与路径按本课要求填写，不照抄Car和/Users。"
+  },
+  {
+    "label": "欢迎界面",
+    "path": "assets/courseware/pycharm-official/py_welcomeScreen.png",
+    "url": "https://resources.jetbrains.com/help/img/idea/2026.2/py_welcomeScreen.png",
+    "sha256": "69ea0f9fa2c93a164c2bceecabdb70a3eaa9d316256c47370db90c58b2b226d2",
+    "source": "JetBrains PyCharm 2026.2 Documentation",
+    "download_date": "2026-10-21",
+    "source_page": "https://www.jetbrains.com/help/pycharm/quick-start-guide.html",
+    "platform_note": "官方图像为macOS示例；机房版本未确定，文件名与路径按本课要求填写，不照抄Car和/Users。"
+  },
+  {
+    "label": "界面区域",
+    "path": "assets/courseware/pycharm-official/py_main_window_overview.png",
+    "url": "https://resources.jetbrains.com/help/img/idea/2026.2/py_main_window_overview.png",
+    "sha256": "ced62ce3684cb1f74141964615648f2ac3afde94bd1830d5c0d27a2224b213d5",
+    "source": "JetBrains PyCharm 2026.2 Documentation",
+    "download_date": "2026-10-21",
+    "source_page": "https://www.jetbrains.com/help/pycharm/quick-start-guide.html",
+    "platform_note": "官方图像为macOS示例；机房版本未确定，文件名与路径按本课要求填写，不照抄Car和/Users。"
+  },
+  {
+    "label": "新建文件菜单",
+    "path": "assets/courseware/pycharm-official/py_create_class.png",
+    "url": "https://resources.jetbrains.com/help/img/idea/2026.2/py_create_class.png",
+    "sha256": "c98e84e5c40e5e0ec7ae82d4336318256cd5258dfac14859b8de5bd5026b1d15",
+    "source": "JetBrains PyCharm 2026.2 Documentation",
+    "download_date": "2026-10-21",
+    "source_page": "https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html",
+    "platform_note": "官方图像为macOS示例；机房版本未确定，文件名与路径按本课要求填写，不照抄Car和/Users。"
+  },
+  {
+    "label": "文件名称",
+    "path": "assets/courseware/pycharm-official/py_create_new_python_file.png",
+    "url": "https://resources.jetbrains.com/help/img/idea/2026.2/py_create_new_python_file.png",
+    "sha256": "39ba15faceb446f164039602f0c9148850cf0e0e18c2197fa3f62258edd64098",
+    "source": "JetBrains PyCharm 2026.2 Documentation",
+    "download_date": "2026-10-21",
+    "source_page": "https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html",
+    "platform_note": "官方图像为macOS示例；机房版本未确定，文件名与路径按本课要求填写，不照抄Car和/Users。"
+  },
+  {
+    "label": "运行菜单",
+    "path": "assets/courseware/pycharm-official/py_run_script1.png",
+    "url": "https://resources.jetbrains.com/help/img/idea/2026.2/py_run_script1.png",
+    "sha256": "aabaf3daa75c143c7d677b72a1a51d78e62e691b88a118b4080f727f65ab5bce",
+    "source": "JetBrains PyCharm 2026.2 Documentation",
+    "download_date": "2026-10-21",
+    "source_page": "https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html",
+    "platform_note": "官方图像为macOS示例；机房版本未确定，文件名与路径按本课要求填写，不照抄Car和/Users。"
+  },
+  {
+    "label": "运行窗口",
+    "path": "assets/courseware/pycharm-official/py_run_car_console.png",
+    "url": "https://resources.jetbrains.com/help/img/idea/2026.2/py_run_car_console.png",
+    "sha256": "e86a384008ddf86bb8eccbcb6d72baff52c8f9f0fdb202135674c8da9b3d30a8",
+    "source": "JetBrains PyCharm 2026.2 Documentation",
+    "download_date": "2026-10-21",
+    "source_page": "https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html",
+    "platform_note": "官方图像为macOS示例；机房版本未确定，文件名与路径按本课要求填写，不照抄Car和/Users。"
+  },
+  {
+    "label": "中文官网Windows下载页",
+    "path": "assets/courseware/pycharm-official/pycharm-download-windows.jpg",
+    "url": "https://www.jetbrains.com/zh-cn/pycharm/download/?section=windows",
+    "source_page": "https://www.jetbrains.com/zh-cn/pycharm/download/",
+    "source": "JetBrains中文官网真实网页截图",
+    "download_date": "2026-10-21",
+    "sha256": "9a7b0c18390867d26f48f5b58b041a3f8c36e5a6f26d40f2d88fea2d499dbc9e",
+    "platform_note": "切换Windows后原样截图，非机房安装实拍；只关闭Cookie提示与地区公告，未编辑网页内容。"
+  },
+  {
+    "label": "Windows安装包菜单",
+    "path": "assets/courseware/pycharm-official/pycharm-download-options.jpg",
+    "url": "https://www.jetbrains.com/zh-cn/pycharm/download/?section=windows",
+    "source_page": "https://www.jetbrains.com/zh-cn/pycharm/download/",
+    "source": "JetBrains中文官网真实网页截图",
+    "download_date": "2026-10-21",
+    "sha256": "579359ad3a604ac74da02d76ac8e59dba08d571ff6554fef378dc0f01f2355f6",
+    "platform_note": "切换Windows后原样截图，非机房安装实拍；只关闭Cookie提示与地区公告，未编辑网页内容。"
+  }
+]

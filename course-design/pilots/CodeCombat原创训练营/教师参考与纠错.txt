@@ -1,0 +1,527 @@
+CodeCombat 原创训练营｜四小节教师参考与纠错
+2026-11-04 · 仅供教师备课，不随学生任务单发放
+
+每小节45分钟，课堂节奏和时间见 CodeCombat整堂课实施与验收.md。教师端按四小节发布；教学关直接插在对应知识点旁边，不另开教学章节。共29关（22基础、7选做），是供教师挑选的任务库，不要求在180分钟全做完；新增关保留隐藏/开放设置。本包是可视化操练，不替代S01—S04完整Python课程。
+
+第1小节｜先走到门岗，再报口令
+
+local-python-04 训练营①：走到门岗
+营地的守卫在前面等你。走近他，在他面前停下。
+参考代码
+hero.moveRight()
+
+典型错误：提前说口令、走错方向、漏检查点或越过出口；先复现再对照地图改错。
+错误演示1（场景1）：没有到岗
+pass
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：越过守卫前站位
+hero.moveRight(2)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-05 训练营②：报口令通行
+把信送进营地。信封背面写着“自己人”。守卫堵住了唯一通道；不清楚他的意思时，可以走近说“你好”。
+参考代码
+hero.moveRight()
+print("自己人")
+hero.moveRight()
+hero.moveRight()
+
+典型错误：提前说口令、走错方向、漏检查点或越过出口；先复现再对照地图改错。
+错误演示1（场景1）：远处喊口令
+print("自己人")
+hero.moveRight(3)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：错误口令硬闯
+hero.moveRight()
+print("出发")
+hero.moveRight(2)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-01 训练营③：拐弯取宝
+带回宝石，找到离开地牢的楼梯。石板上有黯淡的符文；近路上的尖刺并没有收回。
+参考代码
+hero.moveUp()
+hero.moveRight(2)
+hero.moveDown()
+
+典型错误：提前说口令、走错方向、漏检查点或越过出口；先复现再对照地图改错。
+错误演示1（场景1）：近路尖刺
+hero.moveRight()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：只踩石板，未取宝到出口
+hero.moveUp()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-02 训练营④：四格长廊
+长廊深处有三颗宝石。取回它们，解除楼梯的封印。试试能否让一条命令走得更远。
+参考代码
+hero.moveRight(4)
+
+典型错误：提前说口令、走错方向、漏检查点或越过出口；先复现再对照地图改错。
+错误演示1（场景1）：停在第三格
+hero.moveRight(3)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：超过出口
+hero.moveRight(5)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-03 训练营⑤：绕开巡逻
+食人魔在下面巡逻。宝石散落在旧通道里，寻找一条能带着宝石安全离开的路。
+参考代码
+hero.moveUp(2)
+hero.moveRight(3)
+hero.moveDown(2)
+hero.moveRight()
+
+典型错误：提前说口令、走错方向、漏检查点或越过出口；先复现再对照地图改错。
+错误演示1（场景1）：走巡逻通道
+hero.moveRight(3)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：漏宝石和出口
+hero.moveUp(2)
+hero.moveRight(3)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-06 训练营⑥：双门岗送信
+把信送到上层。信封有两道批注：“西岗：自己人；北岗：送信人”。两名守卫各守一处关口。
+参考代码
+hero.moveRight()
+print("自己人")
+hero.moveRight(3)
+hero.moveUp()
+hero.say("送信人")
+hero.moveUp(2)
+
+典型错误：提前说口令、走错方向、漏检查点或越过出口；先复现再对照地图改错。
+错误演示1（场景1）：未通过第二门岗
+hero.moveRight()
+print("自己人")
+hero.moveRight(3)
+hero.moveUp(3)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：第二门岗用错口令
+hero.moveRight()
+print("自己人")
+hero.moveRight(3)
+hero.moveUp()
+print("自己人")
+hero.moveUp(2)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-26 攻击教学：击破第一扇牢门
+牢门挡住了通道。把门击破，再走到右侧楼梯。
+参考代码
+hero.attack("牢门")
+hero.attack("牢门")
+hero.moveRight(2)
+
+典型错误：只攻击一次，门还剩20点生命；攻击后仍须移动到出口。
+
+local-python-27 救援挑战：让弓箭手加入
+弓箭手被关在侧面的牢房里。击破牢门救她出来，她会跟随你并射击敌人。合作击败重甲守卫，活着离开。
+参考代码
+hero.moveRight()
+hero.moveUp()
+hero.attack("牢门")
+hero.attack("牢门")
+hero.moveDown()
+hero.moveRight(2)
+hero.attack("重甲守卫")
+hero.attack("重甲守卫")
+hero.attack("重甲守卫")
+hero.attack("重甲守卫")
+hero.moveRight(3)
+
+典型错误：攻击名字写错，或打门次数不够就向前走；保留攻击顺序。
+
+第2小节｜让变量和条件决定动作
+
+local-python-07 第2节 · 用变量保存步数
+地图残页记着这段长廊的距离。把距离记在一个变量里，走到另一端的楼梯；换一张残页时，只改记录的数字。
+短廊：2格
+steps = 2
+hero.moveRight(steps)
+
+长廊：4格
+steps = 4
+hero.moveRight(steps)
+
+典型错误：把 steps 写成字符串；变量改了但移动括号仍写死数字。
+错误演示1（场景1）：少一格
+steps = 1
+hero.moveRight(steps)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：多一格
+steps = 3
+hero.moveRight(steps)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-08 第2节 · 算出剩下的路
+勘路员的记录写着整段路有多长、已经走了多远。你站在他停下的地方，算出剩下的路，再去找楼梯。
+全长5格，已走2格
+total = 5
+passed = 2
+remaining = total - passed
+hero.moveRight(remaining)
+
+全长6格，已走2格
+total = 6
+passed = 2
+remaining = total - passed
+hero.moveRight(remaining)
+
+典型错误：将减法写成加法；remaining 算对但没有用于移动。
+错误演示1（场景1）：剩余距离加错
+total = 5
+passed = 2
+remaining = total + passed
+hero.moveRight(remaining)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：误把已走距离当剩余
+remaining = 2
+hero.moveRight(remaining)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-30 观察教学：找到敌人再攻击
+通道里有一名落单斥候。这次用查找命令取得目标，不把敌人的名字写死。
+参考代码
+hero.moveRight()
+enemy = hero.findNearestEnemy()
+hero.attack(enemy)
+hero.moveRight(2)
+
+典型错误：把enemy加引号变成文字；attack应接收变量保存的目标。
+
+local-python-09 第2节 · 门开了才走
+这里的岗哨有时开放，有时封路。先探明右边能不能通行：能通行就过去；封路就留在安全处等候。
+门岗放行
+if hero.pathOpen("right"):
+    hero.moveRight()
+
+典型错误：无条件移动会闯关闭的门；什么都不写无法通过放行场景。
+错误演示1（场景2）：封路仍前进
+hero.moveRight()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：放行却不走
+if False:
+    hero.moveRight()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-31 判断教学：没有敌人就不攻击
+通道有时有斥候，有时是空的。同一份程序都要安全通过。
+通道里有斥候
+hero.moveRight()
+enemy = hero.findNearestEnemy()
+if enemy:
+    hero.attack(enemy)
+hero.moveRight(2)
+
+典型错误：无条件攻击会在空通道场景失败；最后离开应放在if外。
+
+local-python-10 第2节 · 两条路选一条
+岔路口只有一条路开放。观察守卫站在哪一边，让程序根据左边的路况选择通道。
+左路开放
+if hero.pathOpen("left"):
+    hero.moveLeft()
+else:
+    hero.moveRight()
+
+典型错误：两条移动都执行；遗漏 else 时右路场景不能通过。
+错误演示1（场景2）：始终走左路
+hero.moveLeft()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：两边都执行回到起点
+hero.moveLeft()
+hero.moveRight()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-11 第2节 · 门开且安全才走【选做】
+守卫让开不代表路上没有陷阱。右路既要开放，也要没有尖刺；只要有一项不满足，就走下方通道。
+门开 / 无尖刺
+if hero.pathOpen("right") and hero.nextTileSafe():
+    hero.moveRight()
+else:
+    hero.moveDown()
+
+典型错误：and 写成 or 会闯关门或尖刺；只检查开门会忽略危险。
+错误演示1（场景3）：把and写成or
+if hero.pathOpen("right") or hero.nextTileSafe():
+    hero.moveRight()
+else:
+    hero.moveDown()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景2）：忽略尖刺
+if hero.pathOpen("right"):
+    hero.moveRight()
+else:
+    hero.moveDown()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-12 第2节 · 按徽章能量选择通道【选做】
+遗迹的三道通道按徽章能量分级。石碑记录当前能量，各门刻着允许的范围。读取数值，选择能通过的那一道。
+徽章能量 90
+score = hero.readSignal()
+if score >= 80:
+    hero.moveUp()
+elif score >= 60:
+    hero.moveRight()
+else:
+    hero.moveDown()
+
+典型错误：先判断 >=60 会挡住80/90分；>80 会漏掉80边界。
+错误演示1（场景1）：低门槛先判断
+score = hero.readSignal()
+if score >= 60:
+    hero.moveRight()
+elif score >= 80:
+    hero.moveUp()
+else:
+    hero.moveDown()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景2）：漏80边界
+score = hero.readSignal()
+if score > 80:
+    hero.moveUp()
+elif score >= 60:
+    hero.moveRight()
+else:
+    hero.moveDown()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+第3小节｜用 for 重复动作
+
+local-python-13 第3节 · 用 for 点亮三站
+三块古老石板连接着楼梯的封印。踩过石板，看看它们如何回应。
+参考代码
+for step in range(3):
+    hero.moveRight()
+
+典型错误：range(2) 少走一格；moveRight(3) 绕过循环会拒绝。
+错误演示1（场景1）：少一次
+for step in range(2):
+    hero.moveRight()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：多一次
+for step in range(4):
+    hero.moveRight()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-28 信号教学：走近后再点火
+侧路尽头有一座熄灭的信号台。把它点亮，再回主廊离开。
+参考代码
+hero.moveRight()
+hero.moveUp(2)
+print("点火")
+hero.moveDown(2)
+hero.moveRight(2)
+
+典型错误：站在起点发言，信号台不会点亮；先到台前。
+
+local-python-29 for挑战：点亮三座信号台
+三座信号台连着出口的封印。到台前说“点火”，火焰亮起后返回主廊，再前往下一座。全部点亮后撤离。
+参考代码
+hero.moveRight()
+for i in range(3):
+    hero.moveUp(2)
+    print("点火")
+    hero.moveDown(2)
+    hero.moveRight(2)
+
+典型错误：只重复发言会停在原地；把上去、点火、下来、向右移动一起放进for。
+
+local-python-14 第3节 · 依次按下1、2、3号开关
+石板刻着1、2、3，终点法阵的三盏灯都熄灭了。按顺序启动石板，唤醒法阵。
+参考代码
+for number in range(1, 4):
+    hero.moveRight()
+    hero.press(number)
+
+典型错误：range(1,3) 漏3号；移动前 press 会因位置不对失败。
+错误演示1（场景1）：漏3号
+for number in range(1, 3):
+    hero.moveRight()
+    hero.press(number)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：先按后走
+for number in range(1, 4):
+    hero.press(number)
+    hero.moveRight()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-15 第3节 · 只按2、4、6号【选做】
+地面的偶数石板连着传送法阵。让编号每次增加2，启动2、4、6号石板。
+参考代码
+for number in range(2, 7, 2):
+    hero.moveRight(2)
+    hero.press(number)
+
+典型错误：range(2,6,2) 漏6号；每轮只走一格会按错位置。
+错误演示1（场景1）：漏6号
+for number in range(2, 6, 2):
+    hero.moveRight(2)
+    hero.press(number)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：步长与走的距离不对应
+for number in range(2, 7, 2):
+    hero.moveRight()
+    hero.press(number)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-16 第3节 · 读路牌，决定循环次数
+每次探索的长廊长度都不同，入口石刻会留下距离。读出距离后，让循环带你到楼梯。
+走廊 2 格
+length = hero.pathLength()
+for step in range(length):
+    hero.moveRight()
+
+典型错误：固定重复5次会越过短廊终点；硬写步数参数会拒绝。
+错误演示1（场景1）：对短廊写死5次
+for step in range(5):
+    hero.moveRight()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：少一次
+length = hero.pathLength()
+for step in range(length - 1):
+    hero.moveRight()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+第4小节｜用 while 检查什么时候停止
+
+local-python-17 第4节 · 剩余格数减到0
+你负责勘查前方三格。每走过一格，就报出还剩几格；同伴应依次听到2、1、0。
+参考代码
+remaining = 3
+while remaining > 0:
+    hero.moveRight()
+    remaining -= 1
+    print(remaining)
+
+典型错误：没有 -=1 会继续走向墙；在减1前print会出现3、2、1而非2、1、0。
+错误演示1（场景1）：没有更新
+remaining = 3
+while remaining > 0:
+    hero.moveRight()
+    print(remaining)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：在更新前报告旧值
+remaining = 3
+while remaining > 0:
+    hero.moveRight()
+    print(remaining)
+    remaining -= 1
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-18 第4节 · 修好停不下来的循环
+同伴留下的勘路程序忘了更新剩余距离，一直往前走。先观察这个错误，再修好它；如果已到终点，就不该再迈步。
+还剩3格
+remaining = hero.pathLength()
+while remaining > 0:
+    hero.moveRight()
+    remaining -= 1
+    print(remaining)
+
+典型错误：漏更新会撞墙停止；把移动放在while前会破坏0格场景。
+错误演示1（场景2）：0格仍先走一步
+remaining = hero.pathLength()
+hero.moveRight()
+while remaining > 0:
+    hero.moveRight()
+    remaining -= 1
+    print(remaining)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：缺少更新
+remaining = hero.pathLength()
+while remaining > 0:
+    hero.moveRight()
+    print(remaining)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-19 第4节 · 走到信标就停
+找到亮着的传送信标。它有时就在脚下，有时藏在走廊尽头。
+信标在前方2格
+while not hero.atBeacon():
+    hero.moveRight()
+
+典型错误：把atBeacon结果只在循环外保存一次会不停；先移动再检查会破坏起点场景。
+错误演示1（场景3）：起点信标仍先走
+hero.moveRight()
+while not hero.atBeacon():
+    hero.moveRight()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景1）：循环外只检测一次
+arrived = hero.atBeacon()
+while not arrived:
+    hero.moveRight()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-32 守营准备：等待与胜利条件
+一名斥候稍后才会出现。先看看是否已经获胜，等待后再查找并击败它。
+参考代码
+print(hero.isVictory())
+hero.wait()
+enemy = hero.findNearestEnemy()
+if enemy:
+    hero.attack(enemy)
+
+典型错误：把暂时没有敌人当成获胜；等待后重新查找。
+
+local-python-33 while挑战：守住分批增援
+敌人会分批从三条通道赶来。守住营火，击败全部增援。每次出手前重新寻找目标，没有敌人时稍等。
+三名敌人，分批到来
+while not hero.isVictory():
+    enemy = hero.findNearestEnemy()
+    if enemy:
+        hero.attack(enemy)
+    else:
+        hero.wait()
+
+典型错误：只在while外找一次敌人；每轮重新查找，有敌人才攻击，否则等待。
+
+local-python-20 第4节 · 等巡逻走开再前进【选做】
+食人魔来回经过必经之路。观察它的节奏，等路安全了再继续前进，到达信标。
+巡逻场景1
+while not hero.atBeacon():
+    if hero.nextTileSafe():
+        hero.moveRight()
+    else:
+        hero.wait()
+
+典型错误：无条件移动在某起始相位会接近警戒圈；只在循环外检测会让后续判断失效。
+错误演示1（场景2）：没有等巡逻
+while not hero.atBeacon():
+    hero.moveRight()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景2）：不重新检测路况
+safe = hero.nextTileSafe()
+while not hero.atBeacon():
+    if safe:
+        hero.moveRight()
+    else:
+        hero.wait()
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+
+local-python-21 第4节 · 综合：带口令到终点
+穿过门岗，沿曲折走廊找到信标。信封背面写着“自己人”；走廊上段的长度每次可能不同。
+上行 2 格
+hero.moveRight()
+print("自己人")
+for step in range(2):
+    hero.moveRight()
+while not hero.atBeacon():
+    hero.moveUp()
+
+典型错误：在起点喊口令无效；写固定上行两次不能应对较长路线。
+错误演示1（场景1）：起点说口令
+print("自己人")
+hero.moveRight(3)
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。
+错误演示2（场景2）：把未知上行距离写死为2
+hero.moveRight()
+print("自己人")
+for step in range(2):
+    hero.moveRight()
+remaining = 2
+while remaining > 0:
+    hero.moveUp()
+    remaining -= 1
+预期：不能通关。让学生指出哪一步与当前场景不符，再修改重跑。

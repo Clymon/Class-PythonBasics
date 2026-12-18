@@ -1,0 +1,41 @@
+{
+  "created": "2026-11-04",
+  "generator": "内置 image_gen",
+  "status": "concept_samples_not_game_integrated",
+  "samples": [
+    {
+      "id": "01-deepseek-basin",
+      "transparent_background": true,
+      "refs": [
+        "deepseek-chibi-sheet.png"
+      ],
+      "prompt": "Use case: stylized-concept. Create one transparent-background game character concept cutout for a practice-oriented CodeCombat-style adventure. Use the supplied chibi whale-girl sheet as visual identity reference, not a layout to copy. Main subject: ONE full-body DeepSeek whale girl, 2.5-head-tall very chibi proportions, blue gradient wavy long hair, whale-fin ears, large rounded blue whale tail, navy and white maid adventure dress, blue gem bow, round navy shoes. Simplify tiny gold decorations and lace for readability at small game sizes. On her head she wears an ordinary EMPTY stainless steel washbasin UPSIDE DOWN as a funny helmet: plain silver-gray metal, wide rolled rim and shallow curved body, NOT a military helmet, not a ceramic bowl. Basin must leave her face, eyes and side whale fins visible. She holds a simple wooden rice spoon like a small adventurer's sword, confident slightly smug smile. At her lower right, one small ordinary BLUE WHALE friend represents a user: simple rounded whale body, tiny fins and horizontal tail flukes, NO clothes, NO human limbs, no armor. The whale is a separate character clearly spaced from her silhouette. No other basin or rice in this pose. Slightly overhead 2.5D orthographic view, facing three-quarter right, readable compact silhouette. Cohesive hand-painted cartoon RPG asset, clean dark navy outlines, simple cel shading, soft top-left light, generous transparent padding, no scene, no floor, no ground shadow, no text, no watermark, no UI. Full character feet and tail visible. Requested canvas square."
+    },
+    {
+      "id": "02-qwen-fan",
+      "transparent_background": true,
+      "refs": [
+        "qwen-video-53s.png"
+      ],
+      "prompt": "Use case: stylized-concept. Create ONE single full-body transparent game hero concept of Qwen girl based on the attached creator-video frame as character identity reference. Transform this reference into a much more chibi 2.5-head-tall compact hand-painted cartoon RPG hero, not the taller illustration proportions. Preserve blue-lavender long hair with the thick side braid, violet eyes, small tilted navy Chinese-inspired headpiece, white Chinese-inspired dress with navy/purple outer robe, modest gold edging, and her folding fan. Simplify tiny ornaments and floral patterns to big readable shapes. Headpiece and accessories may use abstract blue-white motifs but NO exact corporate logos and no text. She holds an OPEN blue-purple folding fan in her right hand as an adventurer's spellcasting tool; left hand in a relaxed ready pose. Long skirt shortened enough that both small blue shoes and feet placement are visible; elegant intact modest clothing. Slightly overhead 2.5D orthographic three-quarter view facing right, same clear cartoon outlines, simple cel shading and soft top-left light used for a blue-white whale-girl RPG asset. Cute confident clever smile. Single pose only, no duplicate views, no pedestal, no floor, no shadow, no background, no UI, no labels, no watermark. Leave transparent margin around fan, hair, shoes and sleeves. Square composition."
+    },
+    {
+      "id": "03-loading-feast",
+      "transparent_background": false,
+      "refs": [
+        "deepseek-chibi-sheet.png",
+        "nailoong-official-base.png"
+      ],
+      "prompt": "Use case: stylized-concept. Create a polished wide 16:9 game-loading illustration for a whimsical hand-painted cartoon coding dungeon adventure. Use image 1 only as the identity of the chibi whale girl, and image 2 only as the identity of Nailoong the yellow dragon; remove the reference layouts and white borders. RIGHT 60% of composition: the blue-haired whale girl and Nailoong sit side by side on low stones at a friendly dungeon campsite sharing a meal. Whale girl: 2.5-head-tall, blue gradient long hair, whale-fin ears, navy-white maid adventure dress, big blue whale tail curled to side, bare maid headband on head (NO metal helmet while eating). She happily holds ONE plain stainless-steel washbasin full of steaming WHITE RICE, visible rolled silver rim and metal highlights, NOT ceramic bowl. Nailoong: faithful round yellow head, large green eyes with black pupils, pale cream oversized belly, stubby limbs and small brown claws, gentle funny hungry expression, not humanoid and not an armored western dragon. Give Nailoong a separate simple food plate. TWO small ordinary BLUE WHALES representing users sit nearby, round whale bodies, simple fins and whale tails, no clothing or human limbs. Warm camp lantern, gray-brown dungeon stones, archway and quiet blue crystals in distance. LEFT 35% stays dark, low-detail atmospheric stone corridor with room for future title/interface, no characters there. Bottom 15% remains uncluttered for a real loading indicator later. Beautiful cohesive simple cel-shaded cartoon RPG illustration with clean silhouettes and soft warm/cool lighting. Characters are clearly separated, faces readable, food distinct, wholesome humorous mood. No text, no letters, no logos, no progress bar, no UI panels, no watermark. This is a scene illustration, not a tilemap or a sprite sheet. Requested wide canvas 2048x1152."
+    }
+  ],
+  "qwen_revision": {
+    "prompt": "Use case: precise-object-edit. Edit the supplied transparent Qwen chibi character image. Change ONLY the decorative image printed in the center of her open folding fan: completely remove the white whale and replace it with a small elegant ivory plum-blossom branch with three simple flowers, visually consistent with the existing blue-purple and gold Chinese-inspired fan. Keep the fan geometry, ribs, hand pose, face, hair braid, outfit, shoes, silhouette, all other accessories, lighting, line quality, composition and original transparency exactly unchanged. No whale, fish or sea animal on the fan. No text or logos. Keep a genuinely transparent background.",
+    "reason": "去除扇面误生成的鲸鱼，改为梅花枝。"
+  },
+  "reference_sources": {
+    "deepseek-chibi-sheet.png": "https://treapgogo.github.io/deepseek-whale-girl/assets/dafeiyu-chibi-character-sheet.png",
+    "qwen-video-53s.png": "https://github.com/shuaizenge/ai-girls/blob/main/characters/qwen/README.md",
+    "nailoong-official-base.png": "https://www.nailoong.com/business/ipIncubation/"
+  }
+}

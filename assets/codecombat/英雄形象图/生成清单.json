@@ -1,0 +1,172 @@
+{
+  "date": "2026-11-04",
+  "generator": "内置 image_gen",
+  "heroine_count": 10,
+  "guest_count": 1,
+  "status": "selection_concepts_not_runtime_sprites",
+  "entries": [
+    {
+      "id": "gpt",
+      "file": "02-GPT娘.png",
+      "source": "/Users/menglingkang/.codex/generated_images/01a1a701-f18e-7490-b7a6-46b9712d1fdd/exec-142dee28-e3fe-4617-90b5-83ddb310fb37.png",
+      "prompt": "Use case: stylized-concept. Create ONE complete full-body, very chibi 2.5-head-tall game hero cutout. Image 1 is identity reference; image 2 is STYLE ONLY (Qwen game hero). Match image 2's large head/small body, clean dark colored outlines, simplified cel shading, rich but limited color palette, soft upper-left light, complete little shoes. Slight three-quarter standing pose, gentle ready stance. Preserve identity from image 1 while simplifying fine decorations. No exact logos, text or labels. Transparent background, no shadow, no floor, no pedestal, no frame. Single character only, no companions, no duplicate views. All hair, wings, tail and props fit fully with generous margin. Square canvas. This is a hero selection illustration, not an animation frame. Identity: silver-white long-haired dragon girl with pale lavender eyes, two ivory curved segmented dragon horns, small pale lavender dragon wings, thick pale scaled dragon tail, white and pale-lavender flowing dress with silver cords. Shorten train and dress for compact silhouette, modest intact outfit, friendly confident smile. One hand extended in a calm spellcasting gesture, no cloud mascot. Absolutely no blue whale icon, whale tail or fan; only her DRAGON features.",
+      "reference_paths": [
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/sources/codecombat-character-references/gpt-source.png",
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/大模型娘素材筹备/小样/02-Qwen娘_折扇_修正版.png"
+      ]
+    },
+    {
+      "id": "claude",
+      "file": "03-Claude娘.png",
+      "source": "/Users/menglingkang/.codex/generated_images/01a1a701-f18e-7490-b7a6-46b9712d1fdd/exec-1c9c9552-027f-4ec0-a067-8feb2b6659bd.png",
+      "prompt": "Use case: stylized-concept. Create ONE complete full-body, very chibi 2.5-head-tall game hero cutout. Image 1 is identity reference; image 2 is STYLE ONLY (Qwen game hero). Match image 2's large head/small body, clean dark colored outlines, simplified cel shading, rich but limited color palette, soft upper-left light, complete little shoes. Slight three-quarter standing pose, gentle ready stance. Preserve identity from image 1 while simplifying fine decorations. No exact logos, text or labels. Transparent background, no shadow, no floor, no pedestal, no frame. Single character only, no companions, no duplicate views. All hair, wings, tail and props fit fully with generous margin. Square canvas. This is a hero selection illustration, not an animation frame. Identity: long copper-orange hair, warm amber eyes, orange radial flower hair ornament with black ribbon, ivory-orange-black scholar dress and little capelet, brown ankle boots. She hugs a closed dark brown book with an orange flower embossed on it. Calm thoughtful smile. Keep the flowers broad and readable, simplify lace. No animal ears, horns or tail.",
+      "reference_paths": [
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/sources/codecombat-character-references/claude-source.png",
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/大模型娘素材筹备/小样/02-Qwen娘_折扇_修正版.png"
+      ]
+    },
+    {
+      "id": "glm",
+      "file": "04-GLM娘.png",
+      "source": "/Users/menglingkang/.codex/generated_images/01a1a701-f18e-7490-b7a6-46b9712d1fdd/exec-f883d3ea-da43-41f5-b1e8-fbe5cfdfa3eb.png",
+      "prompt": "Use case: stylized-concept. Create ONE complete full-body, very chibi 2.5-head-tall game hero cutout. Image 1 is identity reference; image 2 is STYLE ONLY (Qwen game hero). Match image 2's large head/small body, clean dark colored outlines, simplified cel shading, rich but limited color palette, soft upper-left light, complete little shoes. Slight three-quarter standing pose, gentle ready stance. Preserve identity from image 1 while simplifying fine decorations. No exact logos, text or labels. Transparent background, no shadow, no floor, no pedestal, no frame. Single character only, no companions, no duplicate views. All hair, wings, tail and props fit fully with generous margin. Square canvas. This is a hero selection illustration, not an animation frame. Identity: long straight black hair, gray violet eyes, black and white lace-trimmed scholar-maid dress, white hairband with black bow, small cool blue diamond accessories, black-and-white little boots. She holds a dark closed book with a simple abstract diamond on the cover, not a letter. Reserved clever little smile. No fox ears, no animal ears, no tail; source hair ornaments are bows. No letters Z or brand tags.",
+      "reference_paths": [
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/sources/codecombat-character-references/glm-source.png",
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/大模型娘素材筹备/小样/02-Qwen娘_折扇_修正版.png"
+      ]
+    },
+    {
+      "id": "kimi",
+      "file": "05-Kimi娘.png",
+      "source": "/Users/menglingkang/.codex/generated_images/01a1a701-f18e-7490-b7a6-46b9712d1fdd/exec-a18bfcbc-0bcc-4f1b-ba74-f5f268a89c4e.png",
+      "prompt": "Use case: stylized-concept. Create ONE complete full-body, very chibi 2.5-head-tall game hero cutout. Image 1 is identity reference; image 2 is STYLE ONLY (Qwen game hero). Match image 2's large head/small body, clean dark colored outlines, simplified cel shading, rich but limited color palette, soft upper-left light, complete little shoes. Slight three-quarter standing pose, gentle ready stance. Preserve identity from image 1 while simplifying fine decorations. No exact logos, text or labels. Transparent background, no shadow, no floor, no pedestal, no frame. Single character only, no companions, no duplicate views. All hair, wings, tail and props fit fully with generous margin. Square canvas. This is a hero selection illustration, not an animation frame. Identity: flowing silver-white hair, pale violet eyes, crescent moon hair ornament beside a navy bow, navy and white dress decorated with simplified moon and star motifs, white collar, navy rounded little shoes. Carry a compact rolled scroll under one arm, smile curiously. No K letters, no music notes floating outside body, no rainbow beam, no giant background moon. Keep the moon identity on clothes and hair ornament only.",
+      "reference_paths": [
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/sources/codecombat-character-references/kimi-source.png",
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/大模型娘素材筹备/小样/02-Qwen娘_折扇_修正版.png"
+      ]
+    },
+    {
+      "id": "seed",
+      "file": "06-豆包Seed娘.png",
+      "source": "/Users/menglingkang/.codex/generated_images/01a1a701-f18e-7490-b7a6-46b9712d1fdd/exec-69b72086-24fd-45b7-9cb1-e1c5908a3560.png",
+      "prompt": "Use case: stylized-concept. Create ONE complete full-body, very chibi 2.5-head-tall game hero cutout. Image 1 is identity reference; image 2 is STYLE ONLY (Qwen game hero). Match image 2's large head/small body, clean dark colored outlines, simplified cel shading, rich but limited color palette, soft upper-left light, complete little shoes. Slight three-quarter standing pose, gentle ready stance. Preserve identity from image 1 while simplifying fine decorations. No exact logos, text or labels. Transparent background, no shadow, no floor, no pedestal, no frame. Single character only, no companions, no duplicate views. All hair, wings, tail and props fit fully with generous margin. Square canvas. This is a hero selection illustration, not an animation frame. Identity is the purple-blue single-side-ponytail woman in image 1, NOT the brown-haired doll. Preserve blue/purple gradient ponytail with turquoise ring accessory, purple eyes, white-purple-cyan futuristic jacket and modest dress/short skirt, white futuristic little sneakers, cyan accents. Cover midriff in this classroom game adaptation. Hold a small round speech-bell wand. Remove the large face doll, keep only a tiny plain round pouch. Blank geometric ID badge, no corporate words or marks. Cheerful energetic smile.",
+      "reference_paths": [
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/sources/codecombat-character-references/seed-source.jpg",
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/大模型娘素材筹备/小样/02-Qwen娘_折扇_修正版.png"
+      ],
+      "display_name": "Seed娘（紫蓝单马尾）"
+    },
+    {
+      "id": "grok",
+      "file": "07-Grok娘.png",
+      "source": "/Users/menglingkang/.codex/generated_images/01a1a701-f18e-7490-b7a6-46b9712d1fdd/exec-01b9f4b4-2e91-4c38-8539-875e1c3a8951.png",
+      "prompt": "Use case: stylized-concept. Create ONE complete full-body, very chibi 2.5-head-tall game hero cutout. Image 1 is identity reference; image 2 is STYLE ONLY (Qwen game hero). Match image 2's large head/small body, clean dark colored outlines, simplified cel shading, rich but limited color palette, soft upper-left light, complete little shoes. Slight three-quarter standing pose, gentle ready stance. Preserve identity from image 1 while simplifying fine decorations. No exact logos, text or labels. Transparent background, no shadow, no floor, no pedestal, no frame. Single character only, no companions, no duplicate views. All hair, wings, tail and props fit fully with generous margin. Square canvas. This is a hero selection illustration, not an animation frame. Identity: golden blonde twin ponytails, blue eyes, tiny dark crown, small black bat wings, playful little pointed ears, black dress with dark crimson lining and simplified antique gold trim, tiny black boots, confident mischievous grin. Hold one compact black and gold fantasy battle axe with a simple double crescent blade, no X logos. The axe can be large relative to her but must stay inside safe margins. Cute chibi fantasy adventure, not seductive, complete modest clothing.",
+      "reference_paths": [
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/sources/codecombat-character-references/grok-source.png",
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/大模型娘素材筹备/小样/02-Qwen娘_折扇_修正版.png"
+      ]
+    },
+    {
+      "id": "deepseek",
+      "file": "01-DeepSeek鲸鱼娘.png",
+      "source": "/Users/menglingkang/.codex/generated_images/01a1a701-f18e-7490-b7a6-46b9712d1fdd/exec-76c0bfc6-005e-4f7a-8c47-effe390f85fd.png",
+      "prompt": "Use case: stylized-concept. Create ONE complete full-body, very chibi 2.5-head-tall game hero cutout. Image 1 is identity reference; image 2 is STYLE ONLY (Qwen game hero). Match image 2's large head/small body, clean dark colored outlines, simplified cel shading, rich but limited color palette, soft upper-left light, complete little shoes. Slight three-quarter standing pose, gentle ready stance. Preserve identity from image 1 while simplifying fine decorations. No exact logos, text or labels. Transparent background, no shadow, no floor, no pedestal, no frame. Single character only, no companions, no duplicate views. All hair, wings, tail and props fit fully with generous margin. Square canvas. This is a hero selection illustration, not an animation frame. Identity: blue gradient wavy long hair, blue eyes, white maid headband with blue bows, whale-fin ears, large rounded blue whale tail curling close to one side, navy-white maid adventure dress, blue gemstone neck bow, rounded navy shoes. Friendly slightly smug smile, hands relaxed at sides. Basic character only: no basin helmet, no rice bowl, no spoon, no whale companion. Remove tiny gold stitching and simplify lace, preserve a single small whale motif on apron. One hero alone for later consistent variations.",
+      "reference_paths": [
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/sources/codecombat-character-references/deepseek-chibi-sheet.png",
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/大模型娘素材筹备/小样/02-Qwen娘_折扇_修正版.png"
+      ]
+    },
+    {
+      "id": "nailoong",
+      "file": "09-邪典奶龙.png",
+      "source": "/Users/menglingkang/.codex/generated_images/01a1a701-f18e-7490-b7a6-46b9712d1fdd/exec-5261513f-c011-4f4f-b407-501d0d07350c.png",
+      "prompt": "Use case: stylized-concept. Image 1 is the user's EXACT meme character identity, image 2 style reference only. Make ONE full-body transparent character cutout of this weird yellow meme creature. Preserve SMALL tapered head merging into noticeably LONG neck, bulging green eyes with black pupils, tiny thin beak-like closed mouth, very FAT pear-shaped yellow body, large pale cream belly, dark olive-brown hands with fingers and broad dark feet, fleshy limbs. Both hands resting awkwardly on belly, standing deadpan. The small head/long neck proportion is essential: do NOT use chibi large head or cute baby dragon proportions. Translate surface rendering into clean hand-painted cartoon RPG outlines and cel shading consistent with image 2 while keeping awkward uncanny funny identity. No horns, wings, clothes, weapons or cute smile. No text, logo, shadow, floor or pedestal. True transparent background, complete feet, safe margin, square canvas.",
+      "reference_paths": [
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/sources/codecombat-character-references/nailoong-meme-user-reference.png",
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/大模型娘素材筹备/小样/02-Qwen娘_折扇_修正版.png"
+      ]
+    },
+    {
+      "id": "gemini",
+      "file": "10-Gemini娘.png",
+      "source": "/Users/menglingkang/.codex/generated_images/01a1a701-f18e-7490-b7a6-46b9712d1fdd/exec-fbe9a2c2-98bc-44ac-9d05-bc81cd31ff1f.png",
+      "prompt": "Use case: stylized-concept. Image 1 is Gemini girl's exact community identity reference; image 2 is game STYLE only. Create ONE full-body transparent chibi 2.5-head-tall character illustration matching image 2's colored outlines, cel shading, compact little body and shoes, upper-left lighting. Preserve image 1's blue-to-purple gradient long hair, pointed blue-purple CAT ears with pink interiors, fluffy CAT tail, magenta left eye and golden right eye, dark navy-purple star-themed outfit with white sleeves, and a colorful four-point star hair ornament. Keep heterochromia obvious. Transform outfit into a modest complete short adventure dress, no exposed midriff, simplify tiny chains and stars. Cute energetic playful smile, one small hand making a friendly V sign. No floating companion, no fan, no exact corporate logo, no labels, no text. Full feet, ears, hair and cat tail fit with generous margin. Genuine transparent background, no floor, no shadow, no pedestal. This is community fan character game adaptation, not official company mascot.",
+      "reference_paths": [
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/sources/codecombat-character-references/gemini-source.png",
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/大模型娘素材筹备/小样/02-Qwen娘_折扇_修正版.png"
+      ]
+    },
+    {
+      "id": "qwen",
+      "file": "08-Qwen娘.png",
+      "source": "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/大模型娘素材筹备/小样/02-Qwen娘_折扇_修正版.png",
+      "reused": true,
+      "prompt_record": "../大模型娘素材筹备/小样/生成记录.json"
+    },
+    {
+      "id": "doubao",
+      "display_name": "豆包娘（红围脖·空手）",
+      "file": "11-豆包娘_红围脖_空手_v2.png",
+      "prompt_record": "豆包红围脖修正记录.json",
+      "source": "TestFlight红围巾图标+用户要求；全身为游戏改装",
+      "previous_file": "11-豆包娘_短发版.png"
+    }
+  ],
+  "deepseek_expansion": [
+    {
+      "id": "eat",
+      "file": "02-端盆吃白米饭.png",
+      "source": "/Users/menglingkang/.codex/generated_images/01a1a701-f18e-7490-b7a6-46b9712d1fdd/exec-5e442b87-4469-4893-b4cf-184a95acb7d2.png",
+      "prompt": "Use case: stylized-concept. Use the supplied DeepSeek whale-girl game image as the exact character master: preserve face, blue gradient wavy hair, whale-fin ears, white headband with blue bows, blue eyes, navy-white short maid dress, oval blue neck jewel, whale apron motif, navy shoes and curled blue whale tail. Keep chibi 2.5-head proportions, clean colored outlines, cel shading and top-left light. Genuine transparent background, no floor, no ground shadow, no text, no watermark, no UI, full subject safe margins. ONE complete full-body standing character, holding ONE plain stainless-steel washbasin loaded with steaming WHITE RICE at waist level with left arm and lifting a wooden rice spoon in the right hand, cheeks puffed happily as she eats, tiny rice grain near corner of mouth, humorous satisfied expression. Normal maid headband, NO basin on head. Basin wide shallow rounded body with rolled rim and cool silver metal reflections, not a ceramic bowl. No extra character or whale companion. Keep face unobstructed.",
+      "reference_paths": [
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/DeepSeek素材/01-基础形象.png"
+      ],
+      "usage": "透明概念素材；未做引擎校准"
+    },
+    {
+      "id": "helmet",
+      "file": "03-钢盆头盔与饭勺.png",
+      "source": "/Users/menglingkang/.codex/generated_images/01a1a701-f18e-7490-b7a6-46b9712d1fdd/exec-764198de-d0ef-4884-b87a-25d7412208f2.png",
+      "prompt": "Use case: stylized-concept. Use the supplied DeepSeek whale-girl game image as the exact character master: preserve face, blue gradient wavy hair, whale-fin ears, white headband with blue bows, blue eyes, navy-white short maid dress, oval blue neck jewel, whale apron motif, navy shoes and curled blue whale tail. Keep chibi 2.5-head proportions, clean colored outlines, cel shading and top-left light. Genuine transparent background, no floor, no ground shadow, no text, no watermark, no UI, full subject safe margins. ONE complete full-body character in confident ready-for-adventure pose. Wearing ONE empty ordinary stainless-steel washbasin upside down as a funny helmet, face and whale-fin ears visible. Simple silver rolled rim and shallow basin body, not a real military helmet. Hold a wooden rice spoon upright like a little sword. Do not show another basin, do not put rice on her head, no companion, no duplicate figure. Keep original maid costume and tail.",
+      "reference_paths": [
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/DeepSeek素材/01-基础形象.png"
+      ],
+      "usage": "透明概念素材；未做引擎校准"
+    },
+    {
+      "id": "expressions",
+      "file": "04-六表情参考图.png",
+      "source": "/Users/menglingkang/.codex/generated_images/01a1a701-f18e-7490-b7a6-46b9712d1fdd/exec-0631798e-a8c9-4d9a-8618-e1200b990bc0.png",
+      "prompt": "Use case: stylized-concept. Use the supplied DeepSeek whale-girl game image as the exact character master: preserve face, blue gradient wavy hair, whale-fin ears, white headband with blue bows, blue eyes, navy-white short maid dress, oval blue neck jewel, whale apron motif, navy shoes and curled blue whale tail. Keep chibi 2.5-head proportions, clean colored outlines, cel shading and top-left light. Genuine transparent background, no floor, no ground shadow, no text, no watermark, no UI, full subject safe margins. Make a tidy 3-column by 2-row expression reference sheet of SIX clearly separated bust portraits of the SAME character at equal scale. Keep same face shape, hairstyle, whale-fin ears and headband in every portrait. Reading order: 1 gentle welcoming smile; 2 smug slightly proud closed-mouth smile; 3 hungry anticipation with sparkling eyes and a small wooden spoon by cheek; 4 concentrating/thinking, finger against chin; 5 embarrassed pout, rosy cheeks; 6 delighted eyes-closed big laugh. Keep portraits and accessories entirely separate with wide transparent gutters and outside padding, no panels, no words, no speech bubbles, no symbols floating outside character silhouettes. Exactly six busts, not six whole-body people. This is an expression design sheet, not a precision sprite atlas.",
+      "reference_paths": [
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/DeepSeek素材/01-基础形象.png"
+      ],
+      "usage": "带蓝底的六表情设计参考板；去底编辑未达到要求，不作透明精灵使用"
+    },
+    {
+      "id": "props",
+      "file": "05-不锈钢盆与饭勺道具.png",
+      "source": "/Users/menglingkang/.codex/generated_images/01a1a701-f18e-7490-b7a6-46b9712d1fdd/exec-ccbb5240-9755-42d6-83cf-aa005652efa5.png",
+      "prompt": "Use case: stylized-concept. Transparent prop reference sheet for the supplied blue whale-girl cartoon RPG art. Exactly FOUR isolated objects, spaced in a 2x2 layout with wide empty gutters. Top left: plain empty silver stainless-steel washbasin upright, rolled rim and shallow rounded body, visible metal interior. Top right: EXACT SAME basin filled with steaming pure WHITE RICE, identical dimensions and perspective. Bottom left: EXACT SAME EMPTY basin upside down, open side down, as a funny helmet, no head inside. Bottom right: one plain wooden rice spoon matching size to basin. The first three objects must visibly be the same household basin, not a cooking pot with handles, not a bowl of ceramic, not a military helmet. Clean dark-blue outlines, simple cel shading, cool metal highlights, soft upper-left light matching attached game art. No people, no whale, no pedestal or ground shadow, no text, no numbers, no watermark. Objects complete and non-overlapping. This is a prop concept sheet, not a precision sprite atlas.",
+      "reference_paths": [
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/DeepSeek素材/01-基础形象.png"
+      ],
+      "usage": "透明概念素材；未做引擎校准"
+    },
+    {
+      "id": "buddies",
+      "file": "06-用户小蓝鲸三姿态.png",
+      "source": "/Users/menglingkang/.codex/generated_images/01a1a701-f18e-7490-b7a6-46b9712d1fdd/exec-27427589-1462-4bc6-9e60-e5de54b398c4.png",
+      "prompt": "Use case: stylized-concept. Create a transparent companion character reference sheet with exactly THREE separate ordinary BLUE WHALES representing the users who are DeepSeek whale-girl's good friends. Use supplied game art for style and palette only: do NOT draw a humanoid whale girl. The whale design: cute plump smooth cobalt-blue whale body, white pale belly with two or three simple throat grooves, small round dark eyes, short pectoral fins, curved tail ending in two rounded whale flukes. No clothes, no armor, no human hands/feet, no horns, no mechanical parts. Same whale design in three poses arranged horizontally with wide clear gutters: left calm resting smile, center curious swimming with tail lifted, right eyes-closed joyful cheer with one pectoral fin raised. No water splash, no waves, no ocean background, no text, no border, no floor, no shadow. Rich blue simple cel shading, clean navy outlines, matching supplied hand-painted RPG character style. No overlapping silhouettes, complete fins and tails.",
+      "reference_paths": [
+        "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/DeepSeek素材/01-基础形象.png"
+      ],
+      "usage": "透明概念素材；未做引擎校准"
+    }
+  ],
+  "expression_revision_attempt": {
+    "prompt": "Use case: background-extraction. Remove the entire blue and gray gradient background from this six-portrait expression sheet, including blue glow and backdrop between all hair strands and between the six portraits. Output true transparent alpha, not a checkerboard or solid color. Keep all SIX whale-girl busts, their exact facial expressions, hair, headbands, clothes, hands and spoon unchanged. The background blue must not remain as a semitransparent rectangle. Keep opaque character colors. Add a little transparent outer padding so hair tips are not touching edges. No extra portraits, no text, no new backdrop. Preserve 3-column 2-row arrangement.",
+    "status": "蓝底仍存在，作为参考板保存"
+  },
+  "variant_note": "豆包短发版与Seed娘是分列的两套形象，不将图数当成不同厂商/模型数。"
+}

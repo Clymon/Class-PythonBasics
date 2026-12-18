@@ -1,0 +1,69 @@
+/* ===== 互动组件 ===== */
+.ixw{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ixw-cells{display:flex;gap:10px}
+.ixw-cell{position:relative;width:78px;height:92px;border:2px solid #111;border-radius:14px;background:#fff;font:700 34px/1 ui-monospace,Consolas,monospace;cursor:pointer;transition:.15s;padding:0}
+.ixw-cell b{display:block;margin-top:8px}
+.ixw-cell i{position:absolute;left:0;right:0;bottom:6px;font:700 17px/1 ui-monospace,Consolas,monospace;color:#3b82f6;font-style:normal}
+.ixw-cell:hover{border-color:#3b82f6}
+.ixw-cell.on{border-color:#f54e00;background:#fff7ed;box-shadow:0 0 0 4px rgba(245,78,0,.15)}
+.ixw-toggle{border:1px solid #cbd5e1;background:#fff;border-radius:9999px;padding:6px 16px;font:700 14px/1 "PingFang SC",sans-serif;cursor:pointer;color:#334155}
+.ixw-toggle:hover{background:#f1f5f9}
+.ixw-out{font:600 20px/1.4 ui-monospace,Consolas,monospace;min-height:32px;display:flex;align-items:center;gap:10px}
+.ixw-out code{background:#0f1115;color:#ffc66d;border-radius:8px;padding:6px 12px}
+.ixw-arrow{color:#94a3b8}
+.ixw-res{color:#059669;font-size:26px}
+.ixw-hint{color:#94a3b8;font-family:"PingFang SC",sans-serif;font-size:15px;font-weight:600}
+
+.mxw{max-width:940px;margin:0 auto}
+.mxw-wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px 150px}
+.mxw-svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.mxw-line{fill:none;stroke:#94a3b8;stroke-width:3;stroke-linecap:round}
+.mxw-line.active{stroke:#3b82f6;stroke-dasharray:7 6}
+.mxw-line.ok{stroke:#059669;stroke-width:4}
+.mxw-line.bad{stroke:#dc2626}
+.mxw-col{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.mxw-item{position:relative;border:2px solid #cbd5e1;border-radius:12px;background:#fff;padding:13px 16px;font:600 17px/1.3 ui-monospace,Consolas,monospace;cursor:pointer;text-align:left;transition:border-color .15s,background .15s;touch-action:none}
+.mxw-item.left{margin-right:10px}
+.mxw-item.right{margin-left:10px}
+.mxw-item:hover{border-color:#3b82f6}
+.mxw-item.done{border-color:#059669;background:#ecfdf5;color:#065f46;cursor:default}
+.mxw-dot.hot{background:#3b82f6;border-color:#3b82f6;transform:translateY(-50%) scale(1.35);box-shadow:0 0 0 4px rgba(59,130,246,.18)}
+.mxw-item.done .mxw-dot{background:#059669;border-color:#059669}
+.mxw-dot{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #94a3b8;transform:translateY(-50%);pointer-events:none;transition:.15s}
+.mxw-item.left .mxw-dot{right:-16px}
+.mxw-item.right .mxw-dot{left:-16px}
+.mxw-msg{text-align:center;color:#64748b;font-size:15px;font-weight:600;margin:14px 0 0}
+.cxw{max-width:900px;margin:0 auto;width:100%}
+.cxw-code{background:#0f1115;border-radius:14px;padding:16px 20px;margin:0}
+.cxw-line{font:16px/1.9 ui-monospace,Consolas,monospace;color:#e6edf3;padding:2px 8px;border-radius:6px;white-space:pre}
+.cxw-line.on{background:#1e3a5f;color:#fff;box-shadow:inset 3px 0 0 #3b82f6}
+.cxw-btns{display:flex;gap:10px;margin:12px 0 8px}
+.cxw-run,.cxw-reset{border-radius:9999px;padding:8px 20px;font:700 15px/1 "PingFang SC",sans-serif;cursor:pointer;border:2px solid #111}
+.cxw-run{background:#111;color:#fff}
+.cxw-run:disabled{opacity:.4;cursor:default}
+.cxw-reset{background:#fff;color:#111}
+.cxw-out{min-height:40px}
+.cxw-o{font:600 18px/1.7 ui-monospace,Consolas,monospace;color:#059669}
+
+.rnw{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.rnw-btn{border:2px solid #111;border-radius:9999px;padding:9px 22px;background:#111;color:#fff;font:700 15px/1 "PingFang SC",sans-serif;cursor:pointer}
+.rnw-out{font:600 20px/1 ui-monospace,Consolas,monospace;color:#334155}
+.rnw-out b{color:#f54e00;font-size:26px}
+.rnw-hist{display:flex;gap:8px}
+.rnw-hist span{width:36px;height:36px;border-radius:50%;border:2px solid #f54e00;color:#f54e00;display:flex;align-items:center;justify-content:center;font:700 16px/1 ui-monospace,Consolas,monospace}
+
+.mxw-item.shake{animation:mxshake .42s;border-color:#dc2626;background:#fef2f2;color:#991b1b}
+.mxw-msg.err{color:#dc2626;font-weight:800}
+
+/* ===== 文字变形动画 ===== */
+.tmw{display:flex;flex-direction:column;align-items:center;gap:18px;margin:0 auto}
+.tmw-line{display:flex;flex-wrap:wrap;justify-content:center;font:800 42px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.02em}
+.tmw-line span{padding:2px 4px;border-radius:6px;transition:background .2s,color .2s}
+.tmw-ch{color:#0f172a}
+.tmw-hit{background:#fef3c7;color:#92400e;box-shadow:inset 0 -3px 0 #f59e0b}
+.tmw-hit.hit{background:#fde68a}
+.tmw-ch.swap{animation:tmwpop .45s ease;color:#f54e00}
+.tmw-hit.swap{animation:tmwpop .5s ease;background:#dcfce7;color:#166534;box-shadow:none}
+@keyframes tmwpop{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-10px) scale(1.35)}100%{transform:translateY(0) scale(1)}}
+.tmw-play{border:2px solid #111;border-radius:9999px;background:#111;color:#fff;font:700 15px/1 "PingFang SC",sans-serif;padding:9px 22px;cursor:pointer}
+.tmw-res{font:700 17px/1.4 "PingFang SC",sans-serif;color:#059669;min-height:24px}

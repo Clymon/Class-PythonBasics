@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline' 'unsafe-eval' blob:; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'">
+<title>Python 期末爽刷 · 琉璃问道</title>
+<style>@CSS@</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <filter id="inkAlpha" color-interpolation-filters="sRGB">
+      <feComponentTransfer><feFuncA type="linear" slope="1.12" intercept="-0.115"/></feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
+<div id="land" class="fun" aria-hidden="true"><canvas id="rain"></canvas></div>
+<section id="upper">
+  <header></header>
+  <div id="play">
+    <aside class="fun" id="journey" aria-label="修行">
+      <div id="mobileBar" aria-label="修行速览"></div>
+      <div id="strip"></div>
+      <div id="shortcuts"></div>
+      <section id="vault" aria-label="开宝箱"></section>
+      <div id="dockbar" aria-label="修行操作">
+        <button id="handle" hidden onclick="curtain(false)">返回</button>
+      </div>
+      <section id="garden" aria-label="修行详情" hidden>
+        <div id="inside" class="work"></div>
+      </section>
+      <section id="clash" aria-label="斗法" hidden></section>
+    </aside>
+    <section id="desk" aria-label="练习">
+      <nav aria-label="题型与答题卡"></nav>
+      <div id="reader"><div id="center"><main></main></div></div>
+      <footer></footer>
+    </section>
+  </div>
+</section>
+<div id="flash" role="status"></div>
+<dialog></dialog>
+<script type="application/json" id="bank">@BANK@</script>
+<script>
+const runtime=@RUNTIME@;
+@JS@
+</script></body></html>

@@ -1,0 +1,514 @@
+[
+  {
+    "id": "S08-01",
+    "section": 1,
+    "title": "取第一个元素",
+    "prompt": "给定列表 nums，输出第一个元素。\n输入：不需要输入。\n输出：第一个元素。",
+    "filename": "s08_01.py",
+    "answer": "nums = [10, 20, 30]\nprint(nums[0])",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：再输出最后一个元素。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "10\n",
+        "explanation": "第一个元素是 10。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "和字符串一样，第一个的位置是 0。",
+    "extend": "拓展：再输出最后一个元素。",
+    "starter": "",
+    "level": "核心",
+    "template": "nums = [10, 20, 30]\n\n# 目标：取第一个元素\n# 提示：和字符串一样，第一个的位置是 0。"
+  },
+  {
+    "id": "S08-02",
+    "section": 1,
+    "title": "取最后一个元素",
+    "prompt": "给定列表 nums，输出最后一个元素。\n输入：不需要输入。\n输出：最后一个元素。",
+    "filename": "s08_02.py",
+    "answer": "nums = [10, 20, 30]\nprint(nums[-1])",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：输出倒数第二个。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "30\n",
+        "explanation": "最后一个元素是 30。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "用负索引 -1。",
+    "extend": "拓展：输出倒数第二个。",
+    "starter": "",
+    "level": "核心",
+    "template": "nums = [10, 20, 30]\n\n# 目标：取最后一个元素\n# 提示：用负索引 -1。"
+  },
+  {
+    "id": "S08-03",
+    "section": 1,
+    "title": "取前两个",
+    "prompt": "给定列表 nums，输出前两个元素。\n输入：不需要输入。\n输出：前两个元素。",
+    "filename": "s08_03.py",
+    "answer": "nums = [10, 20, 30]\nprint(nums[:2])",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：输出中间两个。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "[10, 20]\n",
+        "explanation": "切片得 [10, 20]。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "切片写法同字符串：nums[:2]。",
+    "extend": "拓展：输出中间两个。",
+    "starter": "",
+    "level": "核心",
+    "template": "nums = [10, 20, 30]\n\n# 目标：取前两个\n# 提示：切片写法同字符串：nums[:2]。"
+  },
+  {
+    "id": "S08-04",
+    "section": 1,
+    "title": "列表长度",
+    "prompt": "给定列表 nums，输出它有几个元素。\n输入：不需要输入。\n输出：一个整数。",
+    "filename": "s08_04.py",
+    "answer": "nums = [10, 20, 30]\nprint(len(nums))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：把列表换成 5 个名字再看结果。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "3\n",
+        "explanation": "3 个元素。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "用 len() 数长度。",
+    "extend": "拓展：把列表换成 5 个名字再看结果。",
+    "starter": "",
+    "level": "拓展",
+    "template": "nums = [10, 20, 30]\n\n# 目标：列表长度\n# 提示：用 len() 数长度。"
+  },
+  {
+    "id": "S08-05",
+    "section": 2,
+    "title": "往名单末尾加一个",
+    "prompt": "给定名单 names，把 \"王五\" 加到最后再输出整个名单。\n输入：不需要输入。\n输出：加完后的列表。",
+    "filename": "s08_05.py",
+    "answer": "names = [\"张三\", \"李四\"]\nnames.append(\"王五\")\nprint(names)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：一次加两个人（调用两次 append）。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "['张三', '李四', '王五']\n",
+        "explanation": "append 把王五加到末尾。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "用 append 追加到末尾。",
+    "extend": "拓展：一次加两个人（调用两次 append）。",
+    "starter": "",
+    "level": "核心",
+    "template": "names = [\"张三\", \"李四\"]\n\n# 目标：往名单末尾加一个\n# 提示：用 append 追加到末尾。"
+  },
+  {
+    "id": "S08-06",
+    "section": 2,
+    "title": "插到第 2 位",
+    "prompt": "给定名单 names，把 \"王五\" 插到第 2 个位置（索引 1）再输出。\n输入：不需要输入。\n输出：插好后的列表。",
+    "filename": "s08_06.py",
+    "answer": "names = [\"张三\", \"李四\"]\nnames.insert(1, \"王五\")\nprint(names)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：插到最前面（索引 0）。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "['张三', '王五', '李四']\n",
+        "explanation": "insert(1, ...) 把王五插到索引 1。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "insert(位置, 元素) 插到指定位置。",
+    "extend": "拓展：插到最前面（索引 0）。",
+    "starter": "",
+    "level": "核心",
+    "template": "names = [\"张三\", \"李四\"]\n\n# 目标：插到第 2 位\n# 提示：insert(位置, 元素) 插到指定位置。"
+  },
+  {
+    "id": "S08-07",
+    "section": 2,
+    "title": "删掉一个名字",
+    "prompt": "给定名单 names，删掉 \"李四\" 再输出。\n输入：不需要输入。\n输出：删完后的列表。",
+    "filename": "s08_07.py",
+    "answer": "names = [\"张三\", \"李四\", \"王五\"]\nnames.remove(\"李四\")\nprint(names)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：如果名单里没有这个名字，remove 会怎样？先试再记。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "['张三', '王五']\n",
+        "explanation": "remove 按内容删。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "remove(元素) 按内容删。",
+    "extend": "拓展：如果名单里没有这个名字，remove 会怎样？先试再记。",
+    "starter": "",
+    "level": "拓展",
+    "template": "names = [\"张三\", \"李四\", \"王五\"]\n\n# 目标：删掉一个名字\n# 提示：remove(元素) 按内容删。"
+  },
+  {
+    "id": "S08-08",
+    "section": 2,
+    "title": "删最后一个并输出它",
+    "prompt": "给定名单 names，删掉最后一个元素，并把删掉的这个元素输出。\n输入：不需要输入。\n输出：删掉的那个名字。",
+    "filename": "s08_08.py",
+    "answer": "names = [\"张三\", \"李四\", \"王五\"]\nlast = names.pop()\nprint(last)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：用 pop(0) 删第一个试试。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "王五\n",
+        "explanation": "pop() 删最后一个，并返回它。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "pop() 删最后一个，同时把删掉的返回给你。",
+    "extend": "拓展：用 pop(0) 删第一个试试。",
+    "starter": "",
+    "level": "拓展",
+    "template": "names = [\"张三\", \"李四\", \"王五\"]\n\n# 目标：删最后一个并输出它\n# 提示：pop() 删最后一个，同时把删掉的返回给你。"
+  },
+  {
+    "id": "S08-09",
+    "section": 3,
+    "title": "逐个输出",
+    "prompt": "给定分数列表 scores，用 for 循环把每个分数单独输出一行。\n输入：不需要输入。\n输出：每行一个分数。",
+    "filename": "s08_09.py",
+    "answer": "scores = [88, 92, 75]\nfor s in scores:\n    print(s)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：只输出及格（>=60）的分数。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "88\n92\n75\n",
+        "explanation": "三个分数各占一行。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "for s in scores: 就能逐个拿到。",
+    "extend": "拓展：只输出及格（>=60）的分数。",
+    "starter": "",
+    "level": "核心",
+    "template": "scores = [88, 92, 75]\n\n# 目标：逐个输出\n# 提示：for s in scores: 就能逐个拿到。"
+  },
+  {
+    "id": "S08-10",
+    "section": 3,
+    "title": "求总分",
+    "prompt": "给定分数列表 scores，输出总分。\n输入：不需要输入。\n输出：一个整数。",
+    "filename": "s08_10.py",
+    "answer": "scores = [88, 92, 75]\nprint(sum(scores))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：不用 sum，用 for 累加试试。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "255\n",
+        "explanation": "88+92+75 = 255。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "sum() 直接求和。",
+    "extend": "拓展：不用 sum，用 for 累加试试。",
+    "starter": "",
+    "level": "核心",
+    "template": "scores = [88, 92, 75]\n\n# 目标：求总分\n# 提示：sum() 直接求和。"
+  },
+  {
+    "id": "S08-11",
+    "section": 3,
+    "title": "最高分",
+    "prompt": "给定分数列表 scores，输出最高分。\n输入：不需要输入。\n输出：一个整数。",
+    "filename": "s08_11.py",
+    "answer": "scores = [88, 92, 75]\nprint(max(scores))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：再输出最低分。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "92\n",
+        "explanation": "最高分是 92。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "max() 找最大值。",
+    "extend": "拓展：再输出最低分。",
+    "starter": "",
+    "level": "核心",
+    "template": "scores = [88, 92, 75]\n\n# 目标：最高分\n# 提示：max() 找最大值。"
+  },
+  {
+    "id": "S08-12",
+    "section": 3,
+    "title": "平均分",
+    "prompt": "给定分数列表 scores，输出平均分（保留 2 位小数）。\n输入：不需要输入。\n输出：一个数。",
+    "filename": "s08_12.py",
+    "answer": "scores = [88, 92, 75]\nprint(round(sum(scores) / len(scores), 2))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：输出“平均分：85.0”这种格式。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "85.0\n",
+        "explanation": "255/3 = 85.0。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "总分除以个数；round(数, 2) 保留两位。",
+    "extend": "拓展：输出“平均分：85.0”这种格式。",
+    "starter": "",
+    "level": "拓展",
+    "template": "scores = [88, 92, 75]\n\n# 目标：平均分\n# 提示：总分除以个数；round(数, 2) 保留两位。"
+  },
+  {
+    "id": "S08-13",
+    "section": 4,
+    "title": "取元组的元素",
+    "prompt": "给定元组 date，输出年份（第一个元素）。\n输入：不需要输入。\n输出：年份。",
+    "filename": "s08_13.py",
+    "answer": "date = (2026, 11, 8)\nprint(date[0])",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：输出月和日。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "2026\n",
+        "explanation": "第一个元素是 2026。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "基础",
+    "first_step": "元组和列表一样能索引。",
+    "extend": "拓展：输出月和日。",
+    "starter": "",
+    "level": "核心",
+    "template": "date = (2026, 11, 8)\n\n# 目标：取元组的元素\n# 提示：元组和列表一样能索引。"
+  },
+  {
+    "id": "S08-14",
+    "section": 4,
+    "title": "排错：元组不能改",
+    "prompt": "下面的代码想把年份改成 2027，却报 TypeError。先原样运行看清报错，再改成正确写法（重新用 2027 建一个元组）。\n输入：不需要输入。\n输出：新的日期。",
+    "filename": "s08_14.py",
+    "answer": "date = (2027, 11, 8)\nprint(date)",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：对比列表，同样操作会成功。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "(2027, 11, 8)\n",
+        "explanation": "元组不能改元素，只能重建。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "元组创建后不能改元素；要改就重新创建一个。",
+    "extend": "拓展：对比列表，同样操作会成功。",
+    "starter": "date = (2026, 11, 8)\ndate[0] = 2027\nprint(date)",
+    "level": "拓展",
+    "template": "# 下面这段是错的：先原样运行，看清报错\ndate = (2026, 11, 8)\ndate[0] = 2027\nprint(date)\n\n# 再把它改成正确写法"
+  },
+  {
+    "id": "S08-15",
+    "section": 4,
+    "title": "元组切片",
+    "prompt": "给定元组 date，输出后两个元素（月和日）。\n输入：不需要输入。\n输出：一个元组。",
+    "filename": "s08_15.py",
+    "answer": "date = (2026, 11, 8)\nprint(date[1:])",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：把元组倒序。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "(11, 8)\n",
+        "explanation": "切片得 (11, 8)。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "进阶",
+    "first_step": "元组也能切片，写法同列表。",
+    "extend": "拓展：把元组倒序。",
+    "starter": "",
+    "level": "拓展",
+    "template": "date = (2026, 11, 8)\n\n# 目标：元组切片\n# 提示：元组也能切片，写法同列表。"
+  },
+  {
+    "id": "S08-16",
+    "section": 4,
+    "title": "成绩单小结",
+    "prompt": "给定分数列表 scores，输出总分、最高分、平均分三行。\n输入：不需要输入。\n输出：三行，分别标注。",
+    "filename": "s08_16.py",
+    "answer": "scores = [88, 92, 75]\ntotal = sum(scores)\nprint(\"总分：\", total)\nprint(\"最高：\", max(scores))\nprint(\"平均：\", round(total / len(scores), 2))",
+    "checks": [
+      "按示例核对"
+    ],
+    "hint": "拓展：再用 for 找出及格人数。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "总分： 255\n最高： 92\n平均： 85.0\n",
+        "explanation": "三行分别是总分、最高、平均。",
+        "check": {
+          "type": "exact"
+        }
+      }
+    ],
+    "focus": [],
+    "fill": "",
+    "tier": "挑战",
+    "first_step": "先算总分，再用它算平均。",
+    "extend": "拓展：再用 for 找出及格人数。",
+    "starter": "",
+    "level": "拓展",
+    "template": "scores = [88, 92, 75]\n\n# 目标：成绩单小结\n# 提示：先算总分，再用它算平均。"
+  }
+]

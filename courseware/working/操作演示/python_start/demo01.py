@@ -1,0 +1,6 @@
+report = open("result.txt", "w", encoding="utf-8")
+print("周五下午三点", file=report)
+print("地点：图书馆二楼", file=report)
+report.close()
+print("周五下午三点")
+print("地点：图书馆二楼")

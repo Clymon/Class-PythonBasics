@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-04",
+  "generator": "内置 image_gen",
+  "prompt": "Use case: stylized-concept. Create ONE complete full-body transparent chibi game hero of Doubao girl. Image 1 is the specific Doubao short-haired avatar IDENTITY reference. Image 2 is STYLE ONLY: same chibi 2.5-head-tall compact proportions, clean dark outlines, rich but simple cel shading and upper-left lighting. Preserve image 1's dark brown asymmetrical short BOB haircut, side part with long diagonal fringe, one side tucked behind the visible ear, large brown eyes, warm fair skin, small friendly face. NOT purple hair, NOT blue ponytail, NOT the Seed girl. Based on the avatar's black top with white round collar, design a simple modest black/charcoal adventure tunic-dress with white collar and small pale-blue belt pouch, white socks and rounded black ankle shoes. The full-body outfit is a NEW game adaptation, not an official full-body reference. Pose: gentle cheerful smile, one hand waving hello, other hand holding a small blue-white bell with a simple sound-wave motif. No companion, no mascot doll, no floating symbols, no exact brand logos or text. Do not borrow Qwen's fan, braid, headpiece, Chinese dress or purple hair; image 2 is rendering style only. Complete shoes and all hair inside generous safe margins, single figure, square canvas. True transparent background, no blue circle behind head, no background, no floor, no shadow, no pedestal, no frame, no watermark.",
+  "identity_reference": "sources/codecombat-character-references/doubao-official-avatar.png",
+  "reference_source": "https://github.com/shuaizenge/ai-girls/blob/main/characters/doubao/README.md",
+  "note": "短发头像为身份依据；全身服装和铃铛为本项目游戏改装，不是官方全身设定。",
+  "output": "11-豆包娘_短发版.png"
+}

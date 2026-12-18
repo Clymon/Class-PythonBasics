@@ -1,0 +1,566 @@
+[
+  {
+    "id": "S05-01",
+    "section": 1,
+    "title": "座位编号：双层 for",
+    "prompt": "会场有若干排，每排若干座。依次输入排数和每排座位数（均为正整数）。按排、列的顺序，每个座位输出一行“排 座”，如“1 排 1 座”。\n输入：两个正整数，先排数、后每排座位数。\n输出：每行一个组合，先列完本排所有座位，再换下一排。使用双层 for。",
+    "filename": "s05_01.py",
+    "answer": "rows = int(input())\ncols = int(input())\nfor i in range(1, rows+1):\n    for j in range(1, cols+1):\n        print(i, \"排\", j, \"座\")",
+    "checks": [
+      "先列完本排所有座位再换下一排",
+      "使用双层 for，不写死排数"
+    ],
+    "hint": "外层 for 走排，内层 for 走列，print 在内层。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "2",
+          "3"
+        ],
+        "output": "1 排 1 座\n1 排 2 座\n1 排 3 座\n2 排 1 座\n2 排 2 座\n2 排 3 座\n",
+        "explanation": "2排3座：先列完第1排3个座位，再列第2排3个座位，每个座位写成“1 排 1 座”。"
+      },
+      {
+        "input": [
+          "3",
+          "2"
+        ],
+        "output": "1 排 1 座\n1 排 2 座\n2 排 1 座\n2 排 2 座\n3 排 1 座\n3 排 2 座\n",
+        "explanation": "3排2座：每排只列2个，共6行，形如“1 排 1 座”。"
+      }
+    ],
+    "focus": [
+      "内层先跑完",
+      "再换外层"
+    ],
+    "fill": "rows = int(input())\ncols = int(input())\nfor i in range(1, rows+1):\n    ________   # 内层 for：遍历每一列\n        ________   # 输出当前排和列"
+  },
+  {
+    "id": "S05-02",
+    "section": 1,
+    "title": "每排合计：内层累加",
+    "prompt": "每排的座位按编号计价，第 i 排第 j 座的价格为 i×j 元。依次输入排数和每排座位数。先逐行算出每排合计，输出“第 排 排合计： 金额”。\n输入：两个正整数（排数、每排座位数）。\n输出：每排一行，金额为这一排所有座位价格之和。使用双层 for 与累加变量。",
+    "filename": "s05_02.py",
+    "answer": "rows = int(input())\ncols = int(input())\nfor i in range(1, rows+1):\n    total = 0\n    for j in range(1, cols+1):\n        total += i * j\n    print(\"第\", i, \"排合计：\", total)",
+    "checks": [
+      "每排合计先归零再累加",
+      "内层循环结束后才输出本排合计"
+    ],
+    "hint": "total=0 写在排循环里、内层 for 之前；内层结束后再 print。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "2",
+          "3"
+        ],
+        "output": "第 1 排合计： 6\n第 2 排合计： 12\n",
+        "explanation": "2排3座：第1排1+2+3=6，第2排2+4+6=12。"
+      },
+      {
+        "input": [
+          "3",
+          "2"
+        ],
+        "output": "第 1 排合计： 3\n第 2 排合计： 6\n第 3 排合计： 9\n",
+        "explanation": "3排2座：第1排1+2=3，第2排2+4=6，第3排3+6=9。"
+      }
+    ],
+    "focus": [
+      "每排归零",
+      "内层累加",
+      "再输出"
+    ],
+    "fill": "rows = int(input())\ncols = int(input())\nfor i in range(1, rows+1):\n    ________   # 本排合计先归零\n    ________   # 内层 for：遍历本排每个座位\n        ________   # 把 i*j 加到合计\n    print(\"第\", i, \"排合计：\", total)"
+  },
+  {
+    "id": "S05-03",
+    "section": 1,
+    "title": "嵌套 while：改写座位编号",
+    "prompt": "用嵌套 while 完成与 S05-01 相同的输出：依次输入排数和每排座位数，每个座位输出一行“排 座”。\n输入：两个正整数。\n输出：先列完本排再换下一排，共 排数×座位数 行。不使用 for。",
+    "filename": "s05_03.py",
+    "answer": "rows = int(input())\ncols = int(input())\ni = 1\nwhile i <= rows:\n    j = 1\n    while j <= cols:\n        print(i, \"排\", j, \"座\")\n        j += 1\n    i += 1",
+    "checks": [
+      "外层 while 走排、内层 while 走列",
+      "两个循环变量都要正确更新"
+    ],
+    "hint": "内层 j 每排都要重新置 1；j 和 i 各自 += 1。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "2",
+          "2"
+        ],
+        "output": "1 排 1 座\n1 排 2 座\n2 排 1 座\n2 排 2 座\n",
+        "explanation": "2排2座：输出 1 排 1 座、1 排 2 座、2 排 1 座、2 排 2 座。"
+      },
+      {
+        "input": [
+          "3",
+          "2"
+        ],
+        "output": "1 排 1 座\n1 排 2 座\n2 排 1 座\n2 排 2 座\n3 排 1 座\n3 排 2 座\n",
+        "explanation": "3排2座：共6行，每排2座。"
+      }
+    ],
+    "focus": [
+      "j 每排重置",
+      "两个变量更新"
+    ],
+    "fill": "rows = int(input())\ncols = int(input())\ni = 1\nwhile i <= rows:\n    ________   # 每排开始时 j 置 1\n    ________   # 内层 while 条件\n        ________   # 输出 i 和 j\n        ________   # j 加 1\n    i += 1"
+  },
+  {
+    "id": "S05-04",
+    "section": 2,
+    "title": "星号矩形：同一行输出",
+    "prompt": "用星号打印一个矩形。依次输入行数和每行星号数。要求每个星号紧挨着、同一行输出完再换行。\n输入：两个正整数。\n输出：行数 行，每行 每行星号数 个连续的*。使用嵌套 for，内层用 print 的 end 参数。",
+    "filename": "s05_04.py",
+    "answer": "rows = int(input())\ncols = int(input())\nfor i in range(rows):\n    for j in range(cols):\n        print(\"*\", end=\"\")\n    print()",
+    "checks": [
+      "同一行星号之间不留空格",
+      "每行结束单独换行"
+    ],
+    "hint": "内层 print(\"*\", end=\"\") 不换行；内层结束后 print() 换行。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "3",
+          "4"
+        ],
+        "output": "****\n****\n****\n",
+        "explanation": "3行4个：3行，每行4个连续星号。"
+      },
+      {
+        "input": [
+          "2",
+          "5"
+        ],
+        "output": "*****\n*****\n",
+        "explanation": "2行5个：2行，每行5个连续星号。"
+      }
+    ],
+    "focus": [
+      "end 不换行",
+      "print() 换行"
+    ],
+    "fill": "rows = int(input())\ncols = int(input())\nfor i in range(rows):\n    ________   # 内层 for：每行打印 cols 个\n        ________   # 打印一个星号且不换行\n    ________   # 本行结束，换行"
+  },
+  {
+    "id": "S05-05",
+    "section": 2,
+    "title": "直角三角形",
+    "prompt": "打印一个直角三角形。输入行数 n。第 1 行 1 个星，第 2 行 2 个星，……第 n 行 n 个星，每行星号连续、左对齐。\n输入：一个正整数 n。\n输出：n 行，第 i 行 i 个连续*。",
+    "filename": "s05_05.py",
+    "answer": "n = int(input())\nfor i in range(1, n+1):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()",
+    "checks": [
+      "第 i 行恰好 i 个星",
+      "每行左对齐、无多余空格"
+    ],
+    "hint": "内层 range(i) 让第 i 行打印 i 个星。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "4"
+        ],
+        "output": "*\n**\n***\n****\n",
+        "explanation": "4行：星数依次1、2、3、4。"
+      },
+      {
+        "input": [
+          "3"
+        ],
+        "output": "*\n**\n***\n",
+        "explanation": "3行：星数依次1、2、3。"
+      }
+    ],
+    "focus": [
+      "第i行i个",
+      "内层范围随行变"
+    ],
+    "fill": "n = int(input())\nfor i in range(1, n+1):\n    ________   # 内层 for：本行打印 i 个\n        ________   # 打印一个星号且不换行\n    print()"
+  },
+  {
+    "id": "S05-06",
+    "section": 2,
+    "title": "倒三角形",
+    "prompt": "打印一个倒直角三角形。输入行数 n。第 1 行 n 个星，第 2 行 n-1 个星，……最后一行 1 个星。\n输入：一个正整数 n。\n输出：n 行，星数从 n 递减到 1，每行连续、左对齐。",
+    "filename": "s05_06.py",
+    "answer": "n = int(input())\nfor i in range(n, 0, -1):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()",
+    "checks": [
+      "第 1 行 n 个、最后一行 1 个",
+      "行数恰好 n 行"
+    ],
+    "hint": "外层 range(n, 0, -1) 让每行的星数从 n 递减到 1。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "4"
+        ],
+        "output": "****\n***\n**\n*\n",
+        "explanation": "4行：星数依次4、3、2、1。"
+      },
+      {
+        "input": [
+          "2"
+        ],
+        "output": "**\n*\n",
+        "explanation": "2行：星数依次2、1。"
+      }
+    ],
+    "focus": [
+      "外层倒序",
+      "星数递减"
+    ],
+    "fill": "n = int(input())\nfor i in range(________):   # 星数从 n 递减到 1\n    ________   # 内层 for：本行打印 i 个\n        ________   # 打印星号且不换行\n    print()"
+  },
+  {
+    "id": "S05-07",
+    "section": 2,
+    "title": "数字三角形",
+    "prompt": "打印数字三角形。输入行数 n。第 i 行从左到右依次输出 1、2、…、i，数字连续、同一行。\n输入：一个正整数 n。\n输出：n 行，第 i 行为 1 到 i 的连续数字。",
+    "filename": "s05_07.py",
+    "answer": "n = int(input())\nfor i in range(1, n+1):\n    for j in range(1, i+1):\n        print(j, end=\"\")\n    print()",
+    "checks": [
+      "第 i 行输出 1 到 i",
+      "每行结束换行"
+    ],
+    "hint": "内层 range(1, i+1)，打印的是 j（当前列号）。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "4"
+        ],
+        "output": "1\n12\n123\n1234\n",
+        "explanation": "4行：分别为1、12、123、1234。"
+      },
+      {
+        "input": [
+          "3"
+        ],
+        "output": "1\n12\n123\n",
+        "explanation": "3行：分别为1、12、123。"
+      }
+    ],
+    "focus": [
+      "第i行1..i",
+      "打印j"
+    ],
+    "fill": "n = int(input())\nfor i in range(1, n+1):\n    ________   # 内层 for：打印 1 到 i\n        ________   # 打印当前数字 j 且不换行\n    print()"
+  },
+  {
+    "id": "S05-08",
+    "section": 3,
+    "title": "九九乘法表（下三角）",
+    "prompt": "打印完整的九九乘法表下三角。第 i 行输出从 1×i 到 i×i 共 i 项，每项格式“j x i = 积”，项与项之间留一个空格，每行结束换行。\n输入：无。\n输出：9 行，第 i 行 i 项，共 45 项。",
+    "filename": "s05_08.py",
+    "answer": "for i in range(1, 10):\n    for j in range(1, i+1):\n        print(i * j, end=\" \")\n    print()",
+    "checks": [
+      "第 i 行 i 项，共 45 项",
+      "每行结束换行"
+    ],
+    "hint": "外层 i 从 1 到 9，内层 j 从 1 到 i；每行最后 print() 换行。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "1 \n2 4 \n3 6 9 \n4 8 12 16 \n5 10 15 20 25 \n6 12 18 24 30 36 \n7 14 21 28 35 42 49 \n8 16 24 32 40 48 56 64 \n9 18 27 36 45 54 63 72 81 \n",
+        "explanation": "第1行1项、第9行9项，每项是该行数字与列号的乘积，共45项。"
+      }
+    ],
+    "focus": [
+      "行内多项",
+      "每行换行"
+    ],
+    "fill": "for i in range(1, 10):\n    ________   # 内层 for：j 从 1 到 i\n        ________   # 打印 i*j，且不换行\n    ________   # 本行结束，换行"
+  },
+  {
+    "id": "S05-09",
+    "section": 3,
+    "title": "指定行数的乘法表",
+    "prompt": "按指定行数打印乘法表下三角。输入 n。第 i 行（1≤i≤n）输出从 1×i 到 i×i，格式“j x i = 积”，项间一个空格。\n输入：一个正整数 n。\n输出：n 行，第 i 行 i 项。",
+    "filename": "s05_09.py",
+    "answer": "n = int(input())\nfor i in range(1, n+1):\n    for j in range(1, i+1):\n        print(i * j, end=\" \")\n    print()",
+    "checks": [
+      "第 i 行恰好 i 项",
+      "行数等于输入的 n"
+    ],
+    "hint": "把外层上限从 10 改成 n+1 即可。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "3"
+        ],
+        "output": "1 \n2 4 \n3 6 9 \n",
+        "explanation": "n=3：3行，第i行i个乘积。"
+      },
+      {
+        "input": [
+          "4"
+        ],
+        "output": "1 \n2 4 \n3 6 9 \n4 8 12 16 \n",
+        "explanation": "n=4：4行，第i行i个乘积。"
+      }
+    ],
+    "focus": [
+      "行数随n",
+      "每行i项"
+    ],
+    "fill": "n = int(input())\nfor i in range(1, n+1):\n    ________   # 内层 for：j 从 1 到 i\n        ________   # 打印 i*j，且不换行\n    print()"
+  },
+  {
+    "id": "S05-10",
+    "section": 3,
+    "title": "上三角乘法表",
+    "prompt": "打印乘法表的上三角。输入 n。第 i 行输出从 i×i 到 i×n，格式“j x i = 积”，项间一个空格。\n输入：一个正整数 n。\n输出：n 行，第 i 行从 j=i 到 j=n 共 n-i+1 项。",
+    "filename": "s05_10.py",
+    "answer": "n = int(input())\nfor i in range(1, n+1):\n    for j in range(i, n+1):\n        print(i * j, end=\" \")\n    print()",
+    "checks": [
+      "第 i 行从 j=i 开始",
+      "每行项数递减"
+    ],
+    "hint": "内层改成 range(i, n+1)，列号从 i 开始。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "3"
+        ],
+        "output": "1 2 3 \n4 6 \n9 \n",
+        "explanation": "n=3：第1行3项、第2行2项、第3行1项。"
+      },
+      {
+        "input": [
+          "2"
+        ],
+        "output": "1 2 \n4 \n",
+        "explanation": "n=2：第1行2项、第2行1项。"
+      }
+    ],
+    "focus": [
+      "j从i开始",
+      "项数递减"
+    ],
+    "fill": "n = int(input())\nfor i in range(1, n+1):\n    ________   # 内层 for：j 从 i 到 n\n        ________   # 打印 i*j，且不换行\n    print()"
+  },
+  {
+    "id": "S05-11",
+    "section": 4,
+    "title": "判断一个数是否素数",
+    "prompt": "输入一个正整数 n，判断它是不是素数（只能被 1 和自身整除，且大于 1）。输出“是素数”或“不是素数”。\n输入：一个正整数。\n输出：一行结论。用 2 到 n-1 试除。",
+    "filename": "s05_11.py",
+    "answer": "n = int(input())\nif n < 2:\n    print(\"不是素数\")\nelse:\n    is_prime = True\n    for i in range(2, n):\n        if n % i == 0:\n            is_prime = False\n            break\n    if is_prime:\n        print(\"是素数\")\n    else:\n        print(\"不是素数\")",
+    "checks": [
+      "1 和 0 不是素数",
+      "找到因数就 break",
+      "2 是素数"
+    ],
+    "hint": "先判 n<2；其余从 2 试除到 n-1，一旦整除就标记不是素数。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "7"
+        ],
+        "output": "是素数\n",
+        "explanation": "7：2到6都不能整除，是素数。"
+      },
+      {
+        "input": [
+          "9"
+        ],
+        "output": "不是素数\n",
+        "explanation": "9：被3整除，不是素数。"
+      },
+      {
+        "input": [
+          "1"
+        ],
+        "output": "不是素数\n",
+        "explanation": "1：小于2，不是素数。"
+      },
+      {
+        "input": [
+          "2"
+        ],
+        "output": "是素数\n",
+        "explanation": "2：小于2为假，试除范围为空，是素数。"
+      }
+    ],
+    "focus": [
+      "小于2单独处理",
+      "试除与break"
+    ],
+    "fill": "n = int(input())\nif n < 2:\n    print(\"不是素数\")\nelse:\n    is_prime = True\n    for i in range(2, n):\n        ________   # 判断 n 能否被 i 整除\n            ________   # 标记不是素数\n            ________   # 提前结束循环\n    if is_prime:\n        print(\"是素数\")\n    else:\n        print(\"不是素数\")"
+  },
+  {
+    "id": "S05-12",
+    "section": 4,
+    "title": "输出 2 到 50 的素数",
+    "prompt": "输出 2 到 50 之间的全部素数，一行显示、每项之间一个空格。\n输入：无。\n输出：2 3 5 7 … 47，共 15 个。使用循环遍历并筛选。",
+    "filename": "s05_12.py",
+    "answer": "for n in range(2, 51):\n    is_prime = True\n    for i in range(2, n):\n        if n % i == 0:\n            is_prime = False\n            break\n    if is_prime:\n        print(n, end=\" \")",
+    "checks": [
+      "范围是2到50（含50）",
+      "素数之间一个空格"
+    ],
+    "hint": "把 S05-11 的判断包进 range(2,51) 的外层循环，是素数才输出。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 ",
+        "explanation": "2到50共15个素数，依次输出、空格分隔。"
+      }
+    ],
+    "focus": [
+      "遍历筛选",
+      "是素数才输出"
+    ],
+    "fill": "for n in range(2, 51):\n    ________   # 先假设是素数\n    for i in range(2, n):\n        if n % i == 0:\n            ________   # 标记不是素数\n            break\n    if is_prime:\n        ________   # 输出素数且不换行"
+  },
+  {
+    "id": "S05-13",
+    "section": 4,
+    "title": "100 以内素数个数",
+    "prompt": "统计 100 以内（2 到 100，含 100）素数的个数，只输出个数。\n输入：无。\n输出：一个整数。在 S05-12 的筛选上加计数。",
+    "filename": "s05_13.py",
+    "answer": "count = 0\nfor n in range(2, 101):\n    is_prime = True\n    for i in range(2, n):\n        if n % i == 0:\n            is_prime = False\n            break\n    if is_prime:\n        count += 1\nprint(count)",
+    "checks": [
+      "范围2到100",
+      "只输出个数"
+    ],
+    "hint": "每筛出一个素数 count += 1，最后 print(count)。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [],
+        "output": "25\n",
+        "explanation": "2到100共有25个素数。"
+      }
+    ],
+    "focus": [
+      "筛选后计数",
+      "只输出个数"
+    ],
+    "fill": "count = 0\nfor n in range(2, 101):\n    is_prime = True\n    for i in range(2, n):\n        if n % i == 0:\n            is_prime = False\n            break\n    if is_prime:\n        ________   # 计数加 1\n________   # 输出总数"
+  },
+  {
+    "id": "S05-14",
+    "section": 4,
+    "title": "pass 占位：跳过3的倍数",
+    "prompt": "输入 n，输出 1 到 n 中不是 3 的倍数的数，一行显示、空格分隔。遇到 3 的倍数时用 pass 占位（不输出）。\n输入：一个正整数 n。\n输出：一行，跳过 3 的倍数。",
+    "filename": "s05_14.py",
+    "answer": "n = int(input())\nfor i in range(1, n+1):\n    if i % 3 == 0:\n        pass\n    else:\n        print(i, end=\" \")",
+    "checks": [
+      "3 的倍数被跳过",
+      "pass 只是占位，不改变流程"
+    ],
+    "hint": "if 分支里写 pass，else 里才输出，pass 不等于 break/continue。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "7"
+        ],
+        "output": "1 2 4 5 7 ",
+        "explanation": "7：输出1 2 4 5 7。"
+      },
+      {
+        "input": [
+          "4"
+        ],
+        "output": "1 2 4 ",
+        "explanation": "4：输出1 2 4。"
+      }
+    ],
+    "focus": [
+      "pass占位",
+      "不跳过流程"
+    ],
+    "fill": "n = int(input())\nfor i in range(1, n+1):\n    if i % 3 == 0:\n        ________   # 占位，什么也不做\n    else:\n        ________   # 输出不是3的倍数的数"
+  },
+  {
+    "id": "S05-15",
+    "section": 4,
+    "title": "综合：乘法表与项数统计",
+    "prompt": "输入 n，先打印 n 行乘法表下三角（格式同 S05-09），最后另起一行输出“总项数： k”，k 为 n 行一共多少项。\n输入：一个正整数 n。\n输出：n 行乘法表，加一行总项数。",
+    "filename": "s05_15.py",
+    "answer": "n = int(input())\ncount = 0\nfor i in range(1, n+1):\n    for j in range(1, i+1):\n        print(i * j, end=\" \")\n        count += 1\n    print()\nprint(\"总项数：\", count)",
+    "checks": [
+      "乘法表行数等于 n",
+      "总项数为 1+2+…+n"
+    ],
+    "hint": "在打印每一项的内层循环里同时 count += 1，循环结束后再输出总数。",
+    "statement_style": "problem",
+    "mode": "必做",
+    "cases": [
+      {
+        "input": [
+          "3"
+        ],
+        "output": "1 \n2 4 \n3 6 9 \n总项数： 6\n",
+        "explanation": "n=3：3行共6项，最后输出总项数：6。"
+      },
+      {
+        "input": [
+          "2"
+        ],
+        "output": "1 \n2 4 \n总项数： 3\n",
+        "explanation": "n=2：2行共3项，最后输出总项数：3。"
+      }
+    ],
+    "focus": [
+      "边打印边计数",
+      "最后输出"
+    ],
+    "fill": "n = int(input())\ncount = 0\nfor i in range(1, n+1):\n    for j in range(1, i+1):\n        ________   # 打印 i*j，且不换行\n        ________   # 项数加 1\n    print()\n________   # 输出总项数"
+  },
+  {
+    "id": "S05-16",
+    "section": 4,
+    "title": "选做：试除到平方根",
+    "prompt": "选做。改写素数判断：只需试除到 n 的平方根（取整后加 1），输出 2 到 100 的素数，一行、空格分隔。\n输入：无。\n输出：与 S05-12 相同的一组素数，但循环次数更少。",
+    "filename": "s05_16.py",
+    "answer": "for n in range(2, 101):\n    is_prime = True\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            is_prime = False\n            break\n    if is_prime:\n        print(n, end=\" \")",
+    "checks": [
+      "试除上限为 int(n**0.5)+1",
+      "结果与 S05-12 一致"
+    ],
+    "hint": "把内层上限从 n 改成 int(n ** 0.5) + 1，结果不变、循环更少。",
+    "statement_style": "problem",
+    "mode": "选做",
+    "cases": [
+      {
+        "input": [],
+        "output": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97 ",
+        "explanation": "2到100的素数仍是25个，输出与 S05-12 相同。"
+      }
+    ],
+    "focus": [
+      "平方根上限",
+      "结果一致"
+    ],
+    "fill": "for n in range(2, 101):\n    ________   # 先假设是素数\n    for i in range(2, ________):   # 只试除到平方根\n        if n % i == 0:\n            ________   # 标记不是素数\n            break\n    if is_prime:\n        print(n, end=\" \")"
+  }
+]

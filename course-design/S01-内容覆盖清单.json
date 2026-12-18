@@ -1,0 +1,314 @@
+[
+  {
+    "id": "R01",
+    "name": "发展、特点、版本与应用",
+    "official": "知识目标1",
+    "reference": "第1章5–21页",
+    "standard": "解释四项，使用Python3",
+    "teaching_required": true,
+    "delivery": "staged",
+    "current_standard": "说明程序、Python语言与Python 3解释器的用途，列举常见应用；发展史与版本沿革后续补齐",
+    "followup": {
+      "where": "课程定位资源/下一次开课回顾",
+      "content": "发展、特点、应用与版本史对照",
+      "evidence": "用自己的程序举例解释特点，补齐四项概况记录",
+      "status": "已规划，后续材料未制作、未授课验收"
+    }
+  },
+  {
+    "id": "R02",
+    "name": "环境安装配置与编辑工具",
+    "official": "知识目标2/能力目标1",
+    "reference": "第1章23–31、38–42页",
+    "standard": "本人选择解释器、运行.py；安装状态逐人记录",
+    "teaching_required": true,
+    "delivery": "current",
+    "current_standard": "辨认PyCharm文件/编辑/运行区，按官方图创建项目、选解释器、新建demo01.py并修改运行；本人环境未完成者登记补验收",
+    "followup": null
+  },
+  {
+    "id": "R03",
+    "name": "交互式/文件式与执行原理",
+    "official": "知识目标2",
+    "reference": "第1章33–44页",
+    "standard": "同一表达式两种运行并解释输出差别",
+    "teaching_required": true,
+    "delivery": "staged",
+    "current_standard": "区分Python语言、解释器与PyCharm，理解编写/运行区别；完成文件式运行",
+    "followup": {
+      "where": "第2课数字与运算：交互试算段",
+      "content": "Shell与文件两种运行、执行过程",
+      "evidence": "同一表达式两种运行并解释输出差异",
+      "status": "S02-09两种执行与控制台实拍已制作、本机核验，现场授课验收待进行；执行过程仅基础说明"
+    }
+  },
+  {
+    "id": "R04",
+    "name": "标识符与关键字",
+    "official": "知识目标3",
+    "reference": "第2章15–18页",
+    "standard": "合法命名、区分关键字与内置名称",
+    "teaching_required": true,
+    "delivery": "current",
+    "current_standard": "有意义命名，区分引号中的文字与变量，修复拼写/非法名称",
+    "followup": null
+  },
+  {
+    "id": "R05",
+    "name": "注释及多行字符串区别",
+    "official": "知识目标3",
+    "reference": "第2章5–6页",
+    "standard": "写#注释，识别三引号语义",
+    "teaching_required": true,
+    "delivery": "staged",
+    "current_standard": "用#给计算写说明",
+    "followup": {
+      "where": "字符串单元的多行文字输出",
+      "content": "三引号字符串与注释区别",
+      "evidence": "运行多行字符串并解释与#的区别",
+      "status": "已规划，后续材料未制作、未授课验收"
+    }
+  },
+  {
+    "id": "R06",
+    "name": "缩进与代码块",
+    "official": "知识目标3",
+    "reference": "第2章7页",
+    "standard": "复现并修复IndentationError",
+    "teaching_required": true,
+    "delivery": "deferred",
+    "current_standard": "本次不讲、不验收，不计首讲已覆盖",
+    "followup": {
+      "where": "第3课if：第一条分支",
+      "content": "缩进和代码块",
+      "evidence": "修复缩进错误并解释块归属",
+      "status": "已规划，后续材料未制作、未授课验收"
+    }
+  },
+  {
+    "id": "R07",
+    "name": "续行、空行与语句分隔",
+    "official": "课中讲解④",
+    "reference": "第2章8–9页",
+    "standard": "两种源码续行、分号改为每行一条",
+    "teaching_required": true,
+    "delivery": "deferred",
+    "current_standard": "本次不讲、不验收，不计首讲已覆盖",
+    "followup": {
+      "where": "第2课长表达式与后续代码整理",
+      "content": "括号/反斜杠续行、空行、语句分隔",
+      "evidence": "两种源码续行保持结果，分号拆行",
+      "status": "S02-08两种续行与空行已制作、代码核验，现场验收待进行"
+    }
+  },
+  {
+    "id": "R08",
+    "name": "input与print、sep/end及输出换行",
+    "official": "知识目标3/课中讲解⑤",
+    "reference": "原参考输入输出另见第4章；不以第1/2章没有为由删除",
+    "standard": "两组输入、输出排版与当前值核对",
+    "teaching_required": true,
+    "delivery": "staged",
+    "current_standard": "input、print、文字连接、逗号输出",
+    "followup": {
+      "where": "字符串输出单元；文件部分见R10",
+      "content": "sep/end/输出换行与其他格式写法",
+      "evidence": "排版变体实测；基本输入输出仍在首讲独立验收",
+      "status": "已规划，后续材料未制作、未授课验收"
+    }
+  },
+  {
+    "id": "R09",
+    "name": "eval表达式求值",
+    "official": "课中讲解⑤",
+    "reference": "第1/2章非专门内容，以官方教案补齐",
+    "standard": "固定常量求值；与用户输入整数转换区别",
+    "teaching_required": true,
+    "delivery": "deferred",
+    "current_standard": "本次不讲、不验收，不计首讲已覆盖",
+    "followup": {
+      "where": "第2课表达式与转换对照",
+      "content": "eval固定表达式及边界",
+      "evidence": "区分表达式求值与外部数据转换，不使用eval(input())",
+      "status": "S02-09固定eval对照已制作、本机核验，现场验收待进行"
+    }
+  },
+  {
+    "id": "R10",
+    "name": "print输出到文件",
+    "official": "课中讲解⑤",
+    "reference": "第1/2章非专门内容，以官方教案补齐",
+    "standard": "运行并实际打开result.txt，与屏幕回执逐项核对",
+    "teaching_required": true,
+    "delivery": "current",
+    "current_standard": "使用open/w/UTF-8、print的file参数与close保存文本；打开result.txt/notice.txt与屏幕逐项核对，重跑检查覆盖；H20为综合选做",
+    "followup": null
+  },
+  {
+    "id": "R11",
+    "name": "简单赋值",
+    "official": "知识目标4",
+    "reference": "第2章12、30页",
+    "standard": "右侧结果绑定左侧名称",
+    "teaching_required": true,
+    "delivery": "current",
+    "current_standard": "接收值、重复使用和重新赋值；解释当前值",
+    "followup": null
+  },
+  {
+    "id": "R12",
+    "name": "序列赋值与交换",
+    "official": "知识目标4/重难点",
+    "reference": "第2章30页",
+    "standard": "逐项对应、数量错误修复、交换解释",
+    "teaching_required": true,
+    "delivery": "deferred",
+    "current_standard": "本次不讲、不验收，不计首讲已覆盖",
+    "followup": {
+      "where": "第2课赋值变式；元组单元深化",
+      "content": "序列赋值、交换及数量匹配",
+      "evidence": "两组数交换、错误数量修复与旧值解释",
+      "status": "S02-06/07交换与逐项赋值已制作、本机核验；数量错误修复现场补测，元组深化未制作"
+    }
+  },
+  {
+    "id": "R13",
+    "name": "多目标赋值",
+    "official": "知识目标4",
+    "reference": "第2章30页",
+    "standard": "同一右侧结果绑定多个目标",
+    "teaching_required": true,
+    "delivery": "deferred",
+    "current_standard": "本次不讲、不验收，不计首讲已覆盖",
+    "followup": {
+      "where": "第2课赋值变式；列表单元复核",
+      "content": "多目标赋值",
+      "evidence": "同一右侧结果给多个名称并检查后续变化",
+      "status": "S02-07数值多目标初值已制作、本机核验；列表共享引用深化未制作，现场验收待进行"
+    }
+  },
+  {
+    "id": "R14",
+    "name": "增强赋值",
+    "official": "知识目标4",
+    "reference": "第2章31页",
+    "standard": "数字累加两步并与普通赋值对照",
+    "teaching_required": true,
+    "delivery": "staged",
+    "current_standard": "先用完整更新，再认识数值+=简写",
+    "followup": {
+      "where": "第2课数字与运算：赋值段",
+      "content": "增强赋值当堂必做对照、其他赋值形式",
+      "evidence": "两批数值逐次累加并对照完整赋值",
+      "status": "S02-05增强赋值练习与实拍已制作、本机核验，现场验收待进行"
+    }
+  },
+  {
+    "id": "R15",
+    "name": "简单数据运算与两数比较",
+    "official": "能力目标2/课中案例",
+    "reference": "第2章29、32页",
+    "standard": "int转换、求和、比较，其他运算体系后续深化",
+    "teaching_required": true,
+    "delivery": "current",
+    "current_standard": "int/float转换、基本算术与两组测试；比较运算下节继续",
+    "followup": null
+  },
+  {
+    "id": "R16",
+    "name": "变量、对象、type与id",
+    "official": "知识目标4/教学难点",
+    "reference": "第2章12–13页；官方教案要求更深",
+    "standard": "画绑定图，核对类型与身份，不记固定id",
+    "teaching_required": true,
+    "delivery": "staged",
+    "current_standard": "名称与当前值、文字/数值的操作区别",
+    "followup": {
+      "where": "列表单元：共享引用专题",
+      "content": "对象、type/id、身份关系图",
+      "evidence": "实际名单变化与身份比较、画图说明",
+      "status": "已规划，后续材料未制作、未授课验收"
+    }
+  },
+  {
+    "id": "R17",
+    "name": "共享引用与重新绑定",
+    "official": "教学难点/重难点",
+    "reference": "原PPT篮子类比不足，以官方教案补齐",
+    "standard": "名单append共享修改与backup重新绑定对照",
+    "teaching_required": true,
+    "delivery": "deferred",
+    "current_standard": "本次不讲、不验收，不计首讲已覆盖",
+    "followup": {
+      "where": "第10课列表：名单修改与备份",
+      "content": "共享引用与重新绑定",
+      "evidence": "append共享修改与重新绑定对照、图与输出一致",
+      "status": "已规划，后续材料未制作、未授课验收"
+    }
+  },
+  {
+    "id": "R18",
+    "name": "回收机制与del的边界",
+    "official": "课中讲解⑦",
+    "reference": "以官方教案补齐",
+    "standard": "删除名称后用另一名称访问，解释可达与可能回收",
+    "teaching_required": true,
+    "delivery": "deferred",
+    "current_standard": "本次不讲、不验收，不计首讲已覆盖",
+    "followup": {
+      "where": "第10课列表：名称与对象生命周期",
+      "content": "del、可达引用和自动回收边界",
+      "evidence": "删除一个名称后另一名称可访问，不声称立即回收",
+      "status": "已规划，后续材料未制作、未授课验收"
+    }
+  },
+  {
+    "id": "R19",
+    "name": "独立输入输出、赋值与运算作品",
+    "official": "能力目标2/课后任务",
+    "reference": "以官方任务为准",
+    "standard": "final.py双轮运行及result.txt",
+    "teaching_required": false,
+    "delivery": "current",
+    "current_standard": "独立完成h16.py的输入、转换、计算、输出，双轮核对",
+    "followup": null
+  },
+  {
+    "id": "R20",
+    "name": "信息安全与AIGC/大语言模型辅助",
+    "official": "素质目标2/拓展提升",
+    "reference": "以官方任务为准",
+    "standard": "审查候选程序并修复，说明授权与虚拟数据",
+    "teaching_required": true,
+    "delivery": "staged",
+    "current_standard": "虚构信息、先独立尝试、外部建议本人核验",
+    "followup": {
+      "where": "第2课排错段与课程素养资源",
+      "content": "AI候选代码审查、信息安全规范的明确讲解",
+      "evidence": "候选代码修复记录与授权数据说明",
+      "status": "S02-16外部建议模拟候选已制作并执行核验；信息安全行为已列，法规条文资源仍未制作，现场验收待进行"
+    }
+  },
+  {
+    "id": "R21",
+    "name": "Python之禅、编码规范与纠错",
+    "official": "素质目标1/3",
+    "reference": "第2章17页与官方素质目标",
+    "standard": "命名、缩进、注释、转换、真实修复记录",
+    "teaching_required": true,
+    "delivery": "current",
+    "current_standard": "命名、#说明、实际修错与复测；以行为落实可读性",
+    "followup": null
+  },
+  {
+    "id": "R22",
+    "name": "过程证据与五项离堂检查",
+    "official": "课中提升小结/考核",
+    "reference": "以官方任务为准",
+    "standard": "逐项操作/解释并登记补验收",
+    "teaching_required": false,
+    "delivery": "current",
+    "current_standard": "逐题保留产物，每节独立题与本人解释，登记未达标项",
+    "followup": null
+  }
+]

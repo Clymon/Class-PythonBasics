@@ -1,0 +1,86 @@
+{
+  "date": "2026-10-30",
+  "site": "https://reeborg.ca/reeborg.html",
+  "environment": "Codex in-app browser, Python mode, English UI",
+  "tests": [
+    {
+      "program": "for range(3)",
+      "map": "01",
+      "result": "passed; correct x/y"
+    },
+    {
+      "program": "for range(5)",
+      "map": "02",
+      "result": "passed; correct x/y"
+    },
+    {
+      "program": "while front_is_clear",
+      "map": "02",
+      "result": "passed; correct x/y"
+    },
+    {
+      "program": "while front_is_clear",
+      "map": "01",
+      "result": "passed; correct x/y"
+    },
+    {
+      "program": "while front_is_clear",
+      "map": "03",
+      "result": "passed; zero moves"
+    },
+    {
+      "program": "while+if+take, final cell check",
+      "map": "04",
+      "result": "passed; correct x/y and all objects"
+    },
+    {
+      "program": "same collection program",
+      "map": "05",
+      "result": "passed; correct x/y and all objects"
+    },
+    {
+      "program": "same collection program",
+      "map": "06",
+      "result": "passed; correct x/y and all objects"
+    }
+  ],
+  "source_export": "Save program to file exported rb03; content matched teacher .py",
+  "pending": [
+    "学校机房网络与学生机浏览器",
+    "Windows实机文件导入保存",
+    "全班现场45分钟试教",
+    "step/stop全过程的学生独立操作"
+  ],
+  "screenshots": {
+    "02-for前进5格成功.png": "3b235ead858e178cfac6bff273e25ef3d6a0ace58716817b4607435d1f7653d8",
+    "09-完整页面验收成功.png": "67803e123367443e2513d30cf2a3d1fd9debdbd3c826b748179c01896f6df046",
+    "00-地图导入与程序保存入口.png": "0d92f471439954718a494248386f505b9c677442fedf3ebd6fa3e75f7cfcb753",
+    "05-while零步结束成功.png": "19b44b4ca55004f9c6d1af234a8f3c3bbb2c6089e735699f238929ed0f34391d",
+    "01-for前进3格成功.png": "f399ceeb80623a12f0ec798f925cd3b38c2d2681f9888ada2489821f00e88d30",
+    "06-沿路含末格全部拾取成功.png": "55641fe208201d43d335d474757780d10ca0ddd6b0dc54356c7b10f1c10585c7",
+    "08-无物品地图成功.png": "1ee20f91b352dd47b6c010dfbdce58678f37d4132cd12ddb76cf13320f204984",
+    "04-while短走廊成功.png": "6a8dffa06b0059ac5dcff21103903e674d7b9f2b7094d5df534e846d60730527",
+    "07-换图验收成功.png": "358ca86694e2a9f0bd3e84c545f2ab54c946a0c26668712426387a6497e29741",
+    "03-while长走廊成功.png": "4515c75ccda57d5e04a87e814dcc1f3cf6a202effb015e5fcd3a73a3b6b7a636",
+    "10-中文界面英文命令复测.png": "ae2c3fac40c2f8616cd00ac7adb6a0df16d226f8dcb3857a3c4efb0940e095b3",
+    "13-中文保存程序入口.png": "2db89f6dda361ab9a7a6c6bcec2ae0ebaf7dbadcd95ee9564ebc59ea1a12a5df",
+    "14-编辑区输入单步示范.png": "864bc6df1b666050374c516bf998058714586a7feac92018d5be10dfc9338235",
+    "12-中文地图导入与源码保存.png": "35236565ed845aa361fd28e5a495397029897764a212b38c26b72df1f6119212",
+    "11-中文英文模式与运行工具栏.png": "2bb3be1d014edfc86d177089a076ee7fa6b7012b917e39682c4e2130b28fc171"
+  },
+  "language_mode_followup": {
+    "date": "2026-10-30",
+    "observed": "Chrome: lang=cn, source uses move(); user reports NameError 前进",
+    "fix": "selected 中文 + en (lang=cn-en); source unchanged",
+    "verification": "official Alone world: 已完成最后一条指令",
+    "limitation": "extension file upload lacked permission; original task map must be manually reimported"
+  },
+  "student_handout": {
+    "pages": 18,
+    "minutes": 45,
+    "source": "course-design/teaching-notes/RB01-Reeborg45分钟试点/RB01-学生讲义课件.md",
+    "embedded_maps": 6,
+    "static_check": "地图包可解压且逐图等于原JSON，图与样式内嵌，学生HTML无教师完整答案",
+    "pending": "新版HTML浏览器布局、翻页下载与打印仍待实测；不绕过既有本地file浏览器限制"
+  }
+}

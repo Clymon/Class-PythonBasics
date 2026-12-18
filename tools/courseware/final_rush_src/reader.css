@@ -1,0 +1,865 @@
+/* Reading and answering share one scroll area. The practice menu lives in the type button. */
+#desk {
+  --prose:
+    "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --mono:
+    "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "PingFang SC",
+    monospace;
+  --option-bg: var(--card);
+  --option-line: var(--line);
+  --key: var(--main);
+  --key-bg: var(--soft);
+  --inline: var(--blue);
+  --negative: var(--alert);
+  font-family: var(--prose);
+}
+body:not(.pure) #desk {
+  --option-bg: #192943;
+  --option-line: #394e6b;
+  --key: #c2d9f7;
+  --key-bg: #263e5f;
+  --inline: #b7e1ff;
+  --negative: #ffcb84;
+  --title: #f6f8fc;
+  --answer: #e7eef9;
+  --sub: #b7c6dc;
+  --rule: #344661;
+  --line: #384d6d;
+  --main: #98dfff;
+  border-radius: 14px;
+  border: 1px solid #465d82;
+  background: #101c33;
+  box-shadow: 0 12px 38px #060b2152;
+  padding: clamp(18px, 2.55dvh, 32px) clamp(26px, 2.55vw, 44px);
+}
+@media (min-width: 920px) and (orientation: landscape) {
+  body:not(.pure) #play {
+    grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
+  }
+  body:not(.pure) #desk {
+    height: min(calc(100dvh - var(--top) - 7dvh), 780px);
+    margin-bottom: 1.5dvh;
+  }
+  #journey {
+    margin-left: 1.6vw;
+  }
+}
+#desk nav {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+#desk nav:not(:empty):after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+#desk nav:empty {
+  display: none;
+}
+.kindMenu {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 3px 6px 0;
+  font: 550 16px/1.5 var(--prose);
+  letter-spacing: 0.05em;
+  color: var(--main);
+  border-radius: 4px;
+}
+.kindMenu .icon {
+  opacity: 0.86;
+}
+.kindMenu:hover:not(:disabled) {
+  background: none;
+  color: var(--title);
+}
+.kindMenu:focus-visible {
+  outline-offset: 1px;
+}
+.questionDetails {
+  color: var(--sub);
+  margin-block: 8px;
+  font-size: 14px;
+}
+.questionDetails .counter {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.questionDetails .gem {
+  margin-left: 5px;
+}
+.questionDetails .frequent {
+  color: var(--gold);
+}
+.questionTools {
+  margin: 14px 0 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.questionTools button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  position: relative;
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+}
+.questionTools .marked:after {
+  top: 2px;
+  right: 2px;
+}
+#reader {
+  margin-block: clamp(12px, 2.25dvh, 24px) 0;
+}
+#reader:has(.program) {
+  margin-top: 8px;
+}
+#reader main:has(#dock) {
+  padding-bottom: 8px;
+}
+#desk h1 {
+  color: var(--title);
+  font: 550 clamp(24px, 2.05vw, 30px) / 1.56 var(--prose);
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+  margin: 0;
+}
+#desk main:not(.program) h1 {
+  text-wrap: balance;
+}
+#desk h1.lengthy {
+  font-size: clamp(22px, 1.87vw, 26px);
+}
+#desk .program h1 {
+  font-size: clamp(19px, 1.52vw, 22px);
+  line-height: 1.58;
+  margin: 0 0 6px;
+  font-weight: 500;
+}
+#desk .program > small {
+  color: var(--sub);
+  font-size: 14px;
+}
+#desk h1 code {
+  font: 500 0.97em/1.55 var(--mono);
+  color: var(--inline);
+  letter-spacing: 0;
+  white-space: pre-wrap;
+  font-variant-ligatures: none;
+}
+#desk h1 .warn {
+  white-space: nowrap;
+  color: var(--negative);
+  font-weight: 650;
+}
+/* Only source code gets syntax colours. Outputs and possible answers use neutral ink. */
+#desk .source,
+#desk .trace {
+  margin-top: clamp(14px, 2.2dvh, 22px);
+}
+#reader main:has(#dock) .code {
+  padding: clamp(12px, 1.75dvh, 20px) 18px;
+  margin: 0;
+  border-radius: 9px;
+}
+#reader .codeLine {
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 18px;
+}
+#reader .codeLine small {
+  font: 400 14px/1.6 var(--mono);
+  padding: 0;
+  text-align: left;
+  user-select: none;
+  border-right: 1px solid #63799b70;
+}
+#reader .codeLine code,
+#reader .editor :is(textarea, #nums) {
+  font: 400 clamp(17px, 1.46vw, 21px) / 1.65 var(--mono);
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+}
+#reader .codeLine code {
+  white-space: pre-wrap;
+}
+#reader .codeLine :is(.fn, .kw, .num, .str) {
+  font-weight: 500;
+}
+#reader .editor :is(textarea, #nums) {
+  font-size: clamp(16px, 1.35vw, 20px);
+}
+#reader .editor #nums {
+  user-select: none;
+}
+#reader .editorTools button:not(:disabled) {
+  font-weight: 500;
+}
+#dock {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: clamp(18px, 3dvh, 28px);
+}
+#dock:is(.wide, .compare, .fill) {
+  grid-template-columns: minmax(0, 1fr);
+}
+#dock #fill {
+  font: 500 20px/1.5 var(--mono);
+  padding: 14px 16px;
+  border: 1px solid var(--option-line);
+  background: var(--option-bg);
+  color: var(--answer);
+}
+#fill::placeholder {
+  font: 400 17px/1.6 var(--prose);
+}
+#fill:focus {
+  outline: 2px solid var(--main);
+  outline-offset: -2px;
+}
+#dock .choice {
+  --edge: var(--option-line);
+  --surface: var(--option-bg);
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 20px;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  min-height: clamp(62px, 8.6dvh, 76px);
+  padding: 12px 16px;
+  font: 400 clamp(18px, 1.52vw, 22px) / 1.5 var(--prose);
+  color: var(--answer);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  transition:
+    background-color 120ms,
+    border-color 120ms;
+}
+#dock.wide .choice {
+  min-height: clamp(53px, 7.55dvh, 66px);
+  padding-block: 10px;
+  font-size: clamp(17px, 1.45vw, 20px);
+}
+.choice .letter {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--key);
+  background: var(--key-bg);
+  font:
+    600 16px/1 system-ui,
+    sans-serif;
+  border-radius: 6px;
+}
+.choice .answer {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+#dock .choice:has(.answer.multiline) {
+  align-items: start;
+}
+.choice .answer.multiline {
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+}
+.choice .answer code {
+  color: inherit;
+  background: none;
+  font: 400 1em/1.48 var(--mono);
+  font-variant-ligatures: none;
+  white-space: pre-wrap;
+}
+#dock .choice:disabled {
+  opacity: 1;
+  transition: none;
+}
+#dock .choice:is(:focus-visible, :hover):not(:disabled) {
+  --edge: var(--main);
+  --surface: color-mix(in srgb, var(--main) 8%, var(--option-bg));
+}
+#dock .choice.selected {
+  --edge: var(--main);
+}
+#dock .choice.good {
+  --edge: var(--jade);
+}
+#dock .choice.bad {
+  --edge: var(--cinnabar);
+}
+#dock .choice:is(.good, .bad, .selected) {
+  --key-bg: var(--edge);
+  --key: var(--bg);
+  --surface: color-mix(in srgb, var(--edge) 12%, var(--option-bg));
+}
+#dock .choice > :is(b, .icon) {
+  color: var(--edge);
+  display: grid;
+  place-items: center;
+}
+#dock .choice .brush {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+#dock .choice .visuallyHidden {
+  clip-path: inset(50%);
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+/* Feedback follows the clicked answer. It doesn't reserve space or replace the question. */
+#desk #explain:not(:empty) {
+  margin-top: 16px;
+  padding: 0;
+  font: 400 16px/1.58 var(--prose);
+}
+#desk #explain .feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ink);
+  font-size: inherit;
+  margin: 0;
+  padding: 11px 0 0;
+  background: none;
+  border-top: 1px solid var(--rule);
+}
+#explain .feedback > div {
+  min-width: 0;
+  flex: 1;
+}
+#explain .feedback b {
+  color: var(--jade);
+  margin-right: 6px;
+  font: 600 1em/1.5 var(--mono);
+}
+#explain .feedback .seal {
+  color: var(--jade);
+  border: none;
+  transform: none;
+  font: 600 1em/1.5 var(--prose);
+  padding: 0;
+  margin-right: 4px;
+  vertical-align: baseline;
+}
+#explain .feedback .mistake {
+  color: var(--sub);
+}
+#explain .feedback button {
+  position: static;
+  flex: none;
+  height: 32px;
+  margin-top: -3px;
+  padding: 0 7px;
+  color: var(--main);
+  font-size: 14px;
+}
+#visual:not(:empty) {
+  margin-top: 10px;
+}
+#visual .demo {
+  color: var(--ink);
+  font-size: 16px;
+}
+#visual .demo.sequence {
+  display: flex;
+  gap: 6px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#visual .demo.sequence .row {
+  margin: 0;
+  min-width: 0;
+}
+#visual .demo small {
+  color: var(--sub);
+}
+#visual .demo .cell.light {
+  color: var(--answer);
+}
+#visual .replay {
+  top: 0;
+}
+#desk footer {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-color: var(--rule);
+}
+#desk footer > button:first-child {
+  margin-left: auto;
+  min-width: 124px;
+  height: 44px;
+  font-size: 16px;
+}
+#desk footer > .skip:first-child {
+  color: var(--sub);
+  background: none;
+  border: 0;
+  min-width: 0;
+  padding: 6px 0 6px 16px;
+  letter-spacing: 0.03em;
+  font-weight: 500;
+}
+#desk footer .skip:hover {
+  color: var(--main);
+}
+#desk footer .submitExam {
+  color: var(--main);
+  padding-inline: 0;
+}
+
+@media (min-width: 761px) {
+  #reader :is(.source, .trace) + #dock.wide {
+    gap: 8px;
+    margin-top: 16px;
+  }
+  #reader :is(.source, .trace) + #dock.wide .choice {
+    min-height: 48px;
+    padding-block: 6px;
+  }
+}
+/* Long, indented exercises keep their output choices beside the source. */
+@media (min-width: 920px) and (orientation: landscape) {
+  #reader main:has(> #dock.beside) {
+    display: grid;
+    grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+    column-gap: 14px;
+    align-items: start;
+  }
+  #reader main:has(#dock.beside) > :is(h1, #explain) {
+    grid-column: 1/-1;
+  }
+  #reader main:has(#dock.beside) .code {
+    padding: 10px 12px;
+  }
+  #reader main:has(#dock.beside) .codeLine {
+    column-gap: 10px;
+  }
+  #reader main:has(#dock.beside) .codeLine code {
+    font-size: clamp(16.5px, 1.35vw, 19px);
+    line-height: 1.5;
+  }
+  #dock.beside {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-top: clamp(14px, 2.2dvh, 22px);
+    align-self: stretch;
+  }
+  #dock.beside .choice {
+    grid-template-columns: 28px minmax(0, 1fr) 18px;
+    min-height: 48px;
+    padding: 7px 10px;
+    gap: 8px;
+    font-size: clamp(17px, 1.4vw, 20px);
+  }
+  #dock.beside .letter {
+    width: 28px;
+    height: 28px;
+  }
+  #dock.beside .brush {
+    width: 18px;
+    height: 18px;
+  }
+}
+@media (min-width: 1024px) and (orientation: landscape) {
+  #dock.compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 14px;
+  }
+  #dock.compare .choice {
+    position: relative;
+    grid-template-columns: 26px minmax(0, 1fr);
+    padding: 7px 8px;
+    gap: 8px;
+    font: 400 clamp(16px, 1.29vw, 18px) / 1.43 var(--mono);
+  }
+  #dock.compare .answer code {
+    line-height: inherit;
+  }
+  #dock.compare .letter {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
+  #dock.compare .choice > :is(.icon, b) {
+    position: absolute;
+    left: 11px;
+    top: 38px;
+  }
+}
+@media (max-width: 1150px) {
+  #reader .codeLine {
+    column-gap: 13px;
+  }
+  #dock .choice {
+    padding-inline: 13px;
+    gap: 11px;
+  }
+}
+@media (max-width: 760px) {
+  body:not(.pure) #desk,
+  .pure #desk {
+    padding: 12px 17px 14px;
+  }
+  #desk nav {
+    gap: 10px;
+  }
+  .kindMenu {
+    font-size: 15px;
+    min-height: 38px;
+  }
+  #desk h1 {
+    font-size: 21px;
+    line-height: 1.55;
+  }
+  #desk h1.lengthy {
+    font-size: 19px;
+  }
+  #desk .program h1 {
+    font-size: 18px;
+    line-height: 1.48;
+  }
+  #desk .program > small {
+    font-size: 13px;
+  }
+  #reader {
+    margin-top: 10px;
+  }
+  #reader main:has(#dock) .code {
+    padding: 12px;
+  }
+  #reader .codeLine {
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 10px;
+  }
+  #reader .codeLine small {
+    font-size: 12px;
+  }
+  #reader .codeLine code {
+    font-size: 16px;
+  }
+  #dock {
+    gap: 8px;
+    margin-top: 18px;
+  }
+  #dock.paired {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #dock .choice,
+  #dock.wide .choice {
+    font-size: 17px;
+    min-height: 54px;
+    padding: 10px;
+    grid-template-columns: 26px minmax(0, 1fr) 18px;
+    gap: 8px;
+  }
+  #reader :is(.source, .trace) + #dock:is(.wide, .paired) {
+    margin-top: 12px;
+  }
+  #reader main:has(#dock:is(.wide, .paired, .beside)) .code {
+    padding-block: 9px;
+  }
+  #reader main:has(#dock:is(.wide, .paired, .beside)) .codeLine code {
+    line-height: 1.54;
+  }
+  #reader :is(.source, .trace) + #dock:is(.wide, .paired) .choice {
+    min-height: 46px;
+    padding-block: 7px;
+  }
+  .choice .letter {
+    width: 26px;
+    height: 27px;
+    font-size: 14px;
+  }
+  #dock .choice .brush {
+    width: 18px;
+    height: 18px;
+  }
+  #dock #fill {
+    font-size: 18px;
+    padding: 12px;
+  }
+  #desk #explain:not(:empty) {
+    font-size: 15px;
+    margin-top: 12px;
+  }
+  #desk #explain .feedback {
+    gap: 4px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+  }
+  #explain .feedback button {
+    font-size: 13px;
+    padding-inline: 4px;
+  }
+  #visual .demo {
+    font-size: 15px;
+  }
+  #desk footer {
+    margin-top: 6px;
+    padding-top: 9px;
+  }
+}
+@media (max-width: 379px) {
+  #dock .choice,
+  #dock.wide .choice {
+    padding: 8px;
+    gap: 6px;
+    font-size: 16px;
+  }
+  #dock.short .choice {
+    grid-template-columns: 24px minmax(0, 1fr);
+    position: relative;
+    padding-right: 24px;
+  }
+  #dock.short .choice > :is(.icon, b) {
+    position: absolute;
+    right: 4px;
+  }
+  #desk .program h1 {
+    font-size: 17px;
+  }
+  #reader .codeLine code {
+    font-size: 15.5px;
+  }
+}
+@media (max-height: 680px) {
+  body:not(.pure) #desk,
+  .pure #desk {
+    padding-block: 8px;
+  }
+  #reader {
+    margin-top: 4px;
+  }
+  .kindMenu {
+    min-height: 32px;
+    padding-block: 3px;
+  }
+  #desk .source,
+  #desk .trace,
+  #dock {
+    margin-top: 12px;
+  }
+  #reader main:has(#dock) .code {
+    padding-block: 8px;
+  }
+  #dock .choice,
+  #dock.wide .choice {
+    min-height: 46px;
+    padding-block: 6px;
+  }
+  #desk footer {
+    margin-top: 4px;
+    padding-top: 5px;
+  }
+  #desk footer > button:first-child {
+    height: 37px;
+  }
+}
+
+/* The verdict stays outside the scrollable question, even on a long listing. */
+#desk footer:has(.verdict) {
+  --stamp-ink: var(--jade);
+  --stamp-paper: var(--panel);
+  border-color: color-mix(in srgb, var(--stamp-ink) 52%, var(--rule));
+}
+#desk footer:has(.verdict.incorrect) {
+  --stamp-ink: var(--cinnabar);
+}
+#desk footer:has(.verdict) > button:first-child {
+  margin-left: 0;
+}
+.verdict {
+  position: relative;
+  z-index: 3;
+  display: block;
+  flex: none;
+  margin: 0 auto 0 2px;
+  width: 112px;
+  aspect-ratio: 140/54;
+  color: var(--stamp-ink);
+  pointer-events: none;
+  user-select: none;
+  transform: rotate(-4deg);
+}
+body:not(.pure) .verdict.correct {
+  --stamp-ink: #61f4bc;
+  --stamp-paper: #092f2e;
+}
+body:not(.pure) .verdict.incorrect {
+  --stamp-ink: #ff8977;
+  --stamp-paper: #391924;
+}
+.verdict svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.verdict text {
+  font:
+    900 34px "Kaiti SC",
+    STKaiti,
+    KaiTi,
+    "Songti SC",
+    "Noto Serif CJK SC",
+    serif;
+  letter-spacing: 2px;
+  stroke-linejoin: round;
+}
+#desk footer :is(.tryAgain, .manualNext) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--answer);
+  font: 500 16px/1.4 var(--prose);
+  border: 1px solid var(--option-line);
+  background: var(--option-bg);
+  padding: 0 15px;
+  height: 42px;
+  border-radius: 6px;
+}
+#desk footer :is(.tryAgain, .manualNext):hover {
+  border-color: var(--main);
+}
+#explain .feedback .pickedAnswer {
+  color: var(--cinnabar);
+  font-weight: 600;
+  margin-right: 8px;
+}
+#desk #explain .feedback.bad {
+  border-top-color: color-mix(in srgb, var(--cinnabar) 50%, var(--rule));
+}
+#dock:has(+ #explain .bad) #fill {
+  border-color: var(--cinnabar);
+  color: var(--cinnabar);
+}
+#dock:has(+ #explain .good) #fill {
+  border-color: var(--jade);
+  color: var(--jade);
+}
+@media (max-width: 760px) {
+  #desk footer:has(.verdict) {
+    gap: 8px;
+  }
+  .verdict {
+    width: 98px;
+  }
+  #desk footer:has(.verdict) > button:first-child {
+    min-width: 106px;
+    padding-inline: 10px;
+  }
+  #desk footer :is(.tryAgain, .manualNext) {
+    font-size: 15px;
+    padding: 0 11px;
+    gap: 4px;
+  }
+}
+@media (max-width: 379px) {
+  .verdict {
+    width: 84px;
+  }
+  #desk footer:has(.verdict) > button:first-child {
+    min-width: 92px;
+    padding-inline: 8px;
+    font-size: 15px;
+  }
+  #desk footer :is(.tryAgain, .manualNext) {
+    padding: 0 8px;
+    font-size: 14px;
+  }
+  #desk footer .tryAgain .icon {
+    display: none;
+  }
+}
+@media (max-height: 680px) {
+  .verdict {
+    max-width: 94px;
+  }
+  #desk footer :is(.tryAgain, .manualNext) {
+    height: 37px;
+  }
+}
+/* A short press and rebound, then the same mark travels to the footer. */
+@media (prefers-reduced-motion: no-preference) {
+  .verdict.stamping {
+    --at-answer: translate(var(--stamp-x), var(--stamp-y)) rotate(-9deg);
+    animation: stampPress 970ms cubic-bezier(0.22, 0.64, 0.25, 1);
+  }
+  .verdict.stamping::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 2px solid;
+    border-radius: 7px;
+    opacity: 0;
+    animation: inkRipple 430ms ease-out 104ms;
+  }
+  .pendingNext {
+    position: relative;
+  }
+  .pendingNext::after {
+    content: "";
+    position: absolute;
+    left: 9px;
+    right: 9px;
+    bottom: 3px;
+    border-radius: 3px;
+    height: 3px;
+    background: currentColor;
+    opacity: 0.65;
+    transform-origin: left;
+    animation: nextWait var(--advance-delay) linear both;
+  }
+}
+@keyframes stampPress {
+  0% {
+    transform: var(--at-answer) scale(calc(var(--stamp-scale) * 1.45));
+    opacity: 0;
+    animation-timing-function: ease-in;
+  }
+  7% {
+    opacity: 1;
+  }
+  13% {
+    transform: var(--at-answer) scale(calc(var(--stamp-scale) * 0.92));
+  }
+  20% {
+    transform: var(--at-answer) scale(calc(var(--stamp-scale) * 1.035));
+  }
+  28%,
+  67% {
+    transform: var(--at-answer) scale(var(--stamp-scale));
+    filter: drop-shadow(0 6px 8px #030a1e66)
+      drop-shadow(0 0 5px color-mix(in srgb, currentColor 34%, transparent));
+    animation-timing-function: cubic-bezier(0.48, 0, 0.2, 1);
+  }
+  100% {
+    transform: translate(0, 0) rotate(-4deg) scale(1);
+  }
+}
+@keyframes inkRipple {
+  0% {
+    transform: scale(0.99);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.28, 1.56);
+    opacity: 0;
+  }
+}
+@keyframes nextWait {
+  to {
+    transform: scaleX(0);
+  }
+}

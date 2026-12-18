@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-05",
+  "generator": "built-in image_gen",
+  "prompt": "Use case: identity-preserve. Asset type: game sprite action strip for an existing Python classroom game. Input image is the exact approved DeepSeek whale-girl with an upside-down EMPTY stainless-steel washbasin helmet and a wooden rice paddle. Preserve her blue gradient long hair, whale fins and tail, blue-and-white maid outfit, face and 2.5-head chibi proportions.\nCreate ONE horizontal sprite strip with EXACTLY FOUR separate full-body frames, ordered left to right, of her walking toward screen RIGHT. All four frames show the same right-facing three-quarter/side view under a fixed elevated game camera, around 49 degrees looking down; no camera rotation across the frames. Four phases: left foot forward, feet passing, right foot forward, feet passing. Natural small arm movement holding the wooden paddle, hair/tail follow gently. Identical character scale and grounded foot baseline in every cell. Each figure occupies its own equal-width quarter with ample transparent gap, nothing overlaps adjacent cells. Full feet, helmet and tail visible. Clean simplified cel shaded non-pixel game art readable at 64px tall. No floor, no cast shadow, no platform, no glow, no text or numbers, no grid borders, no extra props. Real transparent background. Make an evenly spaced 4-column, 1-row strip, wide landscape canvas.",
+  "input": "assets/codecombat/DeepSeek素材/03-钢盆头盔与饭勺.png",
+  "file": "右向行走四帧_v1.png",
+  "status": "generated; needs runtime baseline and animation verification"
+}

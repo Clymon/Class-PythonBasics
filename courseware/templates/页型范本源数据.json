@@ -1,0 +1,465 @@
+[
+  {
+    "id": "s01-file",
+    "lesson": 1,
+    "type": "example",
+    "title": "让第一张回执出现在屏幕上",
+    "minutes": 2,
+    "body": "把活动名和报名人写进print，保存receipt_v1.py，再运行当前文件。",
+    "code": "print(\"活动：编程交流\")\nprint(\"报名人：小林\")",
+    "requirements": [
+      "R02",
+      "R03",
+      "R08"
+    ],
+    "execution": "exec",
+    "problem": "环境已就绪；先用最少两行代码生成一张真实回执。",
+    "evidence": "活动：编程交流\n报名人：小林",
+    "task": "代码中哪一段文字对应屏幕上的报名人？",
+    "programming": {
+      "layout": "code-output",
+      "transcript": [
+        {
+          "kind": "output",
+          "text": "活动：编程交流",
+          "line": 1
+        },
+        {
+          "kind": "output",
+          "text": "报名人：小林",
+          "line": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "s01-input",
+    "lesson": 2,
+    "type": "example",
+    "title": "让报名者在运行窗口填写姓名",
+    "minutes": 2,
+    "body": "把固定的name值换成input；程序先等待输入，回车后将文字绑定给name，再输出。",
+    "code": "name = input(\"报名人：\")\nprint(\"报名人：\", name)",
+    "requirements": [
+      "R08",
+      "R11"
+    ],
+    "execution": "exec",
+    "problem": "让报名者在运行窗口填写姓名",
+    "evidence": "输入小林 → 报名人： 小林",
+    "task": "程序停在提示处时，下一步应输入还是修改代码？",
+    "programming": {
+      "layout": "execution",
+      "steps": [
+        {
+          "label": "① 显示提示，等待键盘输入",
+          "code": "name = input(\"报名人：\")\nprint(\"报名人：\", name)",
+          "active": 1,
+          "variables": {
+            "name": "尚未绑定"
+          },
+          "transcript": [
+            {
+              "kind": "prompt",
+              "text": "报名人："
+            }
+          ]
+        },
+        {
+          "label": "② 输入并回车，完成本次绑定",
+          "code": "name = input(\"报名人：\")\nprint(\"报名人：\", name)",
+          "active": 1,
+          "variables": {
+            "name": "\"小林\""
+          },
+          "transcript": [
+            {
+              "kind": "prompt",
+              "text": "报名人："
+            },
+            {
+              "kind": "input",
+              "text": "小林"
+            }
+          ]
+        },
+        {
+          "label": "③ 读取本次姓名，生成回执字段",
+          "code": "name = input(\"报名人：\")\nprint(\"报名人：\", name)",
+          "active": 2,
+          "variables": {
+            "name": "\"小林\""
+          },
+          "transcript": [
+            {
+              "kind": "output",
+              "text": "报名人： 小林"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "s01-swap",
+    "lesson": 2,
+    "type": "example",
+    "title": "两组人数录反了，怎样交换而不丢数据？",
+    "minutes": 2,
+    "body": "先试连续赋值，看旧a怎样丢失；再用a,b=b,a，先取得右侧旧值，再依次绑定。",
+    "code": "a, b = (3, 5)\na, b = b, a\nprint(a, b)",
+    "requirements": [
+      "R12"
+    ],
+    "execution": "exec",
+    "problem": "两组人数录反了，怎样交换而不丢数据？",
+    "evidence": "5 3",
+    "task": "为什么左边得到5、5，右边才能保留两个原人数？",
+    "programming": {
+      "layout": "comparison",
+      "before": {
+        "label": "逐句覆盖：A组旧值丢失",
+        "code": "a, b = (3, 5)\na = b\nb = a\nprint(a, b)",
+        "output": "5 5"
+      },
+      "after": {
+        "label": "先取右侧旧值，再交换",
+        "code": "a, b = (3, 5)\na, b = b, a\nprint(a, b)",
+        "output": "5 3"
+      },
+      "changed": [
+        2
+      ]
+    }
+  },
+  {
+    "id": "s01-syntax-debug",
+    "lesson": 1,
+    "type": "example",
+    "title": "回执没打印出来，先读哪一条报错？",
+    "minutes": 1,
+    "body": "把name错写成2name会触发SyntaxError。按“类型→行号→名称写法”检查，再重跑。",
+    "code": "# 输出报名人\nname = \"小林\"\nprint(name)",
+    "requirements": [
+      "R04",
+      "R05",
+      "R21"
+    ],
+    "execution": "exec",
+    "problem": "已比较合法与非法名称；现在在真实报错中找到阻止回执运行的位置。",
+    "evidence": "小林",
+    "task": "从错误行指出要改的名称，修复后输出什么？",
+    "programming": {
+      "layout": "debug",
+      "steps": [
+        {
+          "label": "① 运行失败：读类型与行号",
+          "code": "# 输出报名人\n2name = \"小林\"\nprint(2name)",
+          "active": 2,
+          "variables": {},
+          "transcript": [
+            {
+              "kind": "error",
+              "text": "File \"receipt_v1.py\", line 2\n    2name = \"小林\"\n    ^\nSyntaxError: invalid decimal literal"
+            }
+          ]
+        },
+        {
+          "label": "② 数字不能开头，两处名称同时修正",
+          "code": "# 输出报名人\n2name = \"小林\"\nprint(2name)",
+          "active": 2,
+          "variables": {},
+          "transcript": [
+            {
+              "kind": "error",
+              "text": "2name → name\n赋值处与读取处保持一致"
+            }
+          ]
+        },
+        {
+          "label": "③ 保留用途注释，重跑验证",
+          "code": "# 输出报名人\nname = \"小林\"\nprint(name)",
+          "active": 3,
+          "variables": {},
+          "transcript": [
+            {
+              "kind": "output",
+              "text": "小林"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "s01-final",
+    "lesson": 4,
+    "type": "practice",
+    "title": "独立交付：为另一场活动生成回执",
+    "minutes": 11,
+    "body": "从空白final.py编写同类程序：昵称与两组整数输入，显示总人数与比较，交换两组值，并保存摘要。",
+    "code": "",
+    "requirements": [
+      "R08",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R19",
+      "R22"
+    ],
+    "execution": "exec",
+    "problem": "独立交付：为另一场活动生成回执",
+    "evidence": "A：小林、3、5 → 总人数8、False、5 3\nB：小周、8、2 → 总人数10、True、2 8",
+    "task": "T05提交final.py、result.txt、A/B两轮证据；另保留T02四赋值和T04名单实验。",
+    "programming": {
+      "layout": "independent",
+      "checks": [
+        "不改代码完成两组输入",
+        "统计与交换正确",
+        "文件与最后一轮一致",
+        "解释四赋值及名单变化"
+      ]
+    }
+  },
+  {
+    "id": "s01-overview",
+    "lesson": 1,
+    "type": "concept",
+    "title": "我们为什么用Python做这件事？",
+    "minutes": 2,
+    "body": "刚才几行代码完成了重复输出；Python语法简洁、可移植、库丰富，可用于自动化、Web和数据处理。\nGuido van Rossum于1989年开始设计Python，1991年公开发布；本课使用Python 3。",
+    "code": "",
+    "requirements": [
+      "R01"
+    ],
+    "execution": "exec",
+    "problem": "已经亲手运行和修改Python程序；再用这段经历理解语言特点、应用与版本选择。",
+    "evidence": "Python 3用于本课；Python 2作历史对照。",
+    "task": "从回执程序指出一个“以后还能替我们重复做”的任务。",
+    "knowledge": {
+      "kind": "timeline",
+      "events": [
+        {
+          "date": "1989",
+          "label": "开始设计"
+        },
+        {
+          "date": "1991",
+          "label": "首个公开版本"
+        },
+        {
+          "date": "Python 3",
+          "label": "本课使用版本"
+        }
+      ]
+    }
+  },
+  {
+    "id": "s01-execution-model",
+    "lesson": 1,
+    "type": "concept",
+    "title": "按下运行后，是谁在执行回执代码？",
+    "minutes": 1,
+    "body": "刚才PyCharm调用了Python解释器。本课CPython把源代码编译成字节码，再执行并显示结果。\nIDLE/IPython提供交互窗口；PyCharm/VS Code帮助编辑，不能代替解释器。",
+    "code": "",
+    "requirements": [
+      "R03",
+      "R02"
+    ],
+    "execution": "exec",
+    "problem": "同一计算已经以两种方式运行；现在回看编辑器、解释器和输出窗口各做了什么。",
+    "evidence": ".py源代码 → 字节码 → CPython执行 → 回执输出",
+    "task": "用刚才的运行过程指出编辑器、解释器和输出各在哪里。",
+    "knowledge": {
+      "kind": "flow",
+      "steps": [
+        "回执.py文件",
+        "编译为字节码",
+        "CPython执行",
+        "显示回执"
+      ]
+    }
+  },
+  {
+    "id": "s01-names",
+    "lesson": 1,
+    "type": "concept",
+    "title": "这个名称为什么不能叫2name或class？",
+    "minutes": 1,
+    "body": "给回执字段命名时，本课用字母、数字与下划线，数字不能开头，大小写有别。\nclass等关键字不能作变量名；print是内置名称。用name或student_name表达字段用途。",
+    "code": "",
+    "requirements": [
+      "R04",
+      "R11",
+      "R21"
+    ],
+    "execution": "exec",
+    "problem": "姓名复用依靠name；如果自选名称不合法，回执为什么连运行都不能开始？",
+    "evidence": "name：报名人的名称\n\"name\"：引号中的文字",
+    "task": "比较print(name)和print(\"name\")各会显示什么。",
+    "knowledge": {
+      "kind": "rules",
+      "headers": [
+        "回执字段名称",
+        "是否可用",
+        "原因"
+      ],
+      "rows": [
+        [
+          "student_name",
+          "可用",
+          "小写加下划线，能看出用途"
+        ],
+        [
+          "2name",
+          "不可用",
+          "数字不能开头"
+        ],
+        [
+          "class",
+          "不可用",
+          "属于Python关键字"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "s01-indent-concept",
+    "lesson": 3,
+    "type": "concept",
+    "title": "哪些打印必须在文件打开期间完成？",
+    "minutes": 1,
+    "body": "用with管理打开的文件，结束代码块时自动关闭；as f把文件绑定到f。\n块内print前4空格，表示属于这次文件操作；参数续行的对齐不表示新代码块。",
+    "code": "",
+    "requirements": [
+      "R06",
+      "R10"
+    ],
+    "execution": "exec",
+    "problem": "手动open/close容易漏掉关闭；with用代码块界定文件使用期间，必须理解缩进的归属。",
+    "evidence": "file=f的print属于with块；顶层语句从行首写，空行可分隔逻辑段。",
+    "task": "指出哪一行真正写入文件，为什么它需要在with块内。",
+    "knowledge": {
+      "kind": "structure",
+      "code": "path = \"result.txt\"\nwith open(path, \"w\",\n          encoding=\"utf-8\") as f:\n    print(\"报名成功\", file=f)",
+      "indent_line": 4,
+      "annotations": [
+        "with：管理打开的文件",
+        "参数续行：对齐实参",
+        "4空格：块内写入语句"
+      ]
+    }
+  },
+  {
+    "id": "s01-garbage-collection",
+    "lesson": 4,
+    "type": "concept",
+    "title": "名单没人能访问时，才谈自动回收",
+    "minutes": 2,
+    "body": "只有对象不再可达时才可能被回收；删除一个名称，并不等于所有引用都消失。\nCPython通常使用引用计数并辅以循环垃圾检测；不同实现可延迟回收。",
+    "code": "",
+    "requirements": [
+      "R18"
+    ],
+    "execution": "exec",
+    "problem": "名单没人能访问时，才谈自动回收",
+    "evidence": "两处引用 → 删names仍有backup → 再删backup，本例名称引用消失",
+    "task": "联系V3：为什么文件要用with或close确定关闭，而不等着自动回收？",
+    "knowledge": {
+      "kind": "references",
+      "value": "名单 [小林]",
+      "stages": [
+        {
+          "label": "① 共享同一名单",
+          "names": [
+            "names",
+            "backup"
+          ],
+          "object": "对象 L1"
+        },
+        {
+          "label": "② del names",
+          "names": [
+            "backup"
+          ],
+          "object": "对象 L1"
+        },
+        {
+          "label": "③ del backup",
+          "names": [],
+          "object": "对象 L1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "s01-zen",
+    "lesson": 3,
+    "type": "concept",
+    "title": "明天再改这张回执，怎样找得到代码？",
+    "minutes": 1,
+    "body": "“可读性很重要”：给输入、统计、保存段写用途注释，名称表达字段含义，缩进统一。\n“显式优于隐式”：人数明确转换，保留每次验证结果。",
+    "code": "",
+    "requirements": [
+      "R05",
+      "R21"
+    ],
+    "execution": "exec",
+    "problem": "明天再改这张回执，怎样找得到代码？",
+    "evidence": "维护清单：字段名称、#注释、缩进、转换、复测。",
+    "task": "在V3中指出一处能帮助明天维护的写法。",
+    "knowledge": {
+      "kind": "principles"
+    }
+  },
+  {
+    "id": "s01-ai-ethics",
+    "lesson": 4,
+    "type": "concept",
+    "title": "交付回执前，谁为代码和数据负责？",
+    "minutes": 2,
+    "body": "之前候选程序把人数拼成23，说明模型建议仍须作者读懂、修改并验证。\n认识《刑法》中保护计算机信息系统的相关规定；课堂用虚构名单，只操作授权环境。",
+    "code": "",
+    "requirements": [
+      "R20",
+      "R21"
+    ],
+    "execution": "exec",
+    "problem": "交付回执前，谁为代码和数据负责？",
+    "evidence": "可以：虚构昵称、自己的项目文件\n先核实：外部代码来源、系统授权、数据使用范围",
+    "task": "真实同学联系方式是否适合直接交给外部模型试程序？说明先核实什么。",
+    "knowledge": {
+      "kind": "boundary",
+      "steps": [
+        "接收代码建议",
+        "用真实测试核验",
+        "本人负责交付"
+      ]
+    }
+  },
+  {
+    "id": "s01-three-summary",
+    "lesson": 3,
+    "type": "summary",
+    "title": "V3完成：一张可以保存和维护的回执",
+    "minutes": 2,
+    "body": "屏幕结果写入文件 → 续行组织长调用 → 缩进标明操作归属 → 标签与换行便于阅读 → 注释便于维护。",
+    "code": "",
+    "requirements": [
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R21"
+    ],
+    "execution": "exec",
+    "problem": "V3已经算对、排好、保存；交付前还要解释多个名称指向同一份数据时的行为。",
+    "evidence": "接下来：多人维护同一份报名名单，为什么改一个名称，另一个也变？",
+    "task": "保存V3；下一节用名单变化解释变量与对象。"
+  }
+]

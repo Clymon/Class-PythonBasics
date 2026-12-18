@@ -1,0 +1,6 @@
+#reader{margin:0 0 0 auto;width:min(800px,95vw);height:100vh;max-height:none;padding:30px;background:#f6f4ef;color:#111315;font:22px/1.6 "PingFang SC",sans-serif}
+#reader form{float:right}#reader button{padding:10px;cursor:pointer;font-size:20px;border:0}
+#reader .jump{background:none;display:block;width:100%;text-align:left;border-top:1px solid #11131530}#reader b{color:#ab3412;margin-right:15px}
+#reader .py{background:#15181e;color:#fff;padding:15px;white-space:pre-wrap;font-size:18px}
+#reader .line{display:block}#reader .tok-k,#reader .tok-b{color:#ff9365}#reader .tok-s{color:#b6da99}#reader .tok-n{color:#98ceff}
+#reader::backdrop{background:#15181eb0}

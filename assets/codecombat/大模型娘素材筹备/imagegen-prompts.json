@@ -1,0 +1,1411 @@
+{
+  "title": "CodeCombat大模型娘ImageGen素材提示词",
+  "created": "2026-11-04",
+  "status": "research_and_prompts_only",
+  "generator": "内置image_gen，尚未调用",
+  "instructions": "这是规划数据，不是API参数原样请求。逐项读取prompt和transparent_background调用工具；suggested_size为构图目标而非内置工具参数。required_reference_ids须先生成或查看具体原图再转为实际引用；禁止把ID或网页URL当作图片已附加。源图未核的候选先做新设计草图。",
+  "assets": [
+    {
+      "id": "hero-deepseek-sheet",
+      "name": "DeepSeek鲸鱼娘定型图",
+      "category": "character_reference_sheet",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1536x1024",
+      "transparent_background": false,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [
+        "https://treapgogo.github.io/deepseek-whale-girl/",
+        "https://github.com/xiaoweigen/deepseek-dafeiyu-assets"
+      ],
+      "required_reference_ids": [
+        "selected-source-deepseek"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: character_reference_sheet\nPrimary request: 为同一个角色绘制正面、左侧、背面三视图，分开摆放，比例一致，不是动画精灵表。蓝色渐变长发、鲸鳍耳和大鲸尾、蓝白围裙冒险服。鲸尾收拢在侧后方，蓝瞳，圆润且略带傲娇的神情。必须以选定社区鲸鱼娘参考图校准，不替换为普通人鱼。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 不包含文字、按钮、表单、进度条或关卡编号；UI由代码叠加。\n本次用户设定：好伙伴是普通蓝色小鲸鱼；喜欢大白米饭，常备银灰卷边不锈钢盆。当前只画鲸鱼娘本人，基础款露出头鳍不戴盆；全身设定图把空不锈钢盆作为旁列道具，头像不强行塞入盆或伙伴。小鲸鱼与戴盆头盔另有独立素材。"
+    },
+    {
+      "id": "hero-deepseek-portrait",
+      "name": "DeepSeek鲸鱼娘头像",
+      "category": "portrait",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [
+        "https://treapgogo.github.io/deepseek-whale-girl/",
+        "https://github.com/xiaoweigen/deepseek-dafeiyu-assets"
+      ],
+      "required_reference_ids": [
+        "hero-deepseek-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: portrait\nPrimary request: 使用已定型角色，绘制单个头肩头像，脸部占画面约70%，表情自然，配件完整。蓝色渐变长发、鲸鳍耳和大鲸尾、蓝白围裙冒险服。鲸尾收拢在侧后方，蓝瞳，圆润且略带傲娇的神情。必须以选定社区鲸鱼娘参考图校准，不替换为普通人鱼。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。\n本次用户设定：好伙伴是普通蓝色小鲸鱼；喜欢大白米饭，常备银灰卷边不锈钢盆。当前只画鲸鱼娘本人，基础款露出头鳍不戴盆；全身设定图把空不锈钢盆作为旁列道具，头像不强行塞入盆或伙伴。小鲸鱼与戴盆头盔另有独立素材。"
+    },
+    {
+      "id": "hero-deepseek-idle-east",
+      "name": "DeepSeek鲸鱼娘右向待机母帧",
+      "category": "game_sprite",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [
+        "https://treapgogo.github.io/deepseek-whale-girl/",
+        "https://github.com/xiaoweigen/deepseek-dafeiyu-assets"
+      ],
+      "required_reference_ids": [
+        "hero-deepseek-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: game_sprite\nPrimary request: 单个完整站姿角色，朝画面右侧，略俯视约48.59度，无透视缩小，两脚落在同一地面。脚底预留对齐空间，头顶留气泡空间。保持参考角色脸、发型、服装与色板。蓝色渐变长发、鲸鳍耳和大鲸尾、蓝白围裙冒险服。鲸尾收拢在侧后方，蓝瞳，圆润且略带傲娇的神情。必须以选定社区鲸鱼娘参考图校准，不替换为普通人鱼。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。\n本次用户设定：好伙伴是普通蓝色小鲸鱼；喜欢大白米饭，常备银灰卷边不锈钢盆。当前只画鲸鱼娘本人，基础款露出头鳍不戴盆；全身设定图把空不锈钢盆作为旁列道具，头像不强行塞入盆或伙伴。小鲸鱼与戴盆头盔另有独立素材。"
+    },
+    {
+      "id": "hero-gpt-sheet",
+      "name": "GPT白龙娘候选定型图",
+      "category": "character_reference_sheet",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1536x1024",
+      "transparent_background": false,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [
+        "https://www.pixiv.net/artworks/148186519",
+        "https://github.com/ShokouP/dsh-tea-party-mode"
+      ],
+      "required_reference_ids": [
+        "selected-source-gpt"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: character_reference_sheet\nPrimary request: 为同一个角色绘制正面、左侧、背面三视图，分开摆放，比例一致，不是动画精灵表。白发、小龙角和短龙尾、白紫短披风、抽象环结饰件，开朗表情。这是待原图核实的社区版本游戏改装，不画官方Logo。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 不包含文字、按钮、表单、进度条或关卡编号；UI由代码叠加。"
+    },
+    {
+      "id": "hero-gpt-portrait",
+      "name": "GPT白龙娘候选头像",
+      "category": "portrait",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [
+        "https://www.pixiv.net/artworks/148186519",
+        "https://github.com/ShokouP/dsh-tea-party-mode"
+      ],
+      "required_reference_ids": [
+        "hero-gpt-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: portrait\nPrimary request: 使用已定型角色，绘制单个头肩头像，脸部占画面约70%，表情自然，配件完整。白发、小龙角和短龙尾、白紫短披风、抽象环结饰件，开朗表情。这是待原图核实的社区版本游戏改装，不画官方Logo。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "hero-gpt-idle-east",
+      "name": "GPT白龙娘候选右向待机母帧",
+      "category": "game_sprite",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [
+        "https://www.pixiv.net/artworks/148186519",
+        "https://github.com/ShokouP/dsh-tea-party-mode"
+      ],
+      "required_reference_ids": [
+        "hero-gpt-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: game_sprite\nPrimary request: 单个完整站姿角色，朝画面右侧，略俯视约48.59度，无透视缩小，两脚落在同一地面。脚底预留对齐空间，头顶留气泡空间。保持参考角色脸、发型、服装与色板。白发、小龙角和短龙尾、白紫短披风、抽象环结饰件，开朗表情。这是待原图核实的社区版本游戏改装，不画官方Logo。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "hero-claude-sheet",
+      "name": "Claude娘候选定型图",
+      "category": "character_reference_sheet",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1536x1024",
+      "transparent_background": false,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [
+        "https://www.pixiv.net/artworks/148186519"
+      ],
+      "required_reference_ids": [
+        "selected-source-claude"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: character_reference_sheet\nPrimary request: 为同一个角色绘制正面、左侧、背面三视图，分开摆放，比例一致，不是动画精灵表。铜橙头发、奶油色学者冒险服、放射花饰、短斗篷，温和认真表情。携带书包，服装细节待选定作者原图校准。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 不包含文字、按钮、表单、进度条或关卡编号；UI由代码叠加。"
+    },
+    {
+      "id": "hero-claude-portrait",
+      "name": "Claude娘候选头像",
+      "category": "portrait",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [
+        "https://www.pixiv.net/artworks/148186519"
+      ],
+      "required_reference_ids": [
+        "hero-claude-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: portrait\nPrimary request: 使用已定型角色，绘制单个头肩头像，脸部占画面约70%，表情自然，配件完整。铜橙头发、奶油色学者冒险服、放射花饰、短斗篷，温和认真表情。携带书包，服装细节待选定作者原图校准。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "hero-claude-idle-east",
+      "name": "Claude娘候选右向待机母帧",
+      "category": "game_sprite",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [
+        "https://www.pixiv.net/artworks/148186519"
+      ],
+      "required_reference_ids": [
+        "hero-claude-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: game_sprite\nPrimary request: 单个完整站姿角色，朝画面右侧，略俯视约48.59度，无透视缩小，两脚落在同一地面。脚底预留对齐空间，头顶留气泡空间。保持参考角色脸、发型、服装与色板。铜橙头发、奶油色学者冒险服、放射花饰、短斗篷，温和认真表情。携带书包，服装细节待选定作者原图校准。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "hero-glm-sheet",
+      "name": "GLM娘原创候选定型图",
+      "category": "character_reference_sheet",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1536x1024",
+      "transparent_background": false,
+      "reference_status": "已查看GLM视频35秒采集图，采用无狐耳黑白裙装版本",
+      "source_urls": [
+        "https://github.com/zai-org/GLM-4.5"
+      ],
+      "required_reference_ids": [
+        "selected-source-glm"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: character_reference_sheet\nPrimary request: 为同一个角色绘制正面、左侧、背面三视图，分开摆放，比例一致，不是动画精灵表。本次实际查看采集图后选定的社区版本：黑色长发、无动物耳朵、黑白裙装、白色发带、蓝色钻饰和书本，专注的工匠气质。此造型不声称为官方或唯一社区人设。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 不包含文字、按钮、表单、进度条或关卡编号；UI由代码叠加。"
+    },
+    {
+      "id": "hero-glm-portrait",
+      "name": "GLM娘原创候选头像",
+      "category": "portrait",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "已查看GLM视频35秒采集图，采用无狐耳黑白裙装版本",
+      "source_urls": [
+        "https://github.com/zai-org/GLM-4.5"
+      ],
+      "required_reference_ids": [
+        "hero-glm-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: portrait\nPrimary request: 使用已定型角色，绘制单个头肩头像，脸部占画面约70%，表情自然，配件完整。本次实际查看采集图后选定的社区版本：黑色长发、无动物耳朵、黑白裙装、白色发带、蓝色钻饰和书本，专注的工匠气质。此造型不声称为官方或唯一社区人设。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "hero-glm-idle-east",
+      "name": "GLM娘原创候选右向待机母帧",
+      "category": "game_sprite",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "已查看GLM视频35秒采集图，采用无狐耳黑白裙装版本",
+      "source_urls": [
+        "https://github.com/zai-org/GLM-4.5"
+      ],
+      "required_reference_ids": [
+        "hero-glm-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: game_sprite\nPrimary request: 单个完整站姿角色，朝画面右侧，略俯视约48.59度，无透视缩小，两脚落在同一地面。脚底预留对齐空间，头顶留气泡空间。保持参考角色脸、发型、服装与色板。本次实际查看采集图后选定的社区版本：黑色长发、无动物耳朵、黑白裙装、白色发带、蓝色钻饰和书本，专注的工匠气质。此造型不声称为官方或唯一社区人设。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "hero-kimi-sheet",
+      "name": "Kimi娘候选定型图",
+      "category": "character_reference_sheet",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1536x1024",
+      "transparent_background": false,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [
+        "https://www.pixiv.net/artworks/148186519",
+        "https://www.moonshot.ai/en"
+      ],
+      "required_reference_ids": [
+        "selected-source-kimi"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: character_reference_sheet\nPrimary request: 为同一个角色绘制正面、左侧、背面三视图，分开摆放，比例一致，不是动画精灵表。银白长发、月牙饰件、月纹档案员短披风、卷轴包，聪慧好奇表情。此造型为待原图校对的同人转译，不能用品牌手册替代角色参考。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 不包含文字、按钮、表单、进度条或关卡编号；UI由代码叠加。"
+    },
+    {
+      "id": "hero-kimi-portrait",
+      "name": "Kimi娘候选头像",
+      "category": "portrait",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [
+        "https://www.pixiv.net/artworks/148186519",
+        "https://www.moonshot.ai/en"
+      ],
+      "required_reference_ids": [
+        "hero-kimi-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: portrait\nPrimary request: 使用已定型角色，绘制单个头肩头像，脸部占画面约70%，表情自然，配件完整。银白长发、月牙饰件、月纹档案员短披风、卷轴包，聪慧好奇表情。此造型为待原图校对的同人转译，不能用品牌手册替代角色参考。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "hero-kimi-idle-east",
+      "name": "Kimi娘候选右向待机母帧",
+      "category": "game_sprite",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [
+        "https://www.pixiv.net/artworks/148186519",
+        "https://www.moonshot.ai/en"
+      ],
+      "required_reference_ids": [
+        "hero-kimi-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: game_sprite\nPrimary request: 单个完整站姿角色，朝画面右侧，略俯视约48.59度，无透视缩小，两脚落在同一地面。脚底预留对齐空间，头顶留气泡空间。保持参考角色脸、发型、服装与色板。银白长发、月牙饰件、月纹档案员短披风、卷轴包，聪慧好奇表情。此造型为待原图校对的同人转译，不能用品牌手册替代角色参考。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "hero-doubao-sheet",
+      "name": "豆包娘原创候选定型图",
+      "category": "character_reference_sheet",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1536x1024",
+      "transparent_background": false,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [
+        "https://www.doubao.com/legal/feature_intro"
+      ],
+      "required_reference_ids": [
+        "selected-source-doubao"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: character_reference_sheet\nPrimary request: 为同一个角色绘制正面、左侧、背面三视图，分开摆放，比例一致，不是动画精灵表。本项目游戏新设计候选：紫蓝单马尾、圆润豆包形挂件、暖白与紫蓝短披肩，活泼亲切表情。正式定型前需决定采用社区Seed娘还是产品人物，当前不要冒充官方人物复刻。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 不包含文字、按钮、表单、进度条或关卡编号；UI由代码叠加。"
+    },
+    {
+      "id": "hero-doubao-portrait",
+      "name": "豆包娘原创候选头像",
+      "category": "portrait",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [
+        "https://www.doubao.com/legal/feature_intro"
+      ],
+      "required_reference_ids": [
+        "hero-doubao-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: portrait\nPrimary request: 使用已定型角色，绘制单个头肩头像，脸部占画面约70%，表情自然，配件完整。本项目游戏新设计候选：紫蓝单马尾、圆润豆包形挂件、暖白与紫蓝短披肩，活泼亲切表情。正式定型前需决定采用社区Seed娘还是产品人物，当前不要冒充官方人物复刻。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "hero-doubao-idle-east",
+      "name": "豆包娘原创候选右向待机母帧",
+      "category": "game_sprite",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [
+        "https://www.doubao.com/legal/feature_intro"
+      ],
+      "required_reference_ids": [
+        "hero-doubao-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: game_sprite\nPrimary request: 单个完整站姿角色，朝画面右侧，略俯视约48.59度，无透视缩小，两脚落在同一地面。脚底预留对齐空间，头顶留气泡空间。保持参考角色脸、发型、服装与色板。本项目游戏新设计候选：紫蓝单马尾、圆润豆包形挂件、暖白与紫蓝短披肩，活泼亲切表情。正式定型前需决定采用社区Seed娘还是产品人物，当前不要冒充官方人物复刻。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "weapon-deepseek",
+      "name": "思维链三叉杖",
+      "category": "equipment_icon",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: equipment_icon\nPrimary request: 单个装备图标，三分之四视角，清楚显示握持位置，轮廓饱满。鲸尾杖头，三个串联蓝水晶，蓝白握柄\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "weapon-gpt",
+      "name": "万用提示词法杖",
+      "category": "equipment_icon",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: equipment_icon\nPrimary request: 单个装备图标，三分之四视角，清楚显示握持位置，轮廓饱满。白绿抽象环结杖头和卡槽，不使用品牌Logo\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "weapon-claude",
+      "name": "钨立方锤",
+      "category": "equipment_icon",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [
+        "https://www.anthropic.com/research/project-vend-2"
+      ],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: equipment_icon\nPrimary request: 单个装备图标，三分之四视角，清楚显示握持位置，轮廓饱满。深灰钨金属立方锤头、铜橙握柄，重量感强但适合Q版角色\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "weapon-glm",
+      "name": "工具调用扳手",
+      "category": "equipment_icon",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: equipment_icon\nPrimary request: 单个装备图标，三分之四视角，清楚显示握持位置，轮廓饱满。青蓝扳手，三个可展开工具片，小巧机械结构\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "weapon-kimi",
+      "name": "上下文长卷轴",
+      "category": "equipment_icon",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: equipment_icon\nPrimary request: 单个装备图标，三分之四视角，清楚显示握持位置，轮廓饱满。月牙轴头、银紫书签、长卷纸，纸面无文字\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "weapon-doubao",
+      "name": "语音铃铛锤",
+      "category": "equipment_icon",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: equipment_icon\nPrimary request: 单个装备图标，三分之四视角，清楚显示握持位置，轮廓饱满。圆铃锤头、暖白握柄、一个简化声波环\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "item-cache",
+      "name": "缓存护符",
+      "category": "item_icon",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: item_icon\nPrimary request: 单个两片相合的蓝色水晶护符，像一对完全吻合的拼图块，边缘清晰，无发光背景。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "item-rice",
+      "name": "不锈钢盆白饭补给",
+      "category": "item_icon",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "用户直接指定的不锈钢盆与大白米饭设定",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: item_icon\nPrimary request: 单个朴素银灰不锈钢盆，清楚的卷边和柔和金属反光，盛满热腾腾的大白米饭，三分之四俯视。米粒概括不要太碎，保留盆的宽口浅腹轮廓，不使用陶瓷碗，不添加装饰图案。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "monster-hallucination",
+      "name": "幻觉史莱姆",
+      "category": "monster_sprite",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: monster_sprite\nPrimary request: 单个怪物，略俯视约48.59度，三分之四朝右待机，脚底可对齐。紫色半透明史莱姆，头顶一颗看似真实的宝石，身侧有略微错位的空心幻影，淘气而非恐怖。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "monster-repetition",
+      "name": "复读鹦鹉",
+      "category": "monster_sprite",
+      "phase": "P2",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: monster_sprite\nPrimary request: 单个怪物，略俯视约48.59度，三分之四朝右待机，脚底可对齐。青绿色机械鹦鹉，圆润喙，侧边三个重复的小金属声波环，完整单个角色。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "monster-context",
+      "name": "上下文吞噬兽",
+      "category": "monster_sprite",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: monster_sprite\nPrimary request: 单个怪物，略俯视约48.59度，三分之四朝右待机，脚底可对齐。胖书虫，背上叠着长卷轴，嘴里衔一小片纸，萌系怪物，有清晰头尾。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "monster-ratelimit",
+      "name": "限流螃蟹",
+      "category": "monster_sprite",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: monster_sprite\nPrimary request: 单个怪物，略俯视约48.59度，三分之四朝右待机，脚底可对齐。沙漏背甲的小螃蟹，两只钳子像拦路杆，不生成429数字，数字以后由UI标注。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "monster-sycophancy",
+      "name": "讨好镜怪",
+      "category": "monster_sprite",
+      "phase": "P2",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: monster_sprite\nPrimary request: 单个怪物，略俯视约48.59度，三分之四朝右待机，脚底可对齐。漂浮的圆镜怪，镜框上有大大的讨好笑脸，镜中映出不对应现场的抽象金色奖杯，四肢短小。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "monster-injection",
+      "name": "提示词注入拟态箱",
+      "category": "monster_sprite",
+      "phase": "P2",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: monster_sprite\nPrimary request: 单个怪物，略俯视约48.59度，三分之四朝右待机，脚底可对齐。伪装为任务告示牌的木宝箱，露出纸条舌头和一只眼睛，纸上没有字，危险但不恐怖。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "monster-token",
+      "name": "Token吞金兽",
+      "category": "monster_sprite",
+      "phase": "P2",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: monster_sprite\nPrimary request: 单个怪物，略俯视约48.59度，三分之四朝右待机，脚底可对齐。胖小兽背着筹码箱，嘴边有两枚无字圆筹码，清晰轮廓，金棕配色。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "monster-loop",
+      "name": "死循环衔尾蛇",
+      "category": "monster_sprite",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: monster_sprite\nPrimary request: 单个怪物，略俯视约48.59度，三分之四朝右待机，脚底可对齐。首尾接近相咬的纸带小蛇，形成明显圆环，青绿色，带有纸页折痕。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "boss-overflow",
+      "name": "上下文溢出九头书龙",
+      "category": "boss_concept",
+      "phase": "P2",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1536x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: boss_concept\nPrimary request: 九个书页龙头组成的Q版书龙，身体由书籍和缠绕长卷轴构成，九个头可辨认，正面三分之四视角，威严但不恐怖，作为概念稿不作为可直接导入的精灵。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "bg-login",
+      "name": "上下文公会大厅",
+      "category": "ui_background",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "2048x1152",
+      "transparent_background": false,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: ui_background\nPrimary request: 横向16:9完整背景。左侧40%为低细节暗暖石墙留白，右侧有蓝鲸旗帜、月牙窗、书架和工具台，不含人物。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 不包含文字、按钮、表单、进度条或关卡编号；UI由代码叠加。"
+    },
+    {
+      "id": "bg-loading",
+      "name": "地牢入口集结",
+      "category": "ui_background",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "2048x1152",
+      "transparent_background": false,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: ui_background\nPrimary request: 横向16:9完整背景。石地牢入口、远处暖光、少量蓝水晶和卷轴，底部20%低细节留白给真实加载进度，不画人物。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 不包含文字、按钮、表单、进度条或关卡编号；UI由代码叠加。"
+    },
+    {
+      "id": "bg-select",
+      "name": "八英雄与奶龙彩蛋展示室",
+      "category": "ui_background",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "2048x1152",
+      "transparent_background": false,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: ui_background\nPrimary request: 横向16:9完整背景。八个空展示台，建议两排各四个，另留一个奶龙彩蛋展示位，地面纹理克制，展示台之间和上方留白供英雄、姓名与选中框叠加，无人物。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 不包含文字、按钮、表单、进度条或关卡编号；UI由代码叠加。"
+    },
+    {
+      "id": "bg-campaign",
+      "name": "算力群岛章节地图",
+      "category": "ui_background",
+      "phase": "P2",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "2048x1152",
+      "transparent_background": false,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: ui_background\nPrimary request: 横向16:9完整背景。四个风格各异的岛屿：石地牢、档案馆、月夜庭院、算力遗迹。作为章节底图，不画路线、节点、数字、文字；岛屿间留空供代码画连线。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 不包含文字、按钮、表单、进度条或关卡编号；UI由代码叠加。"
+    },
+    {
+      "id": "floor-stone-a",
+      "name": "普通石板A",
+      "category": "seamless_ground_texture",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": false,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: seamless_ground_texture\nPrimary request: 单张未投影的正方形无缝地面贴图，正俯视，不要等距菱形，不含侧面厚度，四边可连续平铺。灰褐石板，低对比度。无大装饰，无局部光斑，无烘焙投影。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 不包含文字、按钮、表单、进度条或关卡编号；UI由代码叠加。"
+    },
+    {
+      "id": "floor-stone-b",
+      "name": "普通石板B",
+      "category": "seamless_ground_texture",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": false,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: seamless_ground_texture\nPrimary request: 单张未投影的正方形无缝地面贴图，正俯视，不要等距菱形，不含侧面厚度，四边可连续平铺。与A一致色板，略微不同接缝。无大装饰，无局部光斑，无烘焙投影。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 不包含文字、按钮、表单、进度条或关卡编号；UI由代码叠加。"
+    },
+    {
+      "id": "floor-stone-c",
+      "name": "普通石板C",
+      "category": "seamless_ground_texture",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": false,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: seamless_ground_texture\nPrimary request: 单张未投影的正方形无缝地面贴图，正俯视，不要等距菱形，不含侧面厚度，四边可连续平铺。与A一致色板，少量磨损。无大装饰，无局部光斑，无烘焙投影。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 不包含文字、按钮、表单、进度条或关卡编号；UI由代码叠加。"
+    },
+    {
+      "id": "floor-cracked",
+      "name": "裂纹石板",
+      "category": "seamless_ground_texture",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": false,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: seamless_ground_texture\nPrimary request: 单张未投影的正方形无缝地面贴图，正俯视，不要等距菱形，不含侧面厚度，四边可连续平铺。灰褐石板，轻微裂纹，不像陷阱。无大装饰，无局部光斑，无烘焙投影。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 不包含文字、按钮、表单、进度条或关卡编号；UI由代码叠加。"
+    },
+    {
+      "id": "floor-path",
+      "name": "浅色路径板",
+      "category": "seamless_ground_texture",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": false,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: seamless_ground_texture\nPrimary request: 单张未投影的正方形无缝地面贴图，正俯视，不要等距菱形，不含侧面厚度，四边可连续平铺。略浅的灰褐石板，提示主路但不发光。无大装饰，无局部光斑，无烘焙投影。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 不包含文字、按钮、表单、进度条或关卡编号；UI由代码叠加。"
+    },
+    {
+      "id": "floor-edge",
+      "name": "暗色边缘板",
+      "category": "seamless_ground_texture",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": false,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: seamless_ground_texture\nPrimary request: 单张未投影的正方形无缝地面贴图，正俯视，不要等距菱形，不含侧面厚度，四边可连续平铺。略暗灰褐石板，细节仍清晰。无大装饰，无局部光斑，无烘焙投影。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 不包含文字、按钮、表单、进度条或关卡编号；UI由代码叠加。"
+    },
+    {
+      "id": "wall-horizontal",
+      "name": "水平墙",
+      "category": "modular_wall",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: modular_wall\nPrimary request: 灰褐手绘地牢墙体单个模块，正交2.5D相机，地面y方向视觉压缩为x的0.75，约48.59度俯视，无透视汇聚，上左光。沿画面左右方向的直墙段。与其他墙段同高度同石砖尺度，脚底基线清晰，不画地面。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "wall-vertical",
+      "name": "纵向墙",
+      "category": "modular_wall",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: modular_wall\nPrimary request: 灰褐手绘地牢墙体单个模块，正交2.5D相机，地面y方向视觉压缩为x的0.75，约48.59度俯视，无透视汇聚，上左光。沿画面上下方向的直墙段。与其他墙段同高度同石砖尺度，脚底基线清晰，不画地面。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "wall-outer",
+      "name": "外墙角",
+      "category": "modular_wall",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: modular_wall\nPrimary request: 灰褐手绘地牢墙体单个模块，正交2.5D相机，地面y方向视觉压缩为x的0.75，约48.59度俯视，无透视汇聚，上左光。外凸的直角墙段。与其他墙段同高度同石砖尺度，脚底基线清晰，不画地面。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "wall-inner",
+      "name": "内墙角",
+      "category": "modular_wall",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: modular_wall\nPrimary request: 灰褐手绘地牢墙体单个模块，正交2.5D相机，地面y方向视觉压缩为x的0.75，约48.59度俯视，无透视汇聚，上左光。内凹的直角墙段。与其他墙段同高度同石砖尺度，脚底基线清晰，不画地面。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "wall-pillar",
+      "name": "独立柱",
+      "category": "modular_wall",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: modular_wall\nPrimary request: 灰褐手绘地牢墙体单个模块，正交2.5D相机，地面y方向视觉压缩为x的0.75，约48.59度俯视，无透视汇聚，上左光。方形矮石柱。与其他墙段同高度同石砖尺度，脚底基线清晰，不画地面。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "wall-end",
+      "name": "墙端盖",
+      "category": "modular_wall",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: modular_wall\nPrimary request: 灰褐手绘地牢墙体单个模块，正交2.5D相机，地面y方向视觉压缩为x的0.75，约48.59度俯视，无透视汇聚，上左光。可拼在直墙尽头的收口石块。与其他墙段同高度同石砖尺度，脚底基线清晰，不画地面。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "wall-doorframe",
+      "name": "门框",
+      "category": "modular_wall",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: modular_wall\nPrimary request: 灰褐手绘地牢墙体单个模块，正交2.5D相机，地面y方向视觉压缩为x的0.75，约48.59度俯视，无透视汇聚，上左光。中间有完整通行净空的石质门框，不含门扇。与其他墙段同高度同石砖尺度，脚底基线清晰，不画地面。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "stairs-east",
+      "name": "向右楼梯",
+      "category": "dungeon_device",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: dungeon_device\nPrimary request: 单段向右延伸并向地下走入的石楼梯，与正交2.5D地牢约48.59度俯视一致，阶梯层次清楚，出口无悬空门，无箭头无文字，不画周围房间。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "stairs-north",
+      "name": "向上楼梯",
+      "category": "dungeon_device",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: dungeon_device\nPrimary request: 单段向上延伸并向地下走入的石楼梯，与正交2.5D地牢约48.59度俯视一致，阶梯层次清楚，出口无悬空门，无箭头无文字，不画周围房间。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "stairs-south",
+      "name": "向下楼梯",
+      "category": "dungeon_device",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: dungeon_device\nPrimary request: 单段向下延伸并向地下走入的石楼梯，与正交2.5D地牢约48.59度俯视一致，阶梯层次清楚，出口无悬空门，无箭头无文字，不画周围房间。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "door-closed",
+      "name": "木门关闭且挡住通道",
+      "category": "dungeon_device",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: dungeon_device\nPrimary request: 单个地牢机关：木门，状态为关闭且挡住通道。约48.59度正交2.5D俯视，相同机关的占地、基线、比例必须保持一致。地刺底座和尖刺一体但不加地台；法阵纯地面图案。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "door-open",
+      "name": "木门完全打开且中央净空",
+      "category": "dungeon_device",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [],
+      "required_reference_ids": [
+        "door-closed"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: dungeon_device\nPrimary request: 单个地牢机关：木门，状态为完全打开且中央净空。约48.59度正交2.5D俯视，相同机关的占地、基线、比例必须保持一致。地刺底座和尖刺一体但不加地台；法阵纯地面图案。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "door-broken",
+      "name": "木门已破碎仅剩少量低矮残片",
+      "category": "dungeon_device",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [],
+      "required_reference_ids": [
+        "door-closed"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: dungeon_device\nPrimary request: 单个地牢机关：木门，状态为已破碎仅剩少量低矮残片。约48.59度正交2.5D俯视，相同机关的占地、基线、比例必须保持一致。地刺底座和尖刺一体但不加地台；法阵纯地面图案。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "spikes-up",
+      "name": "地刺尖刺明显竖直抬起",
+      "category": "dungeon_device",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: dungeon_device\nPrimary request: 单个地牢机关：地刺，状态为尖刺明显竖直抬起。约48.59度正交2.5D俯视，相同机关的占地、基线、比例必须保持一致。地刺底座和尖刺一体但不加地台；法阵纯地面图案。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "spikes-down",
+      "name": "地刺尖刺完全收起仅剩底座",
+      "category": "dungeon_device",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [],
+      "required_reference_ids": [
+        "spikes-up"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: dungeon_device\nPrimary request: 单个地牢机关：地刺，状态为尖刺完全收起仅剩底座。约48.59度正交2.5D俯视，相同机关的占地、基线、比例必须保持一致。地刺底座和尖刺一体但不加地台；法阵纯地面图案。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "beacon-off",
+      "name": "信标未点亮，无光",
+      "category": "dungeon_device",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: dungeon_device\nPrimary request: 单个地牢机关：信标，状态为未点亮，无光。约48.59度正交2.5D俯视，相同机关的占地、基线、比例必须保持一致。地刺底座和尖刺一体但不加地台；法阵纯地面图案。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "beacon-on",
+      "name": "信标点亮，蓝色晶体微光但不画地面光圈",
+      "category": "dungeon_device",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [],
+      "required_reference_ids": [
+        "beacon-off"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: dungeon_device\nPrimary request: 单个地牢机关：信标，状态为点亮，蓝色晶体微光但不画地面光圈。约48.59度正交2.5D俯视，相同机关的占地、基线、比例必须保持一致。地刺底座和尖刺一体但不加地台；法阵纯地面图案。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "portal-off",
+      "name": "法阵未激活，暗淡几何环纹",
+      "category": "dungeon_device",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: dungeon_device\nPrimary request: 单个地牢机关：法阵，状态为未激活，暗淡几何环纹。约48.59度正交2.5D俯视，相同机关的占地、基线、比例必须保持一致。地刺底座和尖刺一体但不加地台；法阵纯地面图案。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "portal-on",
+      "name": "法阵激活，清楚发亮的环纹，外溢光克制",
+      "category": "dungeon_device",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "必须先查看并固定具体参考图；来源链接不是已附加图片",
+      "source_urls": [],
+      "required_reference_ids": [
+        "portal-off"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: dungeon_device\nPrimary request: 单个地牢机关：法阵，状态为激活，清楚发亮的环纹，外溢光克制。约48.59度正交2.5D俯视，相同机关的占地、基线、比例必须保持一致。地刺底座和尖刺一体但不加地台；法阵纯地面图案。\nStyle/medium: 统一Q版2.5至3头身、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，低细节，适合缩小显示。无文字、无数字、无Logo、无水印。\nConstraints: 真正透明背景，主体完整，四边留安全边距，不画棋盘格，不带地台或投影；图像本身不包含UI。"
+    },
+    {
+      "id": "hero-grok-sheet",
+      "name": "Grok娘候选定型图",
+      "category": "character_reference_sheet",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1536x1024",
+      "transparent_background": false,
+      "reference_status": "社区改编项目说明已读，原作者具体立绘待核，当前为游戏候选",
+      "source_urls": [
+        "https://github.com/lokicorvus/crosspet",
+        "https://github.com/shuaizenge/ai-girls",
+        "https://x.ai/news/grok",
+        "https://github.com/shuaizenge/ai-girls/blob/main/characters/grok/README.md"
+      ],
+      "required_reference_ids": [
+        "selected-source-grok"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: character_reference_sheet\nPrimary request: 同一角色正面、左侧、背面三视图，比例一致，独立摆放。Grok娘Q版哥特小恶魔冒险家候选，金色双马尾、蝙蝠翼、黑红裙装与短披风，机灵挑眉，服装完整适合课堂游戏。上述特征来自采集记录，冠饰和服装细节须先核对选定作者原图；不直接替换为Ani。\nStyle/medium: 统一Q版2.5至3头身角色、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，适合缩小显示。无文字、无数字、无Logo、无水印。小鲸鱼仍是普通鲸鱼身体，不采用人形头身比。\nConstraints: 中性简洁底色，不包含文字、UI或水印。"
+    },
+    {
+      "id": "hero-grok-portrait",
+      "name": "Grok娘候选头像",
+      "category": "portrait",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "待母版定型",
+      "source_urls": [
+        "https://github.com/lokicorvus/crosspet",
+        "https://github.com/shuaizenge/ai-girls",
+        "https://x.ai/news/grok",
+        "https://github.com/shuaizenge/ai-girls/blob/main/characters/grok/README.md"
+      ],
+      "required_reference_ids": [
+        "hero-grok-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: portrait\nPrimary request: 单个头肩头像，脸占画面约70%，保持参考角色一致。Grok娘Q版哥特小恶魔冒险家候选，金色双马尾、蝙蝠翼、黑红裙装与短披风，机灵挑眉，服装完整适合课堂游戏。上述特征来自采集记录，冠饰和服装细节须先核对选定作者原图；不直接替换为Ani。\nStyle/medium: 统一Q版2.5至3头身角色、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，适合缩小显示。无文字、无数字、无Logo、无水印。小鲸鱼仍是普通鲸鱼身体，不采用人形头身比。\nConstraints: 真正透明背景，不画棋盘格、地台或地面投影，主体完整，安全留边。"
+    },
+    {
+      "id": "hero-grok-idle-east",
+      "name": "Grok娘右向待机母帧",
+      "category": "game_sprite",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "待母版定型",
+      "source_urls": [
+        "https://github.com/lokicorvus/crosspet",
+        "https://github.com/shuaizenge/ai-girls",
+        "https://x.ai/news/grok",
+        "https://github.com/shuaizenge/ai-girls/blob/main/characters/grok/README.md"
+      ],
+      "required_reference_ids": [
+        "hero-grok-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: game_sprite\nPrimary request: 单个人物朝画面右侧待机，约48.59度正交俯视，完整双脚，保持参考脸和服装一致。Grok娘Q版哥特小恶魔冒险家候选，金色双马尾、蝙蝠翼、黑红裙装与短披风，机灵挑眉，服装完整适合课堂游戏。上述特征来自采集记录，冠饰和服装细节须先核对选定作者原图；不直接替换为Ani。\nStyle/medium: 统一Q版2.5至3头身角色、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，适合缩小显示。无文字、无数字、无Logo、无水印。小鲸鱼仍是普通鲸鱼身体，不采用人形头身比。\nConstraints: 真正透明背景，不画棋盘格、地台或地面投影，主体完整，安全留边。"
+    },
+    {
+      "id": "weapon-grok",
+      "name": "Grok黑金战斧候选",
+      "category": "equipment_icon",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本项目新设计候选",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: equipment_icon\nPrimary request: 单件Q版战斧，黑金配色、清晰握持位置、形状简洁，无品牌标志。作为Grok娘游戏新增装备候选，实际造型以选定原图校准。\nStyle/medium: 统一Q版2.5至3头身角色、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，适合缩小显示。无文字、无数字、无Logo、无水印。小鲸鱼仍是普通鲸鱼身体，不采用人形头身比。\nConstraints: 真正透明背景，不画棋盘格、地台或地面投影，主体完整，安全留边。"
+    },
+    {
+      "id": "buddy-user-whale-idle",
+      "name": "用户小蓝鲸待机母版",
+      "category": "companion_sprite",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本次用户指定设定的游戏化制作",
+      "source_urls": [],
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept\nAsset type: companion_sprite\nPrimary request: 单只完整伙伴角色，三分之四朝右待机。普通蓝色小鲸鱼，圆润鲸鱼身体，短胸鳍、清晰尾鳍、简单眼睛，体型远小于鲸鱼娘，非拟人。用户们在世界中的好友形象，不加人手人脚、衣服、角、机械装甲或武器。\nStyle/medium: 统一Q版2.5至3头身角色、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，适合缩小显示。无文字、无数字、无Logo、无水印。小鲸鱼仍是普通鲸鱼身体，不采用人形头身比。\nConstraints: 真正透明背景，不画棋盘格、地台或地面投影，主体完整，安全留边。"
+    },
+    {
+      "id": "buddy-user-whale-swim",
+      "name": "用户小蓝鲸游动姿态",
+      "category": "companion_sprite",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本次用户指定设定的游戏化制作",
+      "source_urls": [],
+      "required_reference_ids": [
+        "buddy-user-whale-idle"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: companion_sprite\nPrimary request: 与参考图完全相同的小鲸鱼，单个朝右摆尾游动姿态，略微弯身，保持眼睛、配色和体型一致。普通蓝色小鲸鱼，圆润鲸鱼身体，短胸鳍、清晰尾鳍、简单眼睛，体型远小于鲸鱼娘，非拟人。用户们在世界中的好友形象，不加人手人脚、衣服、角、机械装甲或武器。\nStyle/medium: 统一Q版2.5至3头身角色、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，适合缩小显示。无文字、无数字、无Logo、无水印。小鲸鱼仍是普通鲸鱼身体，不采用人形头身比。\nConstraints: 真正透明背景，不画棋盘格、地台或地面投影，主体完整，安全留边。"
+    },
+    {
+      "id": "buddy-user-whale-cheer",
+      "name": "用户小蓝鲸欢呼姿态",
+      "category": "companion_sprite",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本次用户指定设定的游戏化制作",
+      "source_urls": [],
+      "required_reference_ids": [
+        "buddy-user-whale-idle"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: companion_sprite\nPrimary request: 与参考图完全相同的小鲸鱼，单个开心抬鳍庆祝姿态，保持鲸鱼体态。普通蓝色小鲸鱼，圆润鲸鱼身体，短胸鳍、清晰尾鳍、简单眼睛，体型远小于鲸鱼娘，非拟人。用户们在世界中的好友形象，不加人手人脚、衣服、角、机械装甲或武器。\nStyle/medium: 统一Q版2.5至3头身角色、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，适合缩小显示。无文字、无数字、无Logo、无水印。小鲸鱼仍是普通鲸鱼身体，不采用人形头身比。\nConstraints: 真正透明背景，不画棋盘格、地台或地面投影，主体完整，安全留边。"
+    },
+    {
+      "id": "item-basin-empty",
+      "name": "鲸鱼娘不锈钢空盆",
+      "category": "item_icon",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本次用户指定设定的游戏化制作",
+      "source_urls": [],
+      "required_reference_ids": [
+        "item-rice"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: item_icon\nPrimary request: 单个朴素银灰不锈钢空盆，宽口浅腹、卷边、柔和金属反光。与白饭补给中同一只盆，三分之四俯视，内部可见，无装饰图案，不是陶瓷碗。\nStyle/medium: 统一Q版2.5至3头身角色、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，适合缩小显示。无文字、无数字、无Logo、无水印。小鲸鱼仍是普通鲸鱼身体，不采用人形头身比。\nConstraints: 真正透明背景，不画棋盘格、地台或地面投影，主体完整，安全留边。"
+    },
+    {
+      "id": "item-basin-helmet",
+      "name": "不锈钢盆倒扣头盔道具",
+      "category": "equipment_icon",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本次用户指定设定的游戏化制作",
+      "source_urls": [],
+      "required_reference_ids": [
+        "item-basin-empty"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: equipment_icon\nPrimary request: 同一只银灰卷边不锈钢空盆倒扣，盆底朝上、开口朝下，单个道具，不画人物。与参考盆的形状材质一致，盆内无米饭，不额外改造成制式钢盔。\nStyle/medium: 统一Q版2.5至3头身角色、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，适合缩小显示。无文字、无数字、无Logo、无水印。小鲸鱼仍是普通鲸鱼身体，不采用人形头身比。\nConstraints: 真正透明背景，不画棋盘格、地台或地面投影，主体完整，安全留边。"
+    },
+    {
+      "id": "hero-deepseek-basin-helmet",
+      "name": "鲸鱼娘扣盆头盔姿态",
+      "category": "game_sprite",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "本次用户指定设定的游戏化制作",
+      "source_urls": [],
+      "required_reference_ids": [
+        "hero-deepseek-sheet",
+        "item-basin-helmet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: game_sprite\nPrimary request: 单个完整鲸鱼娘朝右待机，把参考不锈钢空盆倒扣作头盔。保持角色母版的脸、蓝渐变发型、鲸鳍、鲸尾和服装。盆内无米饭，脸与眼睛不遮挡，鲸鳍可从盆边露出，不把盆生成为头发或普通头盔。\nStyle/medium: 统一Q版2.5至3头身角色、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，适合缩小显示。无文字、无数字、无Logo、无水印。小鲸鱼仍是普通鲸鱼身体，不采用人形头身比。\nConstraints: 真正透明背景，不画棋盘格、地台或地面投影，主体完整，安全留边。"
+    },
+    {
+      "id": "scene-deepseek-user-whales-rice",
+      "name": "鲸鱼娘与用户小蓝鲸吃饭小景",
+      "category": "relationship_concept",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1536x1024",
+      "transparent_background": false,
+      "reference_status": "本次用户指定设定的游戏化制作",
+      "source_urls": [],
+      "required_reference_ids": [
+        "hero-deepseek-sheet",
+        "buddy-user-whale-idle",
+        "item-rice"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: relationship_concept\nPrimary request: 温馨关系小景：一位参考鲸鱼娘坐着端不锈钢盆吃大白米饭，三只普通蓝色小鲸鱼用户伙伴围在身旁。两种主体明确分开，小鲸鱼保持普通鲸鱼形态，盆是参考银灰卷边钢盆。作为载入/通关插画候选，单独制作，不能当单人战斗精灵。\nStyle/medium: 统一Q版2.5至3头身角色、非像素手绘游戏美术，清晰轮廓，简洁赛璐璐明暗，上左来光，适合缩小显示。无文字、无数字、无Logo、无水印。小鲸鱼仍是普通鲸鱼身体，不采用人形头身比。\nConstraints: 中性简洁底色，不包含文字、UI或水印。"
+    },
+    {
+      "id": "hero-qwen-sheet",
+      "name": "Qwen娘候选定型图",
+      "category": "character_reference_sheet",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1536x1024",
+      "transparent_background": false,
+      "reference_status": "来源已定位，具体原图待查看与定型",
+      "source_urls": [
+        "https://github.com/shuaizenge/ai-girls/blob/main/characters/qwen/README.md",
+        "https://www.pixiv.net/artworks/148186519"
+      ],
+      "required_reference_ids": [
+        "selected-source-qwen"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: character_reference_sheet\nPrimary request: 同一角色正面、左侧和背面三视图，同尺度分开摆放，折扇另列道具。Qwen娘/千问娘社区版本候选：蓝紫长发、中式服装、折扇。基于采集记录，正式外观以选定ZipZipPipe原图校准；服装简化成适合冒险的Q版。不要擅自加金卡、奶茶或其他未经核实的人设标志。\nStyle/medium: 非像素手绘Q版游戏美术，统一清晰轮廓、简洁赛璐璐明暗，上左来光，无文字Logo或水印。人形角色2.5至3头身；奶龙保留原本的大头大肚子短肢比例。\nConstraints: 简洁中性底色，不包含文字、UI或水印。"
+    },
+    {
+      "id": "hero-qwen-portrait",
+      "name": "Qwen娘候选头像",
+      "category": "portrait",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "来源已定位，具体原图待查看与定型",
+      "source_urls": [
+        "https://github.com/shuaizenge/ai-girls/blob/main/characters/qwen/README.md",
+        "https://www.pixiv.net/artworks/148186519"
+      ],
+      "required_reference_ids": [
+        "hero-qwen-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: portrait\nPrimary request: 单个头肩头像，保持参考角色蓝紫发型与中式饰件，脸占画面约70%。Qwen娘/千问娘社区版本候选：蓝紫长发、中式服装、折扇。基于采集记录，正式外观以选定ZipZipPipe原图校准；服装简化成适合冒险的Q版。不要擅自加金卡、奶茶或其他未经核实的人设标志。\nStyle/medium: 非像素手绘Q版游戏美术，统一清晰轮廓、简洁赛璐璐明暗，上左来光，无文字Logo或水印。人形角色2.5至3头身；奶龙保留原本的大头大肚子短肢比例。\nConstraints: 真正透明背景，不画棋盘格、地台或地影，完整主体并留安全边距。"
+    },
+    {
+      "id": "hero-qwen-idle-east",
+      "name": "Qwen娘右向待机母帧",
+      "category": "game_sprite",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "来源已定位，具体原图待查看与定型",
+      "source_urls": [
+        "https://github.com/shuaizenge/ai-girls/blob/main/characters/qwen/README.md",
+        "https://www.pixiv.net/artworks/148186519"
+      ],
+      "required_reference_ids": [
+        "hero-qwen-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: game_sprite\nPrimary request: 单个完整人物朝右待机，约48.59度正交2.5D俯视，双脚完整，保持参考角色脸和服装。Qwen娘/千问娘社区版本候选：蓝紫长发、中式服装、折扇。基于采集记录，正式外观以选定ZipZipPipe原图校准；服装简化成适合冒险的Q版。不要擅自加金卡、奶茶或其他未经核实的人设标志。\nStyle/medium: 非像素手绘Q版游戏美术，统一清晰轮廓、简洁赛璐璐明暗，上左来光，无文字Logo或水印。人形角色2.5至3头身；奶龙保留原本的大头大肚子短肢比例。\nConstraints: 真正透明背景，不画棋盘格、地台或地影，完整主体并留安全边距。"
+    },
+    {
+      "id": "weapon-qwen",
+      "name": "千问折扇候选",
+      "category": "equipment_icon",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "来源已定位，具体原图待查看与定型",
+      "source_urls": [
+        "https://github.com/shuaizenge/ai-girls/blob/main/characters/qwen/README.md",
+        "https://www.pixiv.net/artworks/148186519"
+      ],
+      "required_reference_ids": [
+        "hero-qwen-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: equipment_icon\nPrimary request: 单把展开的中式折扇，蓝紫扇面、清楚扇骨、简洁中式纹样，握持点可见。Qwen娘的游戏装备候选，与角色参考色板一致，不生成文字Logo。\nStyle/medium: 非像素手绘Q版游戏美术，统一清晰轮廓、简洁赛璐璐明暗，上左来光，无文字Logo或水印。人形角色2.5至3头身；奶龙保留原本的大头大肚子短肢比例。\nConstraints: 真正透明背景，不画棋盘格、地台或地影，完整主体并留安全边距。"
+    },
+    {
+      "id": "guest-nailoong-sheet",
+      "name": "邪典奶龙定型图",
+      "category": "character_reference_sheet",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1536x1024",
+      "transparent_background": false,
+      "reference_status": "用户2026-11-04附图直接指定，替代此前官方奶龙候选；图像原作者未核实",
+      "source_urls": [],
+      "required_reference_ids": [
+        "user-reference-nailoong-meme"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: character_reference_sheet\nPrimary request: 同一个奶龙角色正面、左侧和背面三视图，保持用户附图的比例与特征，适配本游戏手绘风。邪典奶龙：以用户附图为唯一身份参考。黄色梨形肥胖身体、奶油色大肚皮，小而尖圆的头连着明显长脖子，外凸绿眼与细小扁嘴，深橄榄棕色有手指的手和宽大脚掌，呆滞尴尬的邪典喜剧气质。必须保留小头长脖子比例，不能改回正版大头短脖子萌龙；不加血腥恐怖元素。\nStyle/medium: 非像素手绘Q版游戏美术，统一清晰轮廓、简洁赛璐璐明暗，上左来光，无文字Logo或水印。人形角色2.5至3头身；邪典奶龙保留用户附图的小头长脖子大肚子比例。\nConstraints: 简洁中性底色，不包含文字、UI或水印。",
+      "user_reference_path": "sources/codecombat-character-references/nailoong-meme-user-reference.png",
+      "additional_user_reference_paths": [
+        "sources/codecombat-character-references/nailoong-meme-user-laugh.png",
+        "sources/codecombat-character-references/nailoong-meme-user-reading.png"
+      ]
+    },
+    {
+      "id": "guest-nailoong-portrait",
+      "name": "邪典奶龙头像",
+      "category": "portrait",
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "用户2026-11-04附图直接指定，替代此前官方奶龙候选；图像原作者未核实",
+      "source_urls": [],
+      "required_reference_ids": [
+        "guest-nailoong-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: portrait\nPrimary request: 奶龙单个头像，保留小头、长脖子、外凸绿眼和呆滞表情，主体清楚。邪典奶龙：以用户附图为唯一身份参考。黄色梨形肥胖身体、奶油色大肚皮，小而尖圆的头连着明显长脖子，外凸绿眼与细小扁嘴，深橄榄棕色有手指的手和宽大脚掌，呆滞尴尬的邪典喜剧气质。必须保留小头长脖子比例，不能改回正版大头短脖子萌龙；不加血腥恐怖元素。\nStyle/medium: 非像素手绘Q版游戏美术，统一清晰轮廓、简洁赛璐璐明暗，上左来光，无文字Logo或水印。人形角色2.5至3头身；邪典奶龙保留用户附图的小头长脖子大肚子比例。\nConstraints: 真正透明背景，不画棋盘格、地台或地影，完整主体并留安全边距。",
+      "user_reference_path": "sources/codecombat-character-references/nailoong-meme-user-reference.png",
+      "additional_user_reference_paths": [
+        "sources/codecombat-character-references/nailoong-meme-user-laugh.png",
+        "sources/codecombat-character-references/nailoong-meme-user-reading.png"
+      ]
+    },
+    {
+      "id": "guest-nailoong-idle-east",
+      "name": "邪典奶龙右向待机母帧",
+      "category": "guest_sprite",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "用户2026-11-04附图直接指定，替代此前官方奶龙候选；图像原作者未核实",
+      "source_urls": [],
+      "required_reference_ids": [
+        "guest-nailoong-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: guest_sprite\nPrimary request: 单个完整奶龙朝右待机，约48.59度正交2.5D俯视，短肢完整，保持参考造型。用途保留伙伴/NPC或彩蛋英雄候选，当前仅制作图形。邪典奶龙：以用户附图为唯一身份参考。黄色梨形肥胖身体、奶油色大肚皮，小而尖圆的头连着明显长脖子，外凸绿眼与细小扁嘴，深橄榄棕色有手指的手和宽大脚掌，呆滞尴尬的邪典喜剧气质。必须保留小头长脖子比例，不能改回正版大头短脖子萌龙；不加血腥恐怖元素。\nStyle/medium: 非像素手绘Q版游戏美术，统一清晰轮廓、简洁赛璐璐明暗，上左来光，无文字Logo或水印。人形角色2.5至3头身；邪典奶龙保留用户附图的小头长脖子大肚子比例。\nConstraints: 真正透明背景，不画棋盘格、地台或地影，完整主体并留安全边距。",
+      "user_reference_path": "sources/codecombat-character-references/nailoong-meme-user-reference.png",
+      "additional_user_reference_paths": [
+        "sources/codecombat-character-references/nailoong-meme-user-laugh.png",
+        "sources/codecombat-character-references/nailoong-meme-user-reading.png"
+      ]
+    },
+    {
+      "id": "guest-nailoong-cheer",
+      "name": "邪典奶龙欢呼姿态",
+      "category": "guest_sprite",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "用户2026-11-04附图直接指定，替代此前官方奶龙候选；图像原作者未核实",
+      "source_urls": [],
+      "required_reference_ids": [
+        "guest-nailoong-sheet"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: guest_sprite\nPrimary request: 单个完整奶龙开心举起短前肢庆祝，大肚子略晃，保持定型图相同小头长脖子、深色手脚与大肚子比例。邪典奶龙：以用户附图为唯一身份参考。黄色梨形肥胖身体、奶油色大肚皮，小而尖圆的头连着明显长脖子，外凸绿眼与细小扁嘴，深橄榄棕色有手指的手和宽大脚掌，呆滞尴尬的邪典喜剧气质。必须保留小头长脖子比例，不能改回正版大头短脖子萌龙；不加血腥恐怖元素。\nStyle/medium: 非像素手绘Q版游戏美术，统一清晰轮廓、简洁赛璐璐明暗，上左来光，无文字Logo或水印。人形角色2.5至3头身；邪典奶龙保留用户附图的小头长脖子大肚子比例。\nConstraints: 真正透明背景，不画棋盘格、地台或地影，完整主体并留安全边距。",
+      "user_reference_path": "sources/codecombat-character-references/nailoong-meme-user-reference.png",
+      "additional_user_reference_paths": [
+        "sources/codecombat-character-references/nailoong-meme-user-laugh.png",
+        "sources/codecombat-character-references/nailoong-meme-user-reading.png"
+      ]
+    },
+    {
+      "id": "scene-nailoong-deepseek-meal",
+      "name": "邪典奶龙与鲸鱼娘聚餐小景",
+      "category": "relationship_concept",
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1536x1024",
+      "transparent_background": false,
+      "reference_status": "用户2026-11-04附图直接指定，替代此前官方奶龙候选；图像原作者未核实",
+      "source_urls": [],
+      "required_reference_ids": [
+        "guest-nailoong-sheet",
+        "hero-deepseek-sheet",
+        "buddy-user-whale-idle",
+        "item-rice"
+      ],
+      "prompt": "Use case: stylized-concept\nAsset type: relationship_concept\nPrimary request: 一只用户参考的邪典奶龙与一位参考鲸鱼娘坐在一起吃饭，旁边两只普通蓝色小鲸鱼用户伙伴。鲸鱼娘端同款不锈钢盆盛大白米饭，奶龙有独立餐具，两位主体和伙伴彼此分开，温馨搞笑。作为本项目新创作插画，不是官方联动宣传。\nStyle/medium: 非像素手绘Q版游戏美术，统一清晰轮廓、简洁赛璐璐明暗，上左来光，无文字Logo或水印。人形角色2.5至3头身；邪典奶龙保留用户附图的小头长脖子大肚子比例。\nConstraints: 简洁中性底色，不包含文字、UI或水印。",
+      "user_reference_path": "sources/codecombat-character-references/nailoong-meme-user-reference.png",
+      "additional_user_reference_paths": [
+        "sources/codecombat-character-references/nailoong-meme-user-laugh.png",
+        "sources/codecombat-character-references/nailoong-meme-user-reading.png"
+      ]
+    },
+    {
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "transparent_background": false,
+      "suggested_size": "1536x1024",
+      "reference_status": "已下载查看Gemini视频11秒采集截帧；作者原页与全部许可未重新核实",
+      "source_urls": [
+        "https://github.com/shuaizenge/ai-girls/blob/main/characters/gemini/README.md"
+      ],
+      "id": "hero-gemini-sheet",
+      "name": "Gemini娘正侧背定型图",
+      "category": "character_reference_sheet",
+      "required_reference_ids": [
+        "selected-source-gemini"
+      ],
+      "prompt": "Use case: stylized-concept. Gemini娘正侧背定型图；依据选定Gemini猫娘参考，紫蓝渐变长发、猫耳猫尾、粉金异色瞳与四色星饰。统一2.5至3头身游戏手绘风，简洁描边与赛璐璐阴影，上左光，无文字和背景，主体完整。同角色正面、侧面与背面各一，保持服装和比例一致。"
+    },
+    {
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "transparent_background": true,
+      "suggested_size": "1024x1024",
+      "reference_status": "已下载查看Gemini视频11秒采集截帧；作者原页与全部许可未重新核实",
+      "source_urls": [
+        "https://github.com/shuaizenge/ai-girls/blob/main/characters/gemini/README.md"
+      ],
+      "id": "hero-gemini-portrait",
+      "name": "Gemini娘头像",
+      "category": "portrait",
+      "required_reference_ids": [
+        "hero-gemini-sheet"
+      ],
+      "prompt": "Use case: stylized-concept. Gemini娘头像；依据选定Gemini猫娘参考，紫蓝渐变长发、猫耳猫尾、粉金异色瞳与四色星饰。统一2.5至3头身游戏手绘风，简洁描边与赛璐璐阴影，上左光，无文字和背景，主体完整。"
+    },
+    {
+      "phase": "P0",
+      "status": "prompt_only_not_generated",
+      "transparent_background": true,
+      "suggested_size": "1024x1024",
+      "reference_status": "已下载查看Gemini视频11秒采集截帧；作者原页与全部许可未重新核实",
+      "source_urls": [
+        "https://github.com/shuaizenge/ai-girls/blob/main/characters/gemini/README.md"
+      ],
+      "id": "hero-gemini-idle-east",
+      "name": "Gemini娘右向待机母帧",
+      "category": "game_sprite",
+      "required_reference_ids": [
+        "hero-gemini-sheet"
+      ],
+      "prompt": "Use case: stylized-concept. Gemini娘右向待机母帧；依据选定Gemini猫娘参考，紫蓝渐变长发、猫耳猫尾、粉金异色瞳与四色星饰。统一2.5至3头身游戏手绘风，简洁描边与赛璐璐阴影，上左光，无文字和背景，主体完整。"
+    },
+    {
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "transparent_background": true,
+      "suggested_size": "1024x1024",
+      "reference_status": "已下载查看Gemini视频11秒采集截帧；作者原页与全部许可未重新核实",
+      "source_urls": [
+        "https://github.com/shuaizenge/ai-girls/blob/main/characters/gemini/README.md"
+      ],
+      "id": "weapon-gemini",
+      "name": "Gemini星光法器候选",
+      "category": "equipment_icon",
+      "required_reference_ids": [],
+      "prompt": "Use case: stylized-concept. 单件Q版星光法器，四色抽象星形水晶与紫蓝握柄，手绘游戏风，上左光，清晰握持点，无文字Logo，透明背景。"
+    },
+    {
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "用户2026-11-04新增附件，已实际查看，原作者未核实",
+      "source_urls": [],
+      "required_reference_ids": [
+        "user-reference-nailoong-meme"
+      ],
+      "id": "guest-nailoong-laugh",
+      "name": "邪典奶龙捧腹大笑",
+      "category": "guest_sprite",
+      "user_reference_path": "sources/codecombat-character-references/nailoong-meme-user-laugh.png",
+      "prompt": "Use case: stylized-concept. 单个完整邪典奶龙，按用户大笑参考图：黄色梨形肥胖身体，奶油色大肚子，小头细长颈随着前倾动作收拢，弓背弯腰，双眼笑眯闭起，嘴巴大张，两个深灰棕色有手指的手掌叠在腹前，身体微微抖动的搞笑定格。保持深色宽脚完整，不加台词或音效字。不要改回大头短脖萌龙。 手绘卡通RPG描边与赛璐璐明暗，保留邪典喜剧气质，真正透明背景，无地台地影，无文字Logo水印，主体完整且四边留安全边距。"
+    },
+    {
+      "phase": "P1",
+      "status": "prompt_only_not_generated",
+      "suggested_size": "1024x1024",
+      "transparent_background": true,
+      "reference_status": "用户2026-11-04新增附件，已实际查看，原作者未核实",
+      "source_urls": [],
+      "required_reference_ids": [
+        "user-reference-nailoong-meme"
+      ],
+      "id": "guest-nailoong-reading",
+      "name": "邪典奶龙平静看书",
+      "category": "guest_sprite",
+      "user_reference_path": "sources/codecombat-character-references/nailoong-meme-user-reading.png",
+      "prompt": "Use case: stylized-concept. 单个完整邪典奶龙坐姿，按用户看书参考图：小头、凸绿眼、细小平静微笑，宽大的黄色身体和奶油色大肚子，深灰棕色手掌持一本打开的书，双脚完整。适度保留背部小深色棘，不加角或翅膀。书封保持空白，不抄录参考图标题。独立角色无课桌椅，便于后续叠加场景。 手绘卡通RPG描边与赛璐璐明暗，保留邪典喜剧气质，真正透明背景，无地台地影，无文字Logo水印，主体完整且四边留安全边距。"
+    }
+  ],
+  "updated": "2026-11-04",
+  "hero_count": 9,
+  "user_confirmed_lore": {
+    "deepseek_buddies": "用户们，普通蓝色小鲸鱼",
+    "deepseek_food": "大白米饭",
+    "deepseek_prop": "同一只不锈钢盆：空盆、盛饭、倒扣作头盔",
+    "nailoong": "用户附图指定的邪典奶龙，小头长脖子、凸绿眼、大肚子、深色手脚；取代正版奶龙候选",
+    "nailoong_additional_references": "用户增加捧腹大笑与平静看书两图；保持梨形大肚子与深色手脚，表情和颈部姿势可随动作变化。"
+  },
+  "guest_character_ids": [
+    "nailoong"
+  ],
+  "animation_budget": {
+    "model_heroines": 432,
+    "with_full_guest_hero_optional": 480
+  },
+  "generated_concept_index": "../英雄形象图/生成清单.json",
+  "production_note": "已生成九位大模型娘与邪典奶龙单人形象及DeepSeek扩展。各sheet/portrait/idle项目仍按各自规格待制作，单人形象不等于三视图或运行时精灵。",
+  "doubao_short_identity_constraints": {
+    "hair": "棕色偏分短发",
+    "scarf": "必须保留厚红色针织围脖",
+    "hands": "空手，不加铃铛或其他默认道具",
+    "current_concept": "../英雄形象图/11-豆包娘_红围脖_空手_v2.png",
+    "reference": "https://testflight.apple.com/join/YthnpWFf"
+  }
+}

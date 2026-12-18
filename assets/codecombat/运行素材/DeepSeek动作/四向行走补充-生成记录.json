@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-05",
+  "generator": "image_gen",
+  "entries": [
+    {
+      "id": "walk-front",
+      "file": "向下行走四帧_v1.png",
+      "prompt": "Identity-preserving game sprite animation of the exact DeepSeek whale-girl shown in the references. Preserve upside-down EMPTY stainless steel basin helmet, long blue-gradient hair, whale side fins and tail, navy and white maid dress, little dark shoes with white socks, and wooden rice paddle in her anatomical RIGHT hand. Reference 1 is the front identity; reference 2 is the back identity. 2.5-head chibi proportions, simplified cel shaded non-pixel game artwork. Fixed elevated 49-degree game camera, never rotate the camera between frames. Create ONE WIDE 4-column by 1-row strip of EXACTLY FOUR SEPARATE full body WALK CYCLE frames. Four phases left foot forward, passing, right foot forward, passing. All figures identical size and equal cell spacing, feet at same baseline, each entirely in its own quarter with transparent margins and no overlap. No floor, cast shadow, ground disk, text, grid, glow, extra people or background. True transparent background, opaque clean sprite interior and smooth edges. All four figures face toward the viewer, SOUTH/DOWN on the screen. Front view face and apron visible, alternating feet toward camera. Her paddle hand appears on the viewer's left, anatomical right hand; whale tail mostly behind her. No side-facing figure.",
+      "reference": [
+        "../../DeepSeek素材/03-钢盆头盔与饭勺.png",
+        "背向站立_v1.png"
+      ]
+    },
+    {
+      "id": "walk-back",
+      "file": "向上行走四帧_v1.png",
+      "prompt": "Identity-preserving game sprite animation of the exact DeepSeek whale-girl shown in the references. Preserve upside-down EMPTY stainless steel basin helmet, long blue-gradient hair, whale side fins and tail, navy and white maid dress, little dark shoes with white socks, and wooden rice paddle in her anatomical RIGHT hand. Reference 1 is the front identity; reference 2 is the back identity. 2.5-head chibi proportions, simplified cel shaded non-pixel game artwork. Fixed elevated 49-degree game camera, never rotate the camera between frames. Create ONE WIDE 4-column by 1-row strip of EXACTLY FOUR SEPARATE full body WALK CYCLE frames. Four phases left foot forward, passing, right foot forward, passing. All figures identical size and equal cell spacing, feet at same baseline, each entirely in its own quarter with transparent margins and no overlap. No floor, cast shadow, ground disk, text, grid, glow, extra people or background. True transparent background, opaque clean sprite interior and smooth edges. All four figures face AWAY from the viewer, NORTH/UP on the screen. Her face is NOT visible. Back hair, white rear waist bow and whale tail shown correctly, exactly like reference 2. Feet alternate stepping away. No front-facing figure.",
+      "reference": [
+        "../../DeepSeek素材/03-钢盆头盔与饭勺.png",
+        "背向站立_v1.png"
+      ]
+    },
+    {
+      "id": "walk-left",
+      "file": "左向行走四帧_v1.png",
+      "prompt": "Identity-preserving game sprite animation of the exact DeepSeek whale-girl shown in the references. Preserve upside-down EMPTY stainless steel basin helmet, long blue-gradient hair, whale side fins and tail, navy and white maid dress, little dark shoes with white socks, and wooden rice paddle in her anatomical RIGHT hand. Reference 1 is the front identity; reference 2 is the back identity. 2.5-head chibi proportions, simplified cel shaded non-pixel game artwork. Fixed elevated 49-degree game camera, never rotate the camera between frames. Create ONE WIDE 4-column by 1-row strip of EXACTLY FOUR SEPARATE full body WALK CYCLE frames. Four phases left foot forward, passing, right foot forward, passing. All figures identical size and equal cell spacing, feet at same baseline, each entirely in its own quarter with transparent margins and no overlap. No floor, cast shadow, ground disk, text, grid, glow, extra people or background. True transparent background, opaque clean sprite interior and smooth edges. All four figures face screen LEFT and walk toward LEFT. Draw the actual left-facing view, not a mirror with swapped hands; paddle stays in her anatomical right hand. Her face points left in every frame.",
+      "reference": [
+        "../../DeepSeek素材/03-钢盆头盔与饭勺.png",
+        "背向站立_v1.png"
+      ]
+    }
+  ]
+}

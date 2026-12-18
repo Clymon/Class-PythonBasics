@@ -1,0 +1,62 @@
+[
+  {
+    "asset": "attack-right-v3",
+    "file": "右向攻击四帧_v3.png",
+    "prompt": "Draw a counterpart to this game sprite strip: same exact four attack phases and character, but facing and attacking SCREEN RIGHT instead of left. EXACTLY four complete chibi DeepSeek girls in four equal-width cells, with large clear empty margins between cells. Windup, swing, extended impact, recover. Keep wooden rice paddle in anatomical right hand. Keep identical empty inverted steel basin helmet, blue whale hair/tail, navy/white dress, body size and foot baseline throughout. Preserve clean cel shading. Actual fully transparent alpha background, absolutely no backdrop, no floor, no shadows, no paint splashes/no effects/no noise or particles outside character. Right-facing attack strip, all four figures fully separated, complete and unclipped. Do not include any text.",
+    "references": [
+      "/Users/menglingkang/.codex/generated_images/01a1483b-a6a3-7211-b97f-4618e476061f/exec-a043ba2f-39da-41d0-96cf-70809054ea29.png"
+    ],
+    "source": "/Users/menglingkang/.codex/generated_images/01a1483b-a6a3-7211-b97f-4618e476061f/exec-dc856ab3-ffe6-4e9f-8d07-60a30fd18de9.png",
+    "tool": "built-in image_gen",
+    "status": "已编译接入；实机方向、攻击/倒下与回放验收见 checks/新手村角色/验收记录.md"
+  },
+  {
+    "asset": "attack-left-spaced",
+    "file": "左向攻击四帧_v2.png",
+    "prompt": "Use case: precise-object-edit. Edit the exact four left-facing attack poses of this DeepSeek sprite strip. Change ONLY spacing/scale: shrink every figure equally to 80% so each full figure including extended rice paddle sits inside its own equal-width quarter cell, with generous transparent padding between all four figures. Four poses windup/swing/extended impact/recover, same proportions, identical foot baseline. Third frame's paddle must be entirely within THIRD quarter, never touching second figure. Preserve actual left-facing orientation, anatomical right hand weapon, blue hair, whale tail, empty steel basin helmet, outfit and faces. Clean transparent background, no cast shadows, no colored fringe, no text. Exactly four figures.",
+    "references": [
+      "/Users/menglingkang/.codex/generated_images/01a1483b-a6a3-7211-b97f-4618e476061f/exec-b3897a80-0ba0-42c0-a33e-5ecec4ab8f1f.png"
+    ],
+    "source": "/Users/menglingkang/.codex/generated_images/01a1483b-a6a3-7211-b97f-4618e476061f/exec-a043ba2f-39da-41d0-96cf-70809054ea29.png",
+    "tool": "built-in image_gen",
+    "status": "已编译接入；实机方向、攻击/倒下与回放验收见 checks/新手村角色/验收记录.md"
+  },
+  {
+    "asset": "attack-front",
+    "file": "向下攻击四帧_v1.png",
+    "prompt": "Create a game sprite strip for the exact chibi DeepSeek whale-girl in the reference: empty upside-down stainless steel basin helmet, blue-gradient hair, whale fins and tail, navy/white maid dress, small navy shoes and white socks. Preserve the exact face, costume and 2.5-head proportions. She uses a WOODEN RICE PADDLE in her anatomical RIGHT hand as her blunt weapon. Render EXACTLY FOUR distinct sequential ATTACK frames, left to right in equal quarter cells on ONE WIDE transparent 4x1 strip. Frame 1 wind-up: draw paddle back; frame 2 start the swing; frame 3 paddle extended at the impact direction, body leans forward; frame 4 recover to ready stance. Make the pose changes big and readable, while torso scale, foot baseline and fixed elevated game camera remain identical in all frames. Feet stay on the same ground point; no sliding between cells. Each complete figure fully contained in its own cell with margin including the paddle. No enemy or target, no floor or cast shadow, no hit effects, no text, no borders, no backdrop. Clean simplified cel shading, real transparent background. All four frames face toward the viewer and attack DOWN/SOUTH on screen. Paddle is held in anatomical right hand (on viewer's left). Face and apron front visible. Swing forward/down toward camera.",
+    "source": "/Users/menglingkang/.codex/generated_images/01a1483b-a6a3-7211-b97f-4618e476061f/exec-7faa311b-a6d1-48c4-b3ad-3cc40b01482e.png",
+    "tool": "built-in image_gen",
+    "status": "已编译接入；实机方向、攻击/倒下与回放验收见 checks/新手村角色/验收记录.md"
+  },
+  {
+    "asset": "attack-back",
+    "file": "向上攻击四帧_v1.png",
+    "prompt": "Create a game sprite strip for the exact chibi DeepSeek whale-girl in the reference: empty upside-down stainless steel basin helmet, blue-gradient hair, whale fins and tail, navy/white maid dress, small navy shoes and white socks. Preserve the exact face, costume and 2.5-head proportions. She uses a WOODEN RICE PADDLE in her anatomical RIGHT hand as her blunt weapon. Render EXACTLY FOUR distinct sequential ATTACK frames, left to right in equal quarter cells on ONE WIDE transparent 4x1 strip. Frame 1 wind-up: draw paddle back; frame 2 start the swing; frame 3 paddle extended at the impact direction, body leans forward; frame 4 recover to ready stance. Make the pose changes big and readable, while torso scale, foot baseline and fixed elevated game camera remain identical in all frames. Feet stay on the same ground point; no sliding between cells. Each complete figure fully contained in its own cell with margin including the paddle. No enemy or target, no floor or cast shadow, no hit effects, no text, no borders, no backdrop. Clean simplified cel shading, real transparent background. All four frames face AWAY and attack UP/NORTH into the screen. No face visible. Preserve rear hair, rear white bow and whale tail. Paddle is in anatomical right hand on viewer's right. Swing away/up toward target above her.",
+    "source": "/Users/menglingkang/.codex/generated_images/01a1483b-a6a3-7211-b97f-4618e476061f/exec-e70b7170-6ff9-41f4-b23f-7f0a9c1ceee7.png",
+    "tool": "built-in image_gen",
+    "status": "已编译接入；实机方向、攻击/倒下与回放验收见 checks/新手村角色/验收记录.md"
+  },
+  {
+    "asset": "hurt-front",
+    "file": "受击四帧_v1.png",
+    "prompt": "Use case: stylized-concept. Game sprite strip of the EXACT referenced DeepSeek whale-girl in empty upside-down stainless steel basin helmet, blue-gradient hair, navy/white maid dress, whale tail, white socks navy shoes, wooden rice paddle in her anatomical RIGHT hand (viewer left). EXACTLY FOUR sequential HURT reaction poses, front view, left-to-right equal quarters: 1 slight recoil eyes shut; 2 knees bend and shoulders flinch backward, basin tips slightly; 3 opens eyes dazed hand holding basin edge; 4 recovers ready stance. Non-graphic comic reaction, no blood, no text, no symbols, no effects. SAME camera/body scale/grounded foot baseline in all frames. Whole figure including paddle stays within own cell with large clear padding; no overlap. Real transparent background, no floor or shadows, clean edges. Preserve precise character identity and clothing.",
+    "references": [
+      "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/运行素材/DeepSeek动作/向下行走四帧_v1.png"
+    ],
+    "source": "/Users/menglingkang/.codex/generated_images/01a1483b-a6a3-7211-b97f-4618e476061f/exec-7fd85c5b-9023-4a53-a58e-b52ee488c33f.png",
+    "tool": "built-in image_gen",
+    "status": "已编译接入；实机方向、攻击/倒下与回放验收见 checks/新手村角色/验收记录.md"
+  },
+  {
+    "asset": "defeat-front",
+    "file": "倒下四帧_v1.png",
+    "prompt": "Use case: stylized-concept. Game sprite strip of EXACT referenced chibi DeepSeek whale-girl, blue-gradient hair, upside-down empty stainless steel basin helmet, navy/white maid dress, whale tail, white socks/navy shoes, wooden rice paddle. EXACTLY FOUR sequential non-graphic DEFEAT animation frames, front slight three-quarter view, four equal cells in one wide strip: 1 stunned knees buckle; 2 kneels dropping down with eyes squeezed shut; 3 slumps sitting on floor, empty basin slipped beside her; 4 remains slumped sitting dazed eyes closed, paddle resting alongside, intact no injury. Last frame must clearly read incapacitated, cannot be standing. Same character BODY SCALE throughout, don't enlarge sitting pose to fill height. Feet/ground same baseline throughout. Transparent background, no floor or shadow, no blood, no lettering/effects. Every whole pose and props inside its own quarter cell with generous margin, no overlapping adjacent figures. Preserve clothes, face identity, helmet design.",
+    "references": [
+      "/Users/menglingkang/Documents/10-教学工厂/02-python基础教程/assets/codecombat/运行素材/DeepSeek动作/向下行走四帧_v1.png"
+    ],
+    "source": "/Users/menglingkang/.codex/generated_images/01a1483b-a6a3-7211-b97f-4618e476061f/exec-7cdc1e0c-d0f2-47ed-b831-78bb7766d342.png",
+    "tool": "built-in image_gen",
+    "status": "已编译接入；实机方向、攻击/倒下与回放验收见 checks/新手村角色/验收记录.md"
+  }
+]

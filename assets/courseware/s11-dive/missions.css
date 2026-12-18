@@ -1,0 +1,71 @@
+:root {
+  color-scheme: light;
+  --ink: #153139;
+  --muted: #48616c;
+  --line: #cadadd;
+  --teal: #09666c;
+  --paper: #f5f8f7;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 18px/1.62 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+a { color: var(--teal); text-underline-offset: .16em; }
+button, summary { cursor: pointer; }
+:focus-visible { outline: 3px solid #bf5b1b; outline-offset: 3px; }
+.mission-banner { background: #10354b; color: #f5fbfd; padding: 24px; }
+.mission-banner > div, main { max-width: 1020px; margin: auto; }
+.mission-banner h1 { margin: 0; font-size: clamp(36px, 8vw, 62px); line-height: 1.18; letter-spacing: -.04em; }
+.mission-banner p { margin: 6px 0 16px; color: #bce4e8; }
+.mission-banner nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.mission-banner a { color: #f8fbfd; font-size: 15px; }
+main { padding: 20px 20px 48px; }
+.mission { scroll-margin-top: 12px; background: white; border: 1px solid var(--line); border-top: 5px solid var(--teal); border-radius: 12px; padding: clamp(18px, 4vw, 38px); margin: 0 0 24px; }
+.mission-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.mission-head p { margin: 0; font-size: 15px; font-weight: 700; color: var(--teal); }
+.mission-head h2 { margin: 3px 0 0; font-size: clamp(24px, 4vw, 36px); line-height: 1.25; }
+.mission-head a { flex: none; font-size: 15px; }
+.mission-brief { margin: 13px 0 17px; font-size: 19px; }
+.mission-start { background: #e6f4f3; padding: 13px; border-radius: 10px; }
+.mission-start p { margin: 7px 0 0; color: var(--muted); font-size: 16px; }
+.mission-start button, .mission-primary { display: inline-block; border: 1px solid var(--teal); border-radius: 8px; font: inherit; line-height: 1.35; padding: 7px 12px; margin: 2px 3px 2px 0; }
+.mission-primary { text-decoration: none; color: white; background: var(--teal); }
+.mission-start button { color: var(--teal); background: white; }
+[data-copy-status] { color: var(--teal); font-size: 15px; }
+details { margin-top: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
+summary { font-size: 17px; font-weight: 650; color: var(--teal); }
+.mission-hint p { margin: 7px 0; }
+.mission h3 { margin: 17px 0 6px; font-size: 22px; }
+.mission ol { padding-left: 1.55em; margin: 0; }
+.mission li { padding-left: .34em; margin-bottom: .4em; }
+.mission-sample { border-top: 1px solid var(--line); padding: 9px 0; }
+.mission-sample h4 { margin: 0 0 7px; }
+.mission-sample p { margin: 6px 0; color: var(--muted); font-size: 16px; }
+.mission-io { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px; }
+.mission-io > div { min-width: 0; }
+.mission-io span { font-size: 15px; color: var(--muted); font-weight: 650; }
+pre, code { font: .88em/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+pre { margin: 4px 0; overflow: auto; padding: 10px 13px; background: #edf4f4; border-radius: 8px; }
+.mission-code pre { background: #122a37; color: #f1fbfb; }
+.mission-checks label { display: block; }
+.mission-checks input { accent-color: var(--teal); }
+@media (max-width: 580px) {
+  .mission-head { flex-wrap: wrap; gap: 4px; }
+  .mission-io { grid-template-columns: 1fr; }
+}
+.mission-banner .mission-package { display: inline-block; padding: 7px 13px; background: #fbd08e; color: #112f38; font-size: 18px; font-weight: 750; border-radius: 8px; text-decoration: none; }
+.mission-banner .mission-guide { display: inline-block; padding: 7px 10px; font-size: 17px; }
+.mission-play { padding: 13px; background: #e6f4f3; border-left: 4px solid var(--teal); border-radius: 6px; }
+.mission-play p { margin: 4px 0 0; }
+.mission-code .mission-start { margin-top: 8px; }
+.practice { width:100%; border-collapse:collapse; table-layout:fixed; margin:12px 0; }
+.practice th, .practice td { padding:12px; border:1px solid var(--line); text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+.practice th { background:#10354b; color:white; }
+.practice th:first-child { width:54%; }
+.practice tr:nth-child(even) { background:#f5f8f7; }
+.practice p { margin:5px 0; }
+.practice pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+.mission figure { margin:18px 0; }
+.mission figure img { display:block; max-width:100%; max-height:330px; height:auto; }
+.mission figcaption { color:var(--muted); margin-top:5px; }
+@media (max-width:580px) {
+  .practice th,.practice td,.practice details { padding:7px; }
+}

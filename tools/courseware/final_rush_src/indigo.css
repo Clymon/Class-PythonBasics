@@ -1,0 +1,499 @@
+/* 云阙夜城 · The city stays behind the reading surface. */
+:root {
+  --city: @art (云阙夜城);
+  --dragon: @art (苍龙衔珠);
+  --wordmark: @art (琉璃题字);
+}
+#land {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg) var(--city) right center / cover no-repeat;
+}
+#rain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.37;
+  mask-image: linear-gradient(
+    90deg,
+    #0008,
+    transparent 12% 55%,
+    #0009 67%,
+    #0007 85%,
+    #0006
+  );
+}
+#land:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      #060d25ee,
+      #070f2e99 10%,
+      transparent 29% 58%,
+      #070e298a 71%,
+      #070e29eb 94%
+    ),
+    radial-gradient(ellipse 19% 14% at 79% 20%, #07102fba, transparent);
+}
+body:not(.pure) header {
+  border-image: linear-gradient(90deg, #ba9a6066, #91c9ff5e 30%, #96cfff1a) 1;
+  text-shadow: 0 2px 6px #040818;
+}
+body:not(.pure) .brand .icon {
+  display: none;
+}
+body:not(.pure) .wordmark {
+  display: block;
+  width: clamp(144px, 13.7vw, 216px);
+  height: calc(var(--top) - 5px);
+  font-size: 0;
+  color: transparent;
+  background: var(--wordmark) center / contain no-repeat;
+}
+body:not(.pure) .brand span {
+  color: #f8dfab;
+  letter-spacing: 0.15em;
+}
+body:not(.pure) .tabs .on {
+  color: var(--gold);
+}
+body:not(.pure) .tabs .on:after {
+  height: 6px;
+  bottom: -4px;
+  left: 2%;
+  right: 2%;
+  clip-path: polygon(
+    0 52%,
+    42% 38%,
+    50% 0,
+    58% 38%,
+    100% 52%,
+    58% 65%,
+    50% 100%,
+    42% 65%
+  );
+}
+body:not(.pure) .tools .mode {
+  border-color: #6aa7c975;
+  background: #152d526b;
+}
+body:not(.pure) :is(.tabs, .tools) button:hover:not(:disabled) {
+  background: #779dff26;
+  color: var(--gold);
+}
+body:not(.pure) .primary,
+body:not(.pure) .primary:hover:not(:disabled) {
+  background: linear-gradient(110deg, #ffdfa3, #efbc6c);
+  color: #211a2c;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 #fff6cc;
+}
+body:not(.pure) .primary:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+/* Shared Python surface for reading and typing. */
+body:not(.pure) #reader .code,
+body:not(.pure) .editor {
+  background: #091226;
+  color: #ecf2fb;
+  border: 1px solid #304361;
+  border-radius: 7px;
+  --number: #94a7c2;
+}
+body:not(.pure) .code .str {
+  color: #a5e4ca;
+}
+body:not(.pure) .code .fn {
+  color: #a8d4ff;
+}
+body:not(.pure) .code .kw {
+  color: #d4bdff;
+}
+body:not(.pure) .code .num {
+  color: #ffca93;
+}
+body:not(.pure) .program > .between:first-of-type {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 34px;
+  flex: none;
+  border: 1px solid #3d5580;
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  background: #172741;
+  padding: 0 13px;
+  color: var(--sub);
+}
+body:not(.pure) .program .between strong:first-child {
+  font:
+    600 14px/1.3 Menlo,
+    Consolas,
+    monospace;
+  color: #d6e8ff;
+}
+body:not(.pure) #reader .editor {
+  border-radius: 0 0 7px 7px;
+}
+body:not(.pure) .program > .between:first-of-type {
+  margin: 7px 0 0;
+}
+body:not(.pure) #reader .editor {
+  margin: 0;
+  caret-color: var(--main);
+  --accent: var(--main);
+}
+body:not(.pure) .editor:focus-within {
+  outline: 1px solid var(--main);
+  outline-offset: -1px;
+}
+body:not(.pure) .program > .row.editorTools {
+  gap: 5px;
+  margin: 8px 0;
+}
+body:not(.pure) .program > .row.editorTools button {
+  border-radius: 5px;
+}
+body:not(.pure) .program #diag {
+  height: clamp(78px, 11dvh, 114px);
+  margin: 0;
+  scrollbar-gutter: auto;
+}
+body:not(.pure) .samples {
+  margin: 0;
+}
+body:not(.pure) .samples > div {
+  background: #152849;
+  color: var(--sub);
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  border-radius: 5px;
+}
+body:not(.pure) .samples pre {
+  color: var(--ink);
+  font-weight: 600;
+  margin: 3px 0;
+}
+body:not(.pure) .samples > div + div pre {
+  color: #ffe1a6;
+}
+body:not(.pure) .program h1 {
+  font-size: clamp(19px, 1.5vw, 22px);
+  line-height: 1.4;
+  margin-bottom: 5px;
+}
+body:not(.pure) .program > small {
+  line-height: 1.5;
+}
+
+body:not(.pure) .program #code:focus {
+  outline: none;
+}
+body:not(.pure) .program #nums {
+  border-right: 1px solid #354c78;
+}
+body:not(.pure) .program #nums .errorLine {
+  color: #fff;
+  background: #a0304c;
+}
+body:not(.pure) #reader .program .editor {
+  flex-basis: clamp(106px, 15.5dvh, 155px);
+}
+
+body:not(.pure) #nums {
+  border-color: #36486b;
+  color: #9aadd3;
+}
+body:not(.pure) #reader .editorTools button:not(:disabled) {
+  background: #20375b;
+}
+body:not(.pure) #reader .editorTools button:hover:not(:disabled) {
+  background: #2b4e79;
+}
+body:not(.pure) #diag {
+  border-color: var(--line);
+}
+body:not(.pure) #diag .feedback,
+body:not(.pure) #diag .passed {
+  margin: 0;
+  padding: 5px 8px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+body:not(.pure) #diag .passed strong {
+  font-size: 16px;
+}
+body:not(.pure) #diag .match {
+  margin: 2px 0;
+}
+body:not(.pure) #diag .passed .brush {
+  height: 22px;
+  width: 26px;
+}
+body:not(.pure) .passed .seal,
+body:not(.pure) .program .between .seal {
+  color: var(--jade);
+}
+body:not(.pure) .difference {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) repeat(2, minmax(0, 1fr));
+  gap: 2px 8px;
+  color: var(--sub);
+  font-size: 13px;
+}
+body:not(.pure) .difference pre {
+  margin: 1px 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+body:not(.pure) .difference small {
+  grid-column: 1/-1;
+  font-size: 12px;
+}
+body:not(.pure) .difference ins {
+  color: var(--jade);
+  background: #14464b;
+}
+body:not(.pure) .difference del {
+  color: #ffbab2;
+  background: #532b44;
+}
+
+body:not(.pure) .seal {
+  transform: none;
+  font-size: 14px;
+  border-radius: 4px;
+  border: 1px solid;
+}
+body:not(.pure) .feedback {
+  padding-left: 10px;
+  color: var(--ink);
+  background: linear-gradient(90deg, #45c69a16, transparent);
+}
+body:not(.pure) .feedback.bad {
+  background: linear-gradient(90deg, #fb767517, transparent);
+}
+body:not(.pure) .feedback b {
+  color: var(--gold);
+}
+body:not(.pure) .cell.light {
+  background: #1b4665;
+  color: var(--main);
+  border-color: #648fb7;
+}
+body:not(.pure) .replay {
+  color: var(--main);
+}
+.replay .icon {
+  fill: currentColor;
+  stroke-width: 1;
+}
+/* 修行. Rings and gauges keep their discipline colour. */
+#strip .rank,
+#strip .reserves,
+#shortcuts {
+  text-shadow:
+    0 2px 3px #03091c,
+    0 0 9px #030d26;
+}
+#strip .identity b {
+  color: #ffebbf;
+}
+#strip .identity em {
+  color: #ffe1a6;
+  background: #272440e8;
+  border-color: #b79863;
+}
+#strip :is(.xp, .meditation small),
+#shortcuts .destinations small {
+  color: #d3e3fc;
+}
+.gauge {
+  box-shadow:
+    0 0 0 1px #849ecd50,
+    0 2px 6px #040b23;
+}
+.gauge i {
+  background: linear-gradient(90deg, #448bff, #89f9ff);
+  box-shadow: 0 0 7px #62e6ff99;
+}
+.portrait:before {
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--divine) 30%, #143279a6),
+    #111f5291 68%,
+    transparent
+  );
+}
+.portrait:after {
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  width: min(121cqh, 95cqw);
+  height: 12%;
+  opacity: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse closest-side,
+    #070f2b 43%,
+    #528be875 64%,
+    var(--divine) 72%,
+    #1573c859 77%,
+    #080f3455 85%,
+    #ffd389 87%,
+    transparent 90%
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--divine) 60%, transparent),
+    0 0 20px #288bfb66;
+}
+#strip .cash {
+  color: #ffe3a6;
+}
+#strip .sigil.empty {
+  background: #101d3ee6;
+  border-style: solid;
+  border-color: #586e9b;
+}
+.challenge {
+  border-radius: 6px;
+  border: 1px solid #ffda8b;
+  text-shadow: none;
+}
+.challenge:not(.ready) {
+  color: var(--gold);
+  border-color: #c59c64;
+  background: linear-gradient(105deg, #322b44, #202641 70%, #39314a);
+  box-shadow:
+    inset 0 0 0 3px #161f3880,
+    0 2px 12px #02061d66;
+}
+.challenge:hover:not(:disabled) {
+  color: #24192f;
+  background: #ffdfa4;
+}
+.sanctum {
+  background:
+    linear-gradient(180deg, #091532dd, #0f1b4077 45%, #0a122cdc),
+    var(--city) right center/cover;
+}
+@media (max-width: 1150px) {
+  body:not(.pure) .wordmark {
+    width: 137px;
+  }
+}
+@media (max-width: 919px), (orientation: portrait) {
+  #land {
+    background-size: auto 56dvh;
+    background-position: right top;
+  }
+  #land:after {
+    background: linear-gradient(
+      #070e29e8,
+      #070f3282 20%,
+      #060e26e0 48%,
+      var(--bg) 60%
+    );
+  }
+  #rain {
+    mask-image: linear-gradient(#0004, #000, #0003 40%, transparent);
+  }
+  body:not(.pure) .wordmark {
+    width: 119px;
+  }
+}
+@media (max-width: 760px) {
+  body:not(.pure) .wordmark {
+    width: 88px;
+  }
+  body:not(.pure) .program > .between:first-of-type {
+    height: 30px;
+    padding-inline: 9px;
+  }
+  body:not(.pure) #reader .program > .between:first-of-type {
+    margin: 4px 0 0;
+  }
+}
+@media (max-width: 445px) {
+  body:not(.pure) .wordmark {
+    width: 74px;
+  }
+}
+/* School emblems live in the chapter drawer. */
+body:not(.pure) dialog::backdrop {
+  background: #050b25a6;
+}
+body:not(.pure) dialog:has(.skillLine) {
+  background:
+    linear-gradient(transparent, #101e3a 220px),
+    linear-gradient(90deg, #0f1c37, #0a163065),
+    var(--dragon) right top / 100% auto no-repeat,
+    #101e3a;
+}
+body:not(.pure) dialog .skillLine {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 2px;
+}
+body:not(.pure) .skillLine span > b {
+  color: var(--tint);
+}
+.schoolMark {
+  grid-row: span 2;
+  width: 36px;
+  color: var(--tint);
+}
+body:not(.pure) dialog .skillLine:hover {
+  background: color-mix(in srgb, var(--tint) 9%, transparent);
+}
+@media (min-width: 761px) and (max-height: 780px) {
+  body:not(.pure) #desk:has(.program) {
+    padding-block: 17px;
+  }
+  body:not(.pure) .program > .row.editorTools {
+    margin: 5px 0;
+  }
+}
+@media (max-width: 760px) {
+  body:not(.pure) .program > .row.editorTools {
+    gap: 3px;
+  }
+  .portrait:after {
+    bottom: 2%;
+  }
+  body:not(.pure) .program #diag {
+    height: 82px;
+  }
+  body:not(.pure) #reader .program .editor {
+    flex-basis: clamp(108px, 13dvh, 138px);
+  }
+  .portrait {
+    overflow: clip;
+  }
+  body:not(.pure) #diag .passed strong {
+    font-size: 14px;
+  }
+  body:not(.pure) #diag .passed {
+    font-size: 13px;
+  }
+}
+@media (max-width: 380px) {
+  body:not(.pure) .skillLine {
+    font-size: 14px;
+  }
+  body:not(.pure) dialog .skillLine {
+    column-gap: 8px;
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+  .schoolMark {
+    width: 28px;
+  }
+}
